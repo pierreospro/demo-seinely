@@ -1,0 +1,277 @@
+
+/* ==========================================================================
+   Hoguera — feu de joie, carte de bar
+   Anton (display) / Space Mono (heures, étiquettes)
+   ========================================================================== */
+:root{
+  --nuit:#12100E;
+  --nuit-2:#1B1714;
+  --terracotta:#A97A54;
+  --braise:#E4572E;
+  --bleu:#A9D3EF;
+  --craie:#F2ECE3;
+  --craie-pale:rgba(242,236,227,.66);
+  --filet:rgba(242,236,227,.18);
+  --mono:"Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --display:Anton,"Arial Narrow",Impact,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--nuit);color:var(--craie);
+  font:400 16px/1.62 var(--mono);-webkit-font-smoothing:antialiased;
+  overflow-x:hidden}
+a{color:inherit}
+::selection{background:var(--braise);color:#1A0D07}
+:focus-visible{outline:2px solid var(--bleu);outline-offset:3px}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;
+  line-height:.86;letter-spacing:.005em}
+h1{font-size:clamp(3.4rem,15.5vw,11rem)}
+h2{font-size:clamp(1.9rem,5vw,3.4rem);line-height:.9}
+h3{font-size:1.15rem;letter-spacing:.02em}
+p{margin:0}
+.contenu{width:100%;max-width:1220px;margin-inline:auto;padding-inline:clamp(16px,4vw,44px)}
+.saut{position:absolute;left:-9999px}
+.saut:focus{position:fixed;left:12px;top:12px;z-index:99;background:var(--craie);
+  color:var(--nuit);padding:10px 16px}
+.etiq{font-family:var(--mono);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--braise)}
+
+/* --- hero ---------------------------------------------------------------- */
+.hero{position:relative;border-bottom:1px solid var(--filet);overflow:hidden;
+  background:
+    radial-gradient(80% 60% at 50% 118%,rgba(228,87,46,.34),transparent 68%),
+    radial-gradient(50% 40% at 90% -10%,rgba(169,211,239,.09),transparent 70%),
+    var(--nuit)}
+.hero-in{padding-block:clamp(16px,2.4vw,24px) clamp(26px,4vw,46px);position:relative}
+.hero-tete{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;
+  justify-content:space-between;padding-bottom:clamp(18px,3vw,30px);
+  border-bottom:1px solid var(--filet)}
+.hero-tete p{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--craie-pale)}
+.hero-droite{display:flex;align-items:center;gap:14px}
+.statut{display:inline-flex;align-items:center;gap:8px;font-size:.6rem;letter-spacing:.16em;
+  text-transform:uppercase;border:1px solid var(--filet);padding:6px 11px;white-space:nowrap}
+.statut i{width:6px;height:6px;display:block;border-radius:50%;background:var(--terracotta)}
+.statut.ouvert{border-color:var(--braise);color:var(--braise)}
+.statut.ouvert i{background:var(--braise);box-shadow:0 0 8px var(--braise)}
+.hero-tel{font-size:.76rem;letter-spacing:.06em;text-decoration:none;white-space:nowrap;
+  border-bottom:1px solid var(--braise);padding-bottom:2px}
+.hero-nom{padding-block:clamp(20px,4vw,44px) 0}
+.hero-nom h1{color:var(--craie);text-shadow:0 0 40px rgba(228,87,46,.22)}
+.definition{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:clamp(12px,2vw,18px) 0 0;
+  padding-top:clamp(12px,2vw,18px);border-top:1px solid var(--filet);max-width:52rem}
+.definition dt{font-family:var(--mono);font-size:.86rem;color:var(--bleu);letter-spacing:.04em}
+.definition dd{margin:0;font-size:.82rem;color:var(--craie-pale);letter-spacing:.03em}
+.hero-bas{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;
+  margin-top:clamp(16px,2.6vw,24px);font-size:.76rem;color:var(--craie-pale);line-height:1.6}
+.hero-bas b{color:var(--craie);font-weight:400}
+.hero-texte{max-width:54ch;margin-top:clamp(14px,2.4vw,20px);font-size:.86rem;line-height:1.7;
+  color:var(--craie-pale)}
+
+/* --- frise de la nuit ---------------------------------------------------- */
+.frise{padding-block:clamp(28px,4.6vw,54px);border-bottom:1px solid var(--filet)}
+.frise-tete{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:baseline;
+  justify-content:space-between;margin-bottom:clamp(18px,3vw,30px)}
+.frise-maintenant{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--bleu)}
+.frise-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;
+  gap:0;counter-reset:frise}
+@media(min-width:900px){.frise-liste{grid-template-columns:repeat(5,1fr);gap:0}}
+.temps{position:relative;padding:18px 0 18px 0;border-top:1px solid var(--filet)}
+@media(min-width:900px){
+  .temps{padding:26px 16px 0 0;border-top:0}
+  .temps::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+    background:var(--filet)}
+  .temps::after{content:"";position:absolute;top:-3px;left:0;width:7px;height:7px;
+    background:var(--nuit);border:1px solid var(--filet);border-radius:50%}
+}
+.temps .num{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;color:var(--terracotta);
+  display:block;margin-bottom:8px}
+.temps h3{font-size:1.02rem;margin-bottom:6px;color:var(--craie)}
+.temps p{font-size:.76rem;line-height:1.55;color:var(--craie-pale)}
+.temps.actif::before{background:var(--braise)}
+.temps.actif::after{background:var(--braise);border-color:var(--braise);
+  box-shadow:0 0 10px rgba(228,87,46,.8)}
+.temps.actif .num{color:var(--braise)}
+.temps.actif h3{color:var(--braise)}
+.frise-note{margin-top:clamp(16px,2.6vw,24px);font-size:.72rem;line-height:1.6;
+  color:var(--craie-pale);max-width:70ch;border-left:2px solid var(--filet);padding-left:14px}
+
+/* --- offre --------------------------------------------------------------- */
+.offre{padding-block:clamp(28px,4.6vw,56px);border-bottom:1px solid var(--filet)}
+.offre-grille{display:grid;grid-template-columns:1fr;gap:clamp(22px,4vw,48px)}
+@media(min-width:900px){.offre-grille{grid-template-columns:1.1fr .9fr;align-items:start}}
+.offre h2{margin:8px 0 14px}
+.offre-texte{font-size:.9rem;line-height:1.72;color:var(--craie-pale);max-width:46ch}
+.plateau{margin-top:clamp(18px,3vw,28px);border:1px solid var(--braise);padding:clamp(16px,2.6vw,24px);
+  background:linear-gradient(160deg,rgba(228,87,46,.12),transparent 70%)}
+.plateau .nom{font-family:var(--display);text-transform:uppercase;font-size:1.3rem;
+  letter-spacing:.02em;line-height:1}
+.plateau .compo{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,30px);margin:14px 0 8px}
+.plateau .compo div{display:flex;align-items:baseline;gap:8px}
+.plateau .compo b{font-family:var(--display);font-size:clamp(2rem,4.6vw,2.9rem);line-height:.85;
+  color:var(--braise);letter-spacing:.01em}
+.plateau .compo span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--craie-pale)}
+.plateau .src{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--terracotta)}
+.soir{list-style:none;margin:0;padding:0;border-top:1px solid var(--filet)}
+.soir li{display:grid;grid-template-columns:1fr;gap:2px;padding:13px 0;
+  border-bottom:1px solid var(--filet)}
+.soir b{font-family:var(--display);text-transform:uppercase;font-size:1rem;letter-spacing:.02em;
+  font-weight:400}
+.soir span{font-size:.78rem;color:var(--craie-pale);line-height:1.5}
+.soir-titre{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bleu);
+  margin-bottom:10px;display:block}
+
+/* --- les familles de plats ----------------------------------------------- */
+.familles{padding-block:clamp(24px,4vw,46px);border-bottom:1px solid var(--filet)}
+.familles-tete{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:clamp(14px,2.4vw,22px)}
+@media(min-width:860px){.familles-tete{grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);
+  align-items:baseline}}
+.familles-tete p{font-size:.84rem;line-height:1.7;color:var(--craie-pale);max-width:52ch}
+.familles-grille{display:grid;grid-template-columns:1fr;gap:1px;background:var(--filet);
+  border:1px solid var(--filet)}
+@media(min-width:620px){.familles-grille{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.familles-grille{grid-template-columns:repeat(4,1fr)}}
+.famille{background:var(--nuit);padding:16px 18px;display:flex;flex-direction:column;gap:5px}
+.famille b{font-family:var(--display);text-transform:uppercase;font-size:1.1rem;
+  letter-spacing:.02em;font-weight:400}
+.famille span{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--braise)}
+.famille p{font-size:.78rem;line-height:1.55;color:var(--craie-pale);margin-top:2px}
+
+/* --- le midi ------------------------------------------------------------- */
+.midi{padding-block:clamp(26px,4.4vw,50px);border-bottom:1px solid var(--filet)}
+.midi-grille{display:grid;grid-template-columns:1fr;gap:clamp(18px,3vw,44px)}
+@media(min-width:860px){.midi-grille{grid-template-columns:.95fr 1.05fr;align-items:start}}
+.midi h2{margin:8px 0 12px}
+.midi-texte{font-size:.88rem;line-height:1.72;color:var(--craie-pale);max-width:44ch}
+.midi-liste{list-style:none;margin:0;padding:0;border-top:1px solid var(--filet)}
+.midi-liste li{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;
+  align-items:baseline;padding:12px 0;border-bottom:1px solid var(--filet)}
+.midi-liste b{font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--bleu);font-weight:400}
+.midi-liste span{font-size:.84rem;color:var(--craie)}
+
+/* --- pratique ------------------------------------------------------------ */
+.pratique{padding-block:clamp(24px,4vw,46px);border-bottom:1px solid var(--filet)}
+.pratique h2{margin-bottom:14px}
+.pratique dl{margin:0;display:grid;grid-template-columns:1fr;gap:0;
+  border-top:1px solid var(--filet)}
+@media(min-width:700px){.pratique dl{grid-template-columns:1fr 1fr;column-gap:clamp(24px,5vw,60px)}}
+@media(min-width:1080px){.pratique dl{grid-template-columns:repeat(3,1fr)}}
+.pratique dl div{padding:12px 0;border-bottom:1px solid var(--filet)}
+.pratique dt{font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--braise);margin-bottom:4px}
+.pratique dd{margin:0;font-size:.85rem;line-height:1.5;color:var(--craie)}
+
+/* --- équipe -------------------------------------------------------------- */
+.equipe{padding-block:clamp(28px,4.6vw,54px);border-bottom:1px solid var(--filet)}
+.equipe-tete{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:clamp(18px,3vw,30px)}
+@media(min-width:820px){.equipe-tete{grid-template-columns:1fr .9fr;align-items:end}}
+.equipe-tete p{font-size:.86rem;line-height:1.7;color:var(--craie-pale);max-width:52ch}
+.equipe-grille{display:grid;grid-template-columns:1fr;gap:1px;background:var(--filet);
+  border:1px solid var(--filet)}
+@media(min-width:620px){.equipe-grille{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.equipe-grille{grid-template-columns:repeat(4,1fr)}}
+.carte-pers{background:var(--nuit);padding:clamp(16px,2.4vw,24px);display:flex;
+  flex-direction:column;gap:6px;min-height:180px}
+.carte-pers .qui{font-family:var(--display);text-transform:uppercase;font-size:1.6rem;
+  line-height:1;letter-spacing:.015em}
+.carte-pers .role{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bleu);
+  margin-bottom:6px}
+.carte-pers p{font-size:.78rem;line-height:1.55;color:var(--craie-pale)}
+.carte-pers.chef{border:1px solid var(--braise)}
+.carte-pers.chef .role{color:var(--braise)}
+
+/* --- lieu ---------------------------------------------------------------- */
+.lieu{padding-block:clamp(26px,4.4vw,50px);border-bottom:1px solid var(--filet)}
+.lieu-grille{display:grid;grid-template-columns:1fr;gap:clamp(18px,3vw,40px)}
+@media(min-width:860px){.lieu-grille{grid-template-columns:1fr 1fr;align-items:center}}
+.lieu-chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,20px);
+  border-top:1px solid var(--filet);padding-top:16px;order:2}
+@media(min-width:860px){.lieu-chiffres{order:1}}
+.lieu-chiffres div{display:flex;flex-direction:column;gap:4px}
+.lieu-chiffres b{font-family:var(--display);font-size:clamp(1.9rem,4.6vw,3rem);line-height:.85;
+  letter-spacing:.01em}
+.lieu-chiffres span{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--craie-pale);line-height:1.4}
+.lieu-texte{order:1}
+@media(min-width:860px){.lieu-texte{order:2}}
+.lieu-texte h2{margin-bottom:12px}
+.lieu-texte p{font-size:.88rem;line-height:1.7;color:var(--craie-pale)}
+
+/* --- horaires ------------------------------------------------------------ */
+.horaires{padding-block:clamp(28px,4.6vw,54px);border-bottom:1px solid var(--filet)}
+.horaires-grille{display:grid;grid-template-columns:1fr;gap:clamp(20px,4vw,46px)}
+@media(min-width:860px){.horaires-grille{grid-template-columns:.85fr 1.15fr}}
+.horaires h2{margin-bottom:14px}
+.horaires-note{font-size:.8rem;line-height:1.7;color:var(--craie-pale);max-width:38ch}
+.horaires-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.bouton{display:inline-block;text-decoration:none;border:1px solid var(--braise);
+  background:var(--braise);color:#190C06;font-size:.72rem;letter-spacing:.14em;
+  text-transform:uppercase;padding:12px 18px}
+.bouton:hover{background:transparent;color:var(--braise)}
+.lien{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+  border-bottom:1px solid var(--filet);padding:7px 0 4px;color:var(--craie-pale);align-self:center}
+table.h{width:100%;border-collapse:collapse;font-size:.8rem}
+table.h th{text-align:left;font-weight:400;width:7.5rem;padding:11px 0;
+  border-bottom:1px solid var(--filet);letter-spacing:.1em;text-transform:uppercase;
+  font-size:.66rem;color:var(--craie-pale);vertical-align:top}
+table.h td{padding:11px 0;border-bottom:1px solid var(--filet);line-height:1.6}
+table.h td.ferme{color:var(--terracotta);font-style:italic}
+table.h tr.aujourdhui th{color:var(--braise)}
+table.h tr.aujourdhui td{color:var(--craie)}
+table.h tr.aujourdhui td::after{content:" ← aujourd’hui";color:var(--braise);font-size:.64rem;
+  letter-spacing:.1em;text-transform:uppercase}
+
+/* --- réseaux ------------------------------------------------------------- */
+.reseaux{padding-block:clamp(24px,4vw,46px)}
+.reseaux-tete{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:clamp(14px,2.4vw,20px)}
+@media(min-width:820px){.reseaux-tete{grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);
+  align-items:baseline}}
+.reseaux-tete p{font-size:.82rem;line-height:1.6;color:var(--craie-pale);max-width:48ch}
+.ou{font-size:.82rem;line-height:1.65;color:var(--craie-pale);margin-top:16px;
+  padding-top:12px;border-top:1px solid var(--filet);max-width:34ch}
+.reseaux-grille{display:grid;grid-template-columns:1fr;gap:clamp(12px,2vw,18px)}
+@media(min-width:720px){.reseaux-grille{grid-template-columns:repeat(3,1fr)}}
+.reseau{border:1px solid var(--filet);padding:16px 18px;text-decoration:none;
+  display:flex;flex-direction:column;gap:5px}
+.reseau:hover{border-color:var(--braise)}
+.reseau span{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terracotta)}
+.reseau b{font-family:var(--display);text-transform:uppercase;font-size:1.15rem;
+  letter-spacing:.02em;font-weight:400}
+.reseau em{font-style:normal;font-size:.72rem;color:var(--craie-pale)}
+
+/* --- citations ----------------------------------------------------------- */
+.dires{padding-block:clamp(28px,4.6vw,54px);border-top:1px solid var(--filet)}
+.dires h2{margin-bottom:clamp(16px,2.6vw,26px)}
+.dires .offre-grille{gap:1px;background:var(--filet);border:1px solid var(--filet);
+  grid-template-columns:1fr}
+@media(min-width:860px){.dires .offre-grille{grid-template-columns:1fr 1fr}}
+.dit{background:var(--nuit);padding:clamp(16px,2.6vw,26px);display:flex;
+  flex-direction:column;gap:10px}
+.dit p{font-size:.95rem;line-height:1.62;color:var(--craie)}
+.dit cite{font-style:normal;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--terracotta);margin-top:auto}
+.dit cite b{color:var(--bleu);font-weight:400}
+.dit cite a{color:var(--braise);text-decoration:none;border-bottom:1px solid rgba(228,87,46,.5)}
+.offre .soir em{font-style:normal;font-family:var(--display);text-transform:uppercase;
+  font-size:1rem;letter-spacing:.02em;color:var(--bleu);margin-left:auto;white-space:nowrap}
+.offre .soir li{grid-template-columns:1fr auto;align-items:baseline;gap:2px 14px}
+.offre .soir li b{grid-column:1}
+.offre .soir li span{grid-column:1;font-family:var(--mono);font-size:.72rem}
+
+/* --- pied --------------------------------------------------------------- */
+.pied{padding-block:22px 30px}
+.pied-in{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;
+  align-items:baseline;font-size:.7rem;color:var(--craie-pale);line-height:1.7}
+.pied .sociaux{width:100%;font-size:.68rem}
+.pied .sociaux a{margin-right:8px}
+.pied .seinely{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase}
+.pied a{color:var(--braise);text-decoration:none;border-bottom:1px solid rgba(228,87,46,.5)}
+@media(max-width:620px){
+  .hero-tel{display:none}
+  .temps{padding-left:0}
+  .temps h3{font-size:1.1rem}
+  .definition dd{font-size:.76rem}
+}
