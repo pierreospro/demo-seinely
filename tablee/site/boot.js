@@ -46,6 +46,18 @@ function appliquerTheme(site) {
   if (theme.sombre) document.querySelector('meta[name="theme-color"]').setAttribute("content", theme.sombre);
 }
 
+/**
+ * Champs dérivés : certains blocs du gabarit attendent une valeur qui n'a pas
+ * à être répétée dans chaque fichier client. `adresseHtml` est reconstruit à
+ * partir de `adresseLignes` (sinon la carte « Nous trouver » restait vide).
+ */
+function champsDerives(site) {
+  const adresse = site.adresseLignes || [];
+  return Object.assign({}, site, {
+    adresseHtml: site.adresseHtml || adresse.join("<br>")
+  });
+}
+
 function lierTextes(site) {
   document.querySelectorAll("[data-f]").forEach((el) => {
     const valeur = lire(site, el.dataset.f);
@@ -153,10 +165,11 @@ async function demarrer() {
   window.__CLIENT__ = client;
   localStorage.setItem(CLE_SESSION, client.id);
 
-  appliquerTheme(client.site);
-  lierEntete(client.site);
-  lierTextes(client.site);
-  lierListes(client.site);
+  const site = champsDerives(client.site);
+  appliquerTheme(site);
+  lierEntete(site);
+  lierTextes(site);
+  lierListes(site);
 
   // app.js est chargé après les données : il lit window.__CLIENT__.
   const script = document.createElement("script");

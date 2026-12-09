@@ -36,7 +36,11 @@ const CONFIG = {
   address: CLIENT.adresse
 };
 
-const HOURS = CLIENT.horaires;
+// data/<id>.json nomme le jour « jour » ; tout le rendu ci-dessous attend `day`.
+const HOURS = (CLIENT.horaires || []).map((h) => ({
+  day: h.jour || h.day || "",
+  slots: h.slots || []
+}));
 
 const SERVICES = (CLIENT.services || []).map((s) => ({
   ic: ICONES[s.icone] || ICONES.plate,
