@@ -58,7 +58,9 @@ const GALLERY = (CLIENT.galerie || []).map((g) => ({ src: g.image, cap: g.legend
 
 const $ = (sel) => document.querySelector(sel);
 const pad = (n) => String(n).padStart(2, "0");
-const hhmm = (min) => pad(Math.floor(min / 60)) + ":" + pad(min % 60);
+// 24:00 doit se lire « minuit » : une taverne qui sert jusqu'à minuit affichait
+// « fermeture à 24:00 », ce qui n'existe pas en français.
+const hhmm = (min) => (min >= 1440 ? "minuit" : pad(Math.floor(min / 60)) + ":" + pad(min % 60));
 
 /* ------------------------------------------------------------------ horaires */
 

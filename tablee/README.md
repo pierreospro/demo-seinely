@@ -14,6 +14,7 @@ Adresses :
 | Tableau de bord | `/tablee/admin/?c=<id>` | réservations, service, clients, statistiques |
 
 Identifiants livrés : `belle-epoque` (La Belle Époque — Chez Clara),
+`taverne` (La Taverne Saint-Amant, démo à partir d'informations publiques),
 `osteria` (Osteria del Ponte, fictif), `port` (Le Bistrot du Port, fictif).
 
 ## Le principe : un fichier par restaurant
