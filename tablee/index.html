@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Identification — Démonstration Seinely</title>
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="css/acces.css">
+</head>
+<body>
+
+<a class="marque" href="index.html">
+  <span class="sceau">S</span>
+  <span>Seinely <small>· démonstrations</small></span>
+</a>
+
+<main class="carte">
+  <h1>Identifiez votre restaurant</h1>
+  <p class="sous">Saisissez l'identifiant qui vous a été remis. Il ouvre votre site et votre tableau de bord, avec vos informations.</p>
+
+  <form id="form-acces" novalidate>
+    <label for="identifiant">Identifiant du restaurant</label>
+    <input id="identifiant" name="identifiant" type="text" autocomplete="off" autocapitalize="none"
+           spellcheck="false" placeholder="ex. osteria" required autofocus
+           inputmode="text" enterkeyhint="go">
+    <p class="erreur" id="erreur" role="alert" hidden></p>
+    <button type="submit" id="valider">Continuer</button>
+  </form>
+
+  <p class="aide">Pas de mot de passe dans cette démonstration : l'identifiant suffit. Il est mémorisé sur cet appareil pour ne pas avoir à le ressaisir.</p>
+</main>
+
+<p class="pied">Démonstration — les réservations, les clients et les chiffres affichés sont fictifs.<br>
+Site et tableau de bord conçus par Seinely.</p>
+
+<script type="module">
+  import { chargerClient, memoriser, oublier, CLE_SESSION } from './js/session.js';
+
+  const form = document.getElementById('form-acces');
+  const champ = document.getElementById('identifiant');
+  const erreur = document.getElementById('erreur');
+  const bouton = document.getElementById('valider');
+
+  // Message d'erreur transmis par le site ou le tableau de bord.
+  const motif = new URLSearchParams(location.search).get('erreur');
+  if (motif === 'inconnu') {
+    erreur.textContent = "Cet identifiant n'existe pas ou n'est plus actif. Vérifiez auprès de la personne qui vous l'a remis.";
+    erreur.hidden = false;
+  } else if (motif === 'identification') {
+    erreur.textContent = 'Choisissez un restaurant pour ouvrir la démonstration.';
+    erreur.hidden = false;
+  }
+
+  // Un identifiant passé dans l'URL est repris tel quel.
+  const demandé = new URLSearchParams(location.search).get('c');
+  if (demandé) champ.value = demandé;
+
+  form.addEventListener('submit', async (evenement) => {
+    evenement.preventDefault();
+    erreur.hidden = true;
+    const id = champ.value.trim().toLowerCase();
+    if (!id) {
+      champ.focus();
+      return;
+    }
+
+    bouton.disabled = true;
+    bouton.textContent = 'Vérification…';
+    try {
+      const client = await chargerClient(id);
+      if (!client) {
+        erreur.textContent = "Cet identifiant n'existe pas ou n'est plus actif. Vérifiez auprès de la personne qui vous l'a remis.";
+        erreur.hidden = false;
+        champ.select();
+        return;
+      }
+      memoriser(client.id);
+      location.href = 'accueil.html';
+    } catch (err) {
+      console.warn(err);
+      erreur.textContent = 'Impossible de joindre la démonstration. Réessayez dans un instant.';
+      erreur.hidden = false;
+    } finally {
+      bouton.disabled = false;
+      bouton.textContent = 'Continuer';
+    }
+  });
+
+  // Arrivée avec une session déjà ouverte : on la propose sans l'imposer.
+  const mémorisé = localStorage.getItem(CLE_SESSION);
+  if (mémorisé && !champ.value) {
+    const rappel = document.querySelector('.aide');
+    const lien = document.createElement('a');
+    lien.href = 'accueil.html';
+    lien.textContent = ' Reprendre la session « ' + mémorisé + ' »';
+    rappel.after(lien);
+  }
+</script>
+</body>
+</html>

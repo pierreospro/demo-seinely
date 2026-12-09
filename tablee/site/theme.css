@@ -1,0 +1,73 @@
+/* Thème du client — surcouche de style.css.
+   boot.js pose ces variables sur :root à partir de data/<id>.json : un même
+   gabarit sert donc tous les restaurants, avec leur palette et leurs photos. */
+
+:root {
+  --hero-image: none;
+  --hero-veil: rgba(26, 23, 20, 0.72);
+  --client-accent: #b0573e;
+  --client-accent-deep: #a14a35;
+  --client-accent-light: #d9b37a;
+}
+
+/* Palette : on réutilise les variables déjà consommées par style.css. */
+:root {
+  --terracotta: var(--client-accent);
+  --terracotta-deep: var(--client-accent-deep);
+  --gold: var(--client-accent-light);
+  --ochre: var(--client-accent-deep);
+}
+
+/* Photo de bandeau : --hero-image vaut url(...) quand le client a une photo,
+   sinon un dégradé typographique (voir .sans-photo). */
+.hero {
+  background-image:
+    linear-gradient(100deg, var(--hero-veil) 0%, var(--hero-veil) 34%, rgba(26, 23, 20, 0.30) 68%, rgba(26, 23, 20, 0) 100%),
+    var(--hero-image);
+  background-color: var(--ink);
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+body.sans-photo .hero {
+  background-image:
+    radial-gradient(120% 90% at 18% 20%, var(--client-accent) 0%, transparent 58%),
+    linear-gradient(140deg, #171412 0%, #26211c 52%, var(--client-accent-deep) 100%);
+}
+
+body.sans-photo .hero::after {
+  content: attr(data-monogramme);
+  position: absolute; right: 4vw; bottom: 2vw; z-index: 1;
+  font-family: "Playfair Display", Georgia, serif; font-size: clamp(4rem, 13vw, 11rem);
+  line-height: 1; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.09);
+  pointer-events: none; user-select: none;
+}
+
+/* Carte d'événement sans photo : aplat coloré plutôt qu'une image cassée. */
+.event-visual {
+  height: 170px; background:
+    radial-gradient(140% 120% at 12% 10%, var(--client-accent) 0%, transparent 60%),
+    linear-gradient(135deg, #1d1a16 0%, var(--client-accent-deep) 100%);
+}
+
+/* Galerie sans photo : mêmes aplats, décalés pour éviter la répétition. */
+.gal-visual {
+  display: block; height: 300px;
+  background:
+    radial-gradient(120% 100% at 80% 15%, var(--client-accent) 0%, transparent 55%),
+    linear-gradient(160deg, #1d1a16 0%, var(--client-accent-deep) 100%);
+}
+
+@media (max-width: 860px) {
+  .gal-visual { height: auto; aspect-ratio: 4/3; }
+}
+
+/* Logo absent : le monogramme remplace l'image dans l'en-tête. */
+body.sans-logo .brand img { display: none; }
+body.sans-logo .brand::before {
+  content: attr(data-monogramme); display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; margin-right: 10px; border-radius: 50%;
+  background: var(--client-accent); color: #fff;
+  font-family: "Playfair Display", Georgia, serif; font-size: 0.95rem;
+}

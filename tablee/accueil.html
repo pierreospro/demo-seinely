@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Accueil — Démonstration Seinely</title>
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="css/acces.css">
+</head>
+<body>
+
+<a class="marque" href="accueil.html">
+  <span class="sceau">S</span>
+  <span>Seinely <small>· démonstrations</small></span>
+</a>
+
+<header class="entete-client">
+  <span class="pastille">Démonstration</span>
+  <h1 id="nom-client">Chargement…</h1>
+  <p class="meta" id="meta-client"></p>
+</header>
+
+<nav class="choix" aria-label="Espaces du restaurant">
+  <a class="bouton-bloc" id="lien-site" href="#">
+    <strong>Le site du restaurant</strong>
+    <span>La page publique : horaires, carte, photos, réservation en ligne.</span>
+    <em>Ouvrir le site →</em>
+  </a>
+  <a class="bouton-bloc" id="lien-admin" href="#">
+    <strong>Le tableau de bord</strong>
+    <span>Aperçu du service, réservations, clients, statistiques, paramètres.</span>
+    <em>Ouvrir le tableau de bord →</em>
+  </a>
+</nav>
+
+<div class="bloc-secondaire">
+  <p><strong>Changer de restaurant</strong><br>La même démonstration, avec les informations d'un autre établissement.</p>
+  <form id="form-bascule">
+    <label class="sr-only" for="autre" hidden>Autre restaurant</label>
+    <select id="autre" aria-label="Autre restaurant"></select>
+    <button type="submit">Changer</button>
+  </form>
+</div>
+
+<p class="lien-sortie">
+  Identifiant : <strong id="id-courant"></strong> ·
+  <button type="button" id="oublier">Effacer de cet appareil</button>
+</p>
+
+<p class="pied">Données fictives : les réservations, clients et chiffres sont générés pour la démonstration.</p>
+
+<script type="module">
+  import { chargerClient, listerClients, memoriser, oublier, urlsPour, identifiantDemande } from './js/session.js';
+
+  const id = identifiantDemande();
+
+  function retourAcces() {
+    location.replace('index.html?erreur=identification');
+  }
+
+  async function afficher() {
+    if (!id) return retourAcces();
+    const client = await chargerClient(id);
+    if (!client) return location.replace('index.html?erreur=inconnu');
+
+    memoriser(client.id);
+
+    const site = client.site || {};
+    const tablee = (client.tablee && client.tablee.restaurant) || {};
+    document.title = client.nom + ' — Démonstration Seinely';
+    document.getElementById('nom-client').textContent = client.nom;
+    document.getElementById('meta-client').textContent = [
+      site.adresse || tablee.adresse,
+      tablee.capacite ? tablee.capacite + ' places' : null,
+      "site + tableau de bord"
+    ].filter(Boolean).join(' · ');
+    document.getElementById('id-courant').textContent = client.id;
+
+    const urls = urlsPour(client.id);
+    document.getElementById('lien-site').href = urls.site;
+    document.getElementById('lien-admin').href = urls.admin;
+
+    // Le sélecteur liste les autres restaurants sans révéler de secret : les
+    // identifiants sont de simples libellés de démonstration.
+    const select = document.getElementById('autre');
+    const clients = await listerClients();
+    select.innerHTML = clients
+      .map((c) => '<option value="' + c.id + '"' + (c.id === client.id ? ' selected' : '') + '>' +
+        c.nom + ' — ' + c.ville + '</option>')
+      .join('');
+  }
+
+  document.getElementById('form-bascule').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const cible = document.getElementById('autre').value;
+    if (!cible) return;
+    memoriser(cible);
+    location.href = 'accueil.html';
+  });
+
+  document.getElementById('oublier').addEventListener('click', () => {
+    oublier();
+    location.href = 'index.html';
+  });
+
+  afficher().catch((err) => {
+    console.warn(err);
+    retourAcces();
+  });
+</script>
+</body>
+</html>

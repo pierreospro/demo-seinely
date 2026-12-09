@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Site du restaurant</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#211d19">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="restaurant">
+<meta property="og:image" content="">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#accueil">
+      <img data-src="logo" src="" alt="">
+      <span data-f="nom">Restaurant</span>
+    </a>
+    <nav class="nav" id="mainNav">
+      <a href="#accueil">Accueil</a>
+      <a href="#carte">La maison</a>
+      <a href="#horaires">Horaires</a>
+      <a href="#evenements">Événements</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#contact">Contact</a>
+      <a href="#reservation" class="btn btn-nav">Réserver</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <span class="status-chip" id="statusChip" role="status" aria-live="polite">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Mise à jour du statut…</span>
+    </span>
+    <h1><span data-f="nomCourt">Restaurant</span><span class="h1-sub" data-f="sousTitre"></span></h1>
+    <p data-f="accroche"></p>
+    <div class="hero-actions">
+      <a href="#reservation" class="btn primary">Réserver une table</a>
+      <a href="#carte" class="btn ghost">Découvrir la maison</a>
+    </div>
+  </div>
+</section>
+
+<section id="horaires">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-f="entetes.horaires.surtitre">Nos horaires</span>
+      <h2 data-f="entetes.horaires.titre">Quand passer nous voir</h2>
+      <p data-f="entetes.horaires.texte"></p>
+    </div>
+    <div class="status-grid" id="statusGrid"></div>
+    <p class="carte-note" data-f="horairesNote"></p>
+  </div>
+</section>
+
+<section id="carte" class="alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-f="entetes.maison.surtitre">Notre univers</span>
+      <h2 data-f="entetes.maison.titre">La maison</h2>
+      <p data-f="entetes.maison.texte"></p>
+    </div>
+    <div class="serv-grid" id="servicesGrid"></div>
+    <p class="carte-note" data-f-html="carteNote"></p>
+    <div class="pay-strip" id="payStrip"></div>
+  </div>
+</section>
+
+<section id="evenements">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-f="entetes.evenements.surtitre">À ne pas manquer</span>
+      <h2 data-f="entetes.evenements.titre">Événements</h2>
+      <p data-f="entetes.evenements.texte"></p>
+    </div>
+    <div class="events-grid" id="eventsGrid"></div>
+  </div>
+</section>
+
+<section id="galerie" class="alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-f="entetes.galerie.surtitre">L'ambiance</span>
+      <h2 data-f="entetes.galerie.titre">Galerie</h2>
+      <p data-f="entetes.galerie.texte"></p>
+    </div>
+    <div class="gal-grid" id="galerieGrid"></div>
+    <div class="view-all"><button class="btn view-all-btn" id="viewAllBtn">Afficher tout</button></div>
+  </div>
+</section>
+
+<section id="reservation" class="dark">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-f="entetes.reservation.surtitre">Réservation en ligne</span>
+      <h2 data-f="entetes.reservation.titre">Réservez une table</h2>
+      <p data-f-html="entetes.reservation.texte"></p>
+    </div>
+    <div class="res-wrap" id="resWrap">
+      <div class="step" id="step1">
+        <div class="progress"><span>1. Partie</span><span>2. Détails</span><span>3. Récapitulatif</span></div>
+        <form id="resForm">
+          <div class="row-2">
+            <div class="form-group">
+              <label>Nombre de personnes</label>
+              <div class="choices" id="peopleChoices">
+                <div class="choice"><input type="radio" name="people" value="1"><span>1 personne</span></div>
+                <div class="choice"><input type="radio" name="people" value="2"><span>2 personnes</span></div>
+                <div class="choice"><input type="radio" name="people" value="3"><span>3 personnes</span></div>
+                <div class="choice"><input type="radio" name="people" value="4"><span>4 personnes</span></div>
+                <div class="choice"><input type="radio" name="people" value="5"><span>5 personnes</span></div>
+                <div class="choice"><input type="radio" name="people" value="6"><span>6 personnes</span></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Service</label>
+              <div class="choices" id="serviceChoices"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" name="date" id="resDate" min="" required>
+          </div>
+          <div class="form-group">
+            <label>Heure</label>
+            <select name="time" id="resTime" required></select>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn tertiary" id="prev1" style="display:none">Retour</button>
+            <button type="button" class="btn primary" id="next1">Suivant</button>
+          </div>
+        </form>
+      </div>
+      <div class="step" id="step2">
+        <div class="progress"><span class="done">1. Partie</span><span>2. Détails</span><span>3. Récapitulatif</span></div>
+        <form id="resForm2">
+          <div class="form-group">
+            <label>Votre prénom</label>
+            <input type="text" name="firstname" placeholder="Saisissez votre prénom" required>
+          </div>
+          <div class="form-group">
+            <label>Votre nom</label>
+            <input type="text" name="lastname" placeholder="Saisissez votre nom" required>
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" name="email" placeholder="vous@exemple.com" required>
+          </div>
+          <div class="form-group">
+            <label>Téléphone</label>
+            <input type="tel" name="phone" placeholder="06 12 34 56 78" required>
+          </div>
+          <div class="form-group">
+            <label>Motif de visite (facultatif)</label>
+            <select name="motif">
+              <option value="">Aucun motif précisé</option>
+              <option value="Repas d'affaires">Repas d'affaires</option>
+              <option value="Dîner informel">Dîner informel</option>
+              <option value="Occasion particulière">Occasion particulière</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn tertiary" id="prev2">Retour</button>
+            <button type="button" class="btn primary" id="next2">Envoyer</button>
+          </div>
+          <p class="note">En cliquant sur « Envoyer », j'accepte que ces informations soient utilisées pour traiter ma demande de réservation.</p>
+        </form>
+      </div>
+      <div class="step" id="step3">
+        <div class="progress"><span class="done">1. Partie</span><span class="done">2. Détails</span><span>3. Récapitulatif</span></div>
+        <div class="confirm-box" id="confirmBox"></div>
+        <div class="actions" style="justify-content:center">
+          <button type="button" class="btn tertiary" id="prev3">Retour</button>
+          <button type="button" class="btn primary" id="sendRes">Envoyer la demande</button>
+        </div>
+        <p class="note">Vous recevrez une confirmation par e-mail. La réservation est définitive après notre retour.</p>
+      </div>
+      <div class="form-message ok" id="resOk">Votre demande de réservation a été envoyée. Nous vous répondrons prochainement.</div>
+      <div class="form-message err" id="resErr" data-f-html="messages.erreurReservation"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-f="entetes.contact.surtitre">Nous trouver</span>
+      <h2 data-f="entetes.contact.titre">Informations pratiques</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <h4>Nous trouver</h4>
+        <p data-f-html="adresseHtml"></p>
+        <a data-href-maps href="#" target="_blank" rel="noopener">Afficher la carte →</a>
+      </div>
+      <div class="info-card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+        <h4>Nous contacter par e-mail</h4>
+        <p><a data-href-mail href="#" data-f="email"></a></p>
+      </div>
+      <div class="info-card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <h4>Nous contacter par téléphone</h4>
+        <p><a data-href-tel href="#" data-f="telephone"></a></p>
+      </div>
+      <div class="map-wrap">
+        <iframe data-src-maps src="" title="Carte du restaurant" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+    <form id="contactForm" class="contact-wrap">
+      <div class="form-group">
+        <label>Votre nom</label>
+        <input type="text" name="name" placeholder="Saisissez votre nom" required>
+      </div>
+      <div class="form-group">
+        <label>Votre adresse e-mail</label>
+        <input type="email" name="email" placeholder="Saisissez une adresse e-mail valide" required>
+      </div>
+      <div class="form-group">
+        <label>Votre n° de téléphone</label>
+        <input type="tel" name="phone" placeholder="Saisissez votre numéro de téléphone">
+      </div>
+      <div class="form-group">
+        <label>Objet</label>
+        <input type="text" name="subject" placeholder="Saisissez un objet">
+      </div>
+      <div class="form-group">
+        <label>Votre message</label>
+        <textarea name="message" rows="5" placeholder="Saisissez votre message" maxlength="500"></textarea>
+        <span class="count" id="contactCount">0 / 500</span>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn tertiary" id="resetContact">Annuler</button>
+        <button type="submit" class="btn primary" id="sendContact">Envoyer</button>
+      </div>
+      <div class="form-message ok" id="contactOk">Votre message a été envoyé. Nous vous répondrons prochainement.</div>
+      <div class="form-message err" id="contactErr">Échec de l'envoi du message.</div>
+    </form>
+  </div>
+</section>
+
+<section id="mentions" style="padding-bottom:10px">
+  <div class="container">
+    <h2 style="font-size:1.25rem;margin-bottom:14px;color:var(--fg)">Mentions légales</h2>
+    <div class="mentions">
+      <table id="mentionsTable">
+        <tbody></tbody>
+      </table>
+      <p style="margin-top:14px;font-size:0.8rem;color:var(--muted)" data-f="mentionsNote"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot-grid">
+    <div>
+      <h5 data-f="nomCourt"></h5>
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#carte">La maison</a></li>
+        <li><a href="#horaires">Horaires</a></li>
+        <li><a href="#evenements">Événements</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Réserver</h5>
+      <ul>
+        <li><a href="#reservation">Réservation en ligne</a></li>
+        <li><a data-href-tel href="#" data-f="telephone"></a></li>
+        <li><a data-href-mail href="#" data-f="email"></a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Adresse</h5>
+      <ul data-adresse-lignes></ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-small">© <span data-f="nom"></span>. Tous droits réservés.</div>
+    <div class="foot-small"><a href="#mentions">Mentions légales</a> · <a href="#" id="openCookies">Gérer les cookies</a></div>
+  </div>
+</footer>
+
+<div id="cookies" role="dialog" aria-modal="true" aria-labelledby="cookieTitle">
+  <h3 id="cookieTitle">Cookies</h3>
+  <p>Nous utilisons des cookies pour le fonctionnement du site et pour mesurer l'audience. En cliquant sur « J'accepte », vous consentez à leur utilisation.</p>
+  <div class="actions">
+    <button class="btn tertiary" id="denyCookies">Refuser</button>
+    <button class="btn primary" id="acceptCookies">J'accepte</button>
+  </div>
+</div>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Agrandir l'image">
+  <button class="close" aria-label="Fermer" id="closeLightbox">×</button>
+  <img id="lightboxImg" src="" alt="">
+  <p class="cap" id="lightboxCap"></p>
+</div>
+
+<script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"Restaurant"}</script>
+<script src="boot.js"></script>
+</body>
+</html>
