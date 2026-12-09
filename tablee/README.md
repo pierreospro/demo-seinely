@@ -10,8 +10,17 @@ Adresses :
 |---|---|---|
 | Accès | `/tablee/` | saisie de l'identifiant |
 | Accueil | `/tablee/accueil.html` | choix « site » ou « tableau de bord », changement de restaurant |
-| Site vitrine | `/tablee/site/?c=<id>` | page publique du restaurant |
+| Site vitrine | `siteExterne` du client, sinon `/tablee/site/?c=<id>` | page publique du restaurant |
 | Tableau de bord | `/tablee/admin/?c=<id>` | réservations, service, clients, statistiques |
+
+### Le lien « site » pointe vers le site réellement livré
+
+Chaque client porte un champ `siteExterne` (URL absolue). Quand il est renseigné,
+la carte « Le site du restaurant » de l'accueil ouvre **ce site publié**, pas le
+gabarit : `https://demo.seinely.com/taverne/` pour la taverne,
+`https://seinely.com/demos/la-belle-epoque/` pour La Belle Époque. Osteria et Le
+Bistrot du Port n'ont pas encore de site livré : leur carte ouvre le gabarit
+`/tablee/site/?c=<id>`, qui reste servi pour tous (aperçu piloté par les données).
 
 Identifiants livrés : `belle-epoque` (La Belle Époque — Chez Clara),
 `taverne` (La Taverne Saint-Amant, démo à partir d'informations publiques),
@@ -38,6 +47,7 @@ Le site lit ce fichier dans `site/boot.js`, le tableau de bord dans
 
 Contraintes utiles :
 
+- `siteExterne` (racine du fichier) : URL du site livré au restaurant, ou absent ;
 - `site.horaires` : 7 entrées, **dimanche en premier** (`new Date().getDay()`),
   créneaux en minutes depuis minuit (`[[450, 1020]]` = 7h30 → 17h00) ;
 - `tablee.restaurant.capacite` doit correspondre à la somme des `places` des tables ;

@@ -64,7 +64,13 @@ const $ = (sel) => document.querySelector(sel);
 const pad = (n) => String(n).padStart(2, "0");
 // 24:00 doit se lire « minuit » : une taverne qui sert jusqu'à minuit affichait
 // « fermeture à 24:00 », ce qui n'existe pas en français.
-const hhmm = (min) => (min >= 1440 ? "minuit" : pad(Math.floor(min / 60)) + ":" + pad(min % 60));
+// 1440 = minuit ; au-delà, l'heure bascule sur le lendemain (une taverne
+// ouverte jusqu'à 2 h déclare [1080, 1560] et doit afficher 02:00).
+const hhmm = (min) => {
+  if (min === 1440) return "minuit";
+  const m = min > 1440 ? min - 1440 : min;
+  return pad(Math.floor(m / 60)) + ":" + pad(m % 60);
+};
 
 /* ------------------------------------------------------------------ horaires */
 
@@ -95,12 +101,17 @@ function renderStatus() {
   const chip = $("#statusChip");
   const text = $("#statusText");
   const h = HOURS[day];
-  const open = h.slots.some((s) => mins >= s[0] && mins < s[1]);
 
-  if (open) {
-    const closing = h.slots.find((s) => mins >= s[0] && mins < s[1])[1];
+  // Un créneau peut franchir minuit (18 h → 2 h = [1080, 1560]) : l'appartenance
+  // se teste sur le créneau d'origine, pas sur une plage tronquée à minuit.
+  const dedans = (s) => (s[1] <= 1440
+    ? mins >= s[0] && mins < s[1]
+    : mins >= s[0] || mins < s[1] - 1440);
+  const creneauOuvert = h.slots.find(dedans);
+
+  if (creneauOuvert) {
     chip.className = "status-chip open";
-    text.textContent = "Ouvert — fermeture à " + hhmm(closing);
+    text.textContent = "Ouvert — fermeture à " + hhmm(creneauOuvert[1]);
     return;
   }
 
@@ -210,7 +221,10 @@ const state = { people: "2", service: "", date: "", time: "" };
   sel.setCustomValidity("");
   let options = "";
   slots.forEach((s) => {
-    for (let m = s[0]; m < s[1]; m += 30) options += "<option value='" + hhmm(m) + "'>" + hhmm(m) + "</option>";
+    // On ne propose pas de créneau après minuit sur un formulaire daté du jour :
+    // la dernière heure réservable reste 23:30, la taverne reste ouverte au-delà.
+    const fin = Math.min(s[1], 1440);
+    for (let m = s[0]; m < fin; m += 30) options += "<option value='" + hhmm(m) + "'>" + hhmm(m) + "</option>";
   });
   sel.innerHTML = options;
   sel.value = sel.options.length ? sel.options[0].value : "";

@@ -8,7 +8,7 @@ const CLE_SESSION = "seinely.demo.client";
 
 // Incrémenter à chaque publication touchant app.js/style.css/theme.css : GitHub Pages
 // sert ces fichiers avec 10 minutes de cache, un correctif resterait invisible.
-const VERSION = "3";
+const VERSION = "4";
 
 const params = new URLSearchParams(location.search);
 const idDemande = (params.get("c") || params.get("client") || "").trim();

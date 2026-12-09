@@ -2,8 +2,8 @@
 // passe par ici : une seule règle métier, utilisée par l'Aperçu, la vue
 // Réservations et le panneau de détail.
 
-import * as store from './store.js';
-import { todayISO } from './utils.js';
+import * as store from './store.js?v=4';
+import { todayISO } from './utils.js?v=4';
 
 export const ACTION_LABELS = {
   confirmer: 'Réservation confirmée',

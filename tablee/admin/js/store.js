@@ -10,17 +10,17 @@
 // ou une réponse valide de /api/restaurant. Aucune vue n'est dupliquée pour
 // l'un ou l'autre mode.
 
-import { isoLocal, setTodayOverride } from './utils.js';
-import { buildDemo } from './seed.js';
-import { clientCourant } from './client.js';
+import { isoLocal, setTodayOverride } from './utils.js?v=4';
+import { buildDemo } from './seed.js?v=4';
+import { clientCourant } from './client.js?v=4';
 
 // Une clé de stockage par restaurant : la démo de l'un ne déborde pas sur
 // l'autre quand on change d'identifiant dans le même navigateur.
-const STORAGE_KEY_BASE = 'tablee.demo.v2';
+const STORAGE_KEY_BASE = 'tablee.demo.v3';
 let STORAGE_KEY = STORAGE_KEY_BASE;
 // Ancienne clé (v1) : le jeu de démo a changé de contenu, on ne veut pas servir
 // des données incohérentes à un navigateur qui aurait déjà chargé la v1.
-const LEGACY_KEYS = ['tablee.demo.v1'];
+const LEGACY_KEYS = ['tablee.demo.v1', 'tablee.demo.v2'];
 const COLLECTIONS = ['restaurant', 'tables', 'clients', 'reservations'];
 const API_BASE = '/api';
 

@@ -1,16 +1,16 @@
 // Écran 1 — Aperçu du jour.
 // Volontairement 4 indicateurs : la page doit respirer.
 
-import * as store from '../store.js';
+import * as store from '../store.js?v=4';
 import {
   dayCoverage, dayRevenue, nextArrival, todayArrivals, freeSlots, isMidi,
-} from '../metrics.js';
+} from '../metrics.js?v=4';
 import {
   esc, fmtDateLong, fmtEuro, fmtNum, isoAddDays, isoLocal, minutesOf, todayISO,
-} from '../utils.js';
-import { statutBadge, emptyState, showToast } from '../ui.js';
-import { applyAction, allowedActions } from '../actions.js';
-import { openResaDrawer } from '../resa-drawer.js';
+} from '../utils.js?v=4';
+import { statutBadge, emptyState, showToast } from '../ui.js?v=4';
+import { applyAction, allowedActions } from '../actions.js?v=4';
+import { openResaDrawer } from '../resa-drawer.js?v=4';
 
 export const meta = {
   title: 'Aperçu',
@@ -77,20 +77,25 @@ export async function render(ctx) {
     terminees: todayAll.filter((r) => r.statut === 'terminee').length,
   };
   const pct = Math.round(coverage.taux * 100);
+  // Un établissement qui n'ouvre qu'en soirée (taverne, dîner seul) ne doit pas
+  // lire « Midi 0 » ni « deux services » : le sous-titre suit sa configuration.
+  const aMidi = (restaurant.creneauxMidi || []).length > 0;
+  const aSoir = (restaurant.creneauxSoir || []).length > 0;
+  const servicesLabel = aMidi && aSoir ? 'deux services' : 'un service';
 
   const kpis = `
     <div class="kpis">
       <div class="kpi">
         <div class="kpi-label">Couverts confirmés</div>
         <div class="kpi-value" data-testid="kpi-couverts" data-value="${coverage.total}">${fmtNum(coverage.total)} <small>/ ${fmtNum(coverage.capacite)}</small></div>
-        <div class="kpi-sub">Midi <strong>${fmtNum(coverage.midi)}</strong> · Soir <strong>${fmtNum(coverage.soir)}</strong>${
+        <div class="kpi-sub">${aMidi ? `Midi <strong>${fmtNum(coverage.midi)}</strong> · ` : ''}Soir <strong>${fmtNum(coverage.soir)}</strong>${
           coverage.couvertsAttente ? ` · +${fmtNum(coverage.couvertsAttente)} en attente` : ''
         }</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Taux de remplissage</div>
         <div class="kpi-value" data-testid="kpi-remplissage" data-value="${pct}">${pct} %</div>
-        <div class="kpi-sub">${fmtNum(counts.total)} réservations · ${fmtNum(coverage.capacite)} places sur deux services</div>
+        <div class="kpi-sub">${fmtNum(counts.total)} réservations · ${fmtNum(coverage.capacite)} places sur ${servicesLabel}</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Prochaine arrivée</div>

@@ -1,13 +1,13 @@
 // Écran 3 — Service / plan de salle : timeline des tables pour un service
 // donné (midi ou soir), avec l'affectation et les couverts par créneau.
 
-import * as store from '../store.js';
-import { isCounted, serviceOf } from '../metrics.js';
+import * as store from '../store.js?v=4';
+import { isCounted, serviceOf } from '../metrics.js?v=4';
 import {
   esc, fmtDateLong, fmtNum, minutesOf, todayISO, weekdayIndex,
-} from '../utils.js';
-import { emptyState } from '../ui.js';
-import { openResaDrawer } from '../resa-drawer.js';
+} from '../utils.js?v=4';
+import { emptyState } from '../ui.js?v=4';
+import { openResaDrawer } from '../resa-drawer.js?v=4';
 
 export const meta = {
   title: 'Service',

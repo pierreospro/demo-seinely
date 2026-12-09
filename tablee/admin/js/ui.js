@@ -2,7 +2,7 @@
 // (drawer accessible au clavier), notifications, dialogues de confirmation,
 // états vides / erreur.
 
-import { esc } from './utils.js';
+import { esc } from './utils.js?v=4';
 
 export const STATUT_LABELS = {
   confirmee: 'Confirmée',

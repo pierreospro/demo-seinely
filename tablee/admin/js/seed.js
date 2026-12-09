@@ -7,7 +7,7 @@
 // La génération est déterministe pour une date donnée (PRNG semé par le jour),
 // donc une réinitialisation produit exactement le même jeu le même jour.
 
-import { isoLocal, isoAddDays, minutesOf, roundTo, weekdayIndex, normalize } from './utils.js';
+import { isoLocal, isoAddDays, minutesOf, roundTo, weekdayIndex, normalize } from './utils.js?v=4';
 
 const MIDI_END_MIN = 15 * 60; // frontière midi / soir
 
@@ -267,19 +267,23 @@ export function buildDemo(template, now = new Date(), previousRestaurant = null)
   // ── Aujourd'hui : construit autour de l'heure courante ────────────────────
   const nowMin = now.getHours() * 60 + now.getMinutes();
 
-  // Midi : plan fixe et crédible, statut cohérent avec l'heure.
-  const midiPlan = [
-    ['12:00', 4], ['12:15', 2], ['12:30', 6], ['12:45', 4],
-    ['13:00', 3], ['13:15', 2], ['13:30', 5], ['13:45', 2],
-  ];
-  for (const [heure, couverts] of midiPlan) {
-    const start = minutesOf(heure);
-    const statut = start + dur <= nowMin ? 'terminee' : (rng() < 0.25 ? 'attente' : 'confirmee');
-    addResa(anchorISO, heure, couverts, statut, { source: source(rng) });
+  // Midi : plan fixe et crédible, statut cohérent avec l'heure — **seulement si le
+  // restaurant sert le midi**. Un établissement qui ouvre à 18 h ne doit pas se
+  // réveiller avec 28 couverts à 12 h dans son tableau de bord.
+  if ((restaurant.creneauxMidi || []).length) {
+    const midiPlan = [
+      ['12:00', 4], ['12:15', 2], ['12:30', 6], ['12:45', 4],
+      ['13:00', 3], ['13:15', 2], ['13:30', 5], ['13:45', 2],
+    ];
+    for (const [heure, couverts] of midiPlan) {
+      const start = minutesOf(heure);
+      const statut = start + dur <= nowMin ? 'terminee' : (rng() < 0.25 ? 'attente' : 'confirmee');
+      addResa(anchorISO, heure, couverts, statut, { source: source(rng) });
+    }
+    // Un no-show et une annulation au midi (données de démo assumées).
+    addResa(anchorISO, '12:45', 2, 'no_show');
+    addResa(anchorISO, '13:15', 4, 'annulee', { assign: false, motif: 'Réservation en double' });
   }
-  // Un no-show et une annulation au midi (données de démo assumées).
-  addResa(anchorISO, '12:45', 2, 'no_show');
-  addResa(anchorISO, '13:15', 4, 'annulee', { assign: false, motif: 'Réservation en double' });
 
   // Soir : un début de service complet (statut cohérent avec l'heure), puis des
   // arrivées calées sur l'heure courante pour que la page « Aujourd'hui » reste

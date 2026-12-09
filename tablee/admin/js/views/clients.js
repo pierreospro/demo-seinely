@@ -1,14 +1,14 @@
 // Écran 4 — Clients : liste, recherche, fiche détaillée avec historique et
 // préférences modifiables (persistées).
 
-import * as store from '../store.js';
-import { clientSummary } from '../metrics.js';
+import * as store from '../store.js?v=4';
+import { clientSummary } from '../metrics.js?v=4';
 import {
   esc, fmtDateMedium, fmtDateNumeric, fmtNum, normalize, digitsOnly, todayISO,
-} from '../utils.js';
+} from '../utils.js?v=4';
 import {
   openDrawer, updateDrawer, closeDrawer, statutBadge, emptyState, showToast,
-} from '../ui.js';
+} from '../ui.js?v=4';
 
 export const meta = {
   title: 'Clients',

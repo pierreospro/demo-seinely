@@ -4,15 +4,15 @@
 // fonctionne aussi bien à la racine d'un domaine que dans un sous-dossier
 // GitHub Pages, sans réécriture serveur.
 
-import * as store from './store.js';
-import * as metrics from './metrics.js';
-import { closeDrawer, errorState, showToast } from './ui.js';
-import * as apercu from './views/apercu.js';
-import * as reservations from './views/reservations.js';
-import * as service from './views/service.js';
-import * as clients from './views/clients.js';
-import * as statistiques from './views/statistiques.js';
-import * as parametres from './views/parametres.js';
+import * as store from './store.js?v=4';
+import * as metrics from './metrics.js?v=4';
+import { closeDrawer, errorState, showToast } from './ui.js?v=4';
+import * as apercu from './views/apercu.js?v=4';
+import * as reservations from './views/reservations.js?v=4';
+import * as service from './views/service.js?v=4';
+import * as clients from './views/clients.js?v=4';
+import * as statistiques from './views/statistiques.js?v=4';
+import * as parametres from './views/parametres.js?v=4';
 
 const VIEWS = { apercu, reservations, service, clients, statistiques, parametres };
 const DEFAULT_VIEW = 'apercu';

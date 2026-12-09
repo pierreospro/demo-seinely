@@ -8,7 +8,7 @@
 // • taux de remplissage = couverts confirmés / capacité des services ouverts.
 // • taux de no-show = no_show / (toutes les réservations dues, annulées exclues).
 
-import { minutesOf, isoAddDays, normalize, digitsOnly } from './utils.js';
+import { minutesOf, isoAddDays, normalize, digitsOnly } from './utils.js?v=4';
 
 export const MIDI_END_MIN = 15 * 60;
 export const COUNTED_STATUTS = ['confirmee', 'terminee'];
@@ -30,13 +30,23 @@ export function coversOf(list) {
 }
 
 /** Couverts confirmés d'une journée, répartis par service (+ attente). */
+/**
+ * Capacité d'un service, en distinguant « valeur absente » (on retombe sur la
+ * capacité globale) et « 0 » (le service n'existe pas : taverne ouverte le soir).
+ */
+function capaciteService(restaurant, cle) {
+  const brut = restaurant[cle];
+  if (brut === undefined || brut === null || brut === '') return Number(restaurant.capacite) || 0;
+  return Number(brut) || 0;
+}
+
 export function dayCoverage(reservations, dateISO, restaurant) {
   const day = reservations.filter((r) => r.date === dateISO && isCounted(r));
   const attente = reservations.filter((r) => r.date === dateISO && r.statut === 'attente');
   const midi = coversOf(day.filter((r) => isMidi(r.heure)));
   const soir = coversOf(day.filter((r) => !isMidi(r.heure)));
-  const capacite = Number(restaurant.capaciteMidi || restaurant.capacite || 0)
-    + Number(restaurant.capaciteSoir || restaurant.capacite || 0);
+  const capacite = capaciteService(restaurant, 'capaciteMidi')
+    + capaciteService(restaurant, 'capaciteSoir');
   return {
     midi,
     soir,
@@ -90,8 +100,7 @@ export function todayList(reservations, dateISO) {
  */
 export function freeSlots(restaurant, reservations, dateISO, service, minPlaces = 2) {
   const slots = service === 'midi' ? restaurant.creneauxMidi : restaurant.creneauxSoir;
-  const capacite = Number(service === 'midi' ? restaurant.capaciteMidi : restaurant.capaciteSoir)
-    || Number(restaurant.capacite) || 0;
+  const capacite = capaciteService(restaurant, service === 'midi' ? 'capaciteMidi' : 'capaciteSoir');
   const dur = Number(restaurant.dureeServiceMin) || 90;
   const dayResas = reservations.filter((r) => r.date === dateISO && isCounted(r) && serviceOf(r.heure) === service);
   return slots.map((heure) => {

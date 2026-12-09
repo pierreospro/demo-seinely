@@ -1,14 +1,14 @@
 // Écran 5 — Statistiques : séries calculées uniquement depuis les
 // réservations du jeu de démonstration. Graphique en SVG natif, sans librairie.
 
-import * as store from '../store.js';
+import * as store from '../store.js?v=4';
 import {
   dailyCovers, noShowStats, periodCovers, sourceBreakdown, isCounted,
-} from '../metrics.js';
+} from '../metrics.js?v=4';
 import {
   esc, fmtDateMedium, fmtDec, fmtNum, fmtPct, isoAddDays, todayISO,
-} from '../utils.js';
-import { SOURCE_LABELS } from '../ui.js';
+} from '../utils.js?v=4';
+import { SOURCE_LABELS } from '../ui.js?v=4';
 
 export const meta = {
   title: 'Statistiques',

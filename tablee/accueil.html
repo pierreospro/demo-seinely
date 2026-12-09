@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Accueil — Démonstration Seinely</title>
 <meta name="color-scheme" content="light">
-<link rel="stylesheet" href="css/acces.css?v=3">
+<link rel="stylesheet" href="css/acces.css?v=4">
 </head>
 <body>
 
@@ -24,8 +24,9 @@
 <nav class="choix" aria-label="Espaces du restaurant">
   <a class="bouton-bloc" id="lien-site" href="#">
     <strong>Le site du restaurant</strong>
-    <span>La page publique : horaires, carte, photos, réservation en ligne.</span>
-    <em>Ouvrir le site →</em>
+    <span id="desc-site">La page publique : horaires, carte, photos, réservation en ligne.</span>
+    <small id="hote-site" hidden></small>
+    <em id="action-site">Ouvrir le site →</em>
   </a>
   <a class="bouton-bloc" id="lien-admin" href="#">
     <strong>Le tableau de bord</strong>
@@ -51,7 +52,7 @@
 <p class="pied">Données fictives : les réservations, clients et chiffres sont générés pour la démonstration.</p>
 
 <script type="module">
-  import { chargerClient, listerClients, memoriser, oublier, urlsPour, identifiantDemande } from './js/session.js?v=3';
+  import { chargerClient, listerClients, memoriser, oublier, urlsPour, identifiantDemande } from './js/session.js?v=4';
 
   const id = identifiantDemande();
 
@@ -77,8 +78,23 @@
     ].filter(Boolean).join(' · ');
     document.getElementById('id-courant').textContent = client.id;
 
+    // Priorité au site réellement livré au restaurant ; le gabarit généré
+    // (/tablee/site/?c=…) ne sert que pour un client qui n'a pas encore de site.
     const urls = urlsPour(client.id);
-    document.getElementById('lien-site').href = urls.site;
+    const lienSite = document.getElementById('lien-site');
+    lienSite.href = client.siteExterne || urls.site;
+    const descSite = document.getElementById('desc-site');
+    const hoteSite = document.getElementById('hote-site');
+    const actionSite = document.getElementById('action-site');
+    if (client.siteExterne) {
+      descSite.textContent = 'Le site publié pour ce restaurant : horaires, carte, photos, contact.';
+      hoteSite.textContent = client.siteExterneNote || client.siteExterne.replace(/^https?:\/\//, '').replace(/\/$/, '');
+      hoteSite.hidden = false;
+      actionSite.textContent = 'Ouvrir le site publié →';
+    } else {
+      descSite.textContent = 'Aperçu généré à partir des mêmes données que le tableau de bord — pas encore de site publié pour ce restaurant.';
+      actionSite.textContent = 'Ouvrir l\'aperçu →';
+    }
     document.getElementById('lien-admin').href = urls.admin;
 
     // Le sélecteur liste les autres restaurants sans révéler de secret : les

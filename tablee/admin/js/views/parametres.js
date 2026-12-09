@@ -1,11 +1,11 @@
 // Écran 6 — Paramètres : établissement, services et créneaux, données de démo.
 // Les formulaires persistent dans localStorage via store.saveRestaurant().
 
-import * as store from '../store.js';
+import * as store from '../store.js?v=4';
 import {
   esc, fmtDateLong, fmtDateTime, fmtNum, isHHMM, minutesOf,
-} from '../utils.js';
-import { confirmDialog, showToast } from '../ui.js';
+} from '../utils.js?v=4';
+import { confirmDialog, showToast } from '../ui.js?v=4';
 
 export const meta = {
   title: 'Paramètres',

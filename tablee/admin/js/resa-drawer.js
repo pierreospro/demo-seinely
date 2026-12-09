@@ -1,14 +1,14 @@
 // Panneau de détail d'une réservation, partagé par l'Aperçu et la vue
 // Réservations. Toutes les actions y persistent via actions.js.
 
-import * as store from './store.js';
-import { applyAction, allowedActions, ACTION_LABELS } from './actions.js';
+import * as store from './store.js?v=4';
+import { applyAction, allowedActions, ACTION_LABELS } from './actions.js?v=4';
 import {
   openDrawer, updateDrawer, closeDrawer, statutBadge, sourceBadge, showToast, confirmDialog,
-} from './ui.js';
+} from './ui.js?v=4';
 import {
   esc, fmtDateLong, fmtDateTime, fmtNum, todayISO,
-} from './utils.js';
+} from './utils.js?v=4';
 
 const HIST_LIMIT = 5;
 

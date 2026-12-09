@@ -2,13 +2,13 @@
 // Filtres, recherche, tri, tableau paginé et panneau de détail avec actions
 // qui persistent réellement.
 
-import * as store from '../store.js';
-import { filterReservations, isMidi } from '../metrics.js';
+import * as store from '../store.js?v=4';
+import { filterReservations, isMidi } from '../metrics.js?v=4';
 import {
   esc, fmtDateMedium, fmtNum, minutesOf, todayISO,
-} from '../utils.js';
-import { statutBadge, emptyState, showToast, SOURCE_LABELS, STATUT_LABELS, STATUT_ORDER } from '../ui.js';
-import { openResaDrawer } from '../resa-drawer.js';
+} from '../utils.js?v=4';
+import { statutBadge, emptyState, showToast, SOURCE_LABELS, STATUT_LABELS, STATUT_ORDER } from '../ui.js?v=4';
+import { openResaDrawer } from '../resa-drawer.js?v=4';
 
 const PAGE_SIZE = 40;
 const FILTRES = [
