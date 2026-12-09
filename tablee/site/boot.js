@@ -6,6 +6,10 @@
 
 const CLE_SESSION = "seinely.demo.client";
 
+// Incrémenter à chaque publication touchant app.js/style.css/theme.css : GitHub Pages
+// sert ces fichiers avec 10 minutes de cache, un correctif resterait invisible.
+const VERSION = "3";
+
 const params = new URLSearchParams(location.search);
 const idDemande = (params.get("c") || params.get("client") || "").trim();
 const idStocke = (localStorage.getItem(CLE_SESSION) || "").trim();
@@ -173,7 +177,7 @@ async function demarrer() {
 
   // app.js est chargé après les données : il lit window.__CLIENT__.
   const script = document.createElement("script");
-  script.src = "app.js";
+  script.src = "app.js?v=" + VERSION;
   script.defer = false;
   document.body.appendChild(script);
 }

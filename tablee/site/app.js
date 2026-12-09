@@ -157,7 +157,13 @@ function renderGallery() {
   grid.querySelectorAll(".gal-item").forEach((btn) => {
     btn.addEventListener("click", () => openLightbox(Number(btn.dataset.index), list));
   });
-  $("#viewAllBtn").textContent = galleryExpanded ? "Afficher moins" : "Afficher tout";
+  // Une galerie de 6 vignettes ou moins n'a pas besoin de bouton : il ne faisait rien.
+  const bouton = $("#viewAllBtn");
+  if (bouton) {
+    const inutile = GALLERY.length <= 6;
+    bouton.parentElement.hidden = inutile;
+    bouton.textContent = galleryExpanded ? "Afficher moins" : "Afficher tout";
+  }
 }
 
 /* ------------------------------------------------------------------ lightbox */
