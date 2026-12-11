@@ -1,0 +1,844 @@
+/* ==========================================================================
+   Style de la page fleuriste — aucune donnée métier ici : nom, adresse et
+   téléphone vivent uniquement dans index.html, que la porte chiffre.
+   Archétype « Atelier » : papier, pierre, feuillage. Pas de dégradé (sauf le
+   voile du hero, nécessaire à la lisibilité), pas d'ombre, pas de pastel.
+   Le vert feuillage est réservé aux ACTIONS ; la terre cuite à la décoration.
+   Contrastes mesurés : voir RAPPORT.md (contrast_audit.py sur ces paires).
+   ========================================================================== */
+
+:root{
+  /* Fonds */
+  --paper:#F7F2E8;          /* crème papier */
+  --sand:#EDE3D2;           /* sable */
+  --ink:#1F1B16;            /* bande encre */
+  /* Encres */
+  --ink-2:#3F3831;          /* texte courant — 10.33:1 sur papier, 9.07:1 sur sable */
+  --ink-3:#6E6557;          /* texte discret — 5.14:1 sur papier (NE PAS utiliser sur sable : 4.51:1) */
+  --cream:#F4EEE2;          /* texte sur encre — 14.82:1 */
+  --cream-2:#C9C0AE;        /* texte discret sur encre — 9.49:1 */
+  /* Traits */
+  --stone:#D8CCB8;          /* filet sur papier */
+  --stone-2:rgba(244,238,226,.16); /* filet sur encre */
+  /* Action + décoration */
+  --moss:#2F5138;           /* boutons — 7.72:1 avec le crème */
+  --moss-deep:#24402C;      /* survol — 9.85:1 avec le crème */
+  --clay:#74543C;           /* numéros, filets décoratifs — 5.37:1 sur sable */
+
+  /* Typographie : la voix 05 du système Seinely (typokit.py) */
+  --display:'EB Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+
+  --wrap:1240px;
+  --pad:clamp(20px,5vw,64px);
+  --section:clamp(56px,8vw,112px);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+/* Contenu présent pour les lecteurs d'écran et le plan du document, invisible
+   à l'écran. Utilisé pour le titre de la section « avis » et la légende du
+   tableau d'horaires. */
+.sr{
+  position:absolute;
+  width:1px;height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink-2);
+  font-family:var(--sans);
+  font-size:1.0625rem;
+  line-height:1.62;
+  font-synthesis-weight:none;
+  -webkit-font-smoothing:antialiased;
+}
+
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{list-style:none;padding:0}
+
+/* Le conteneur unique : tout aligne sur la même gouttière. */
+.wrap{
+  width:min(var(--wrap),100% - 2 * var(--pad));
+  margin-inline:auto;
+}
+
+/* --------------------------------------------------------------------------
+   Briques typographiques
+   -------------------------------------------------------------------------- */
+
+h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--ink);letter-spacing:-.008em}
+
+.eyebrow{
+  font-family:var(--sans);
+  /* 11,2 px était trop petit pour un intitulé porteur de sens (accessibilité). */
+  font-size:.75rem;
+  font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--clay);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.eyebrow::before{
+  content:"";
+  width:26px;
+  height:1px;
+  background:currentColor;
+  flex:0 0 auto;
+  opacity:.75;
+}
+/* Sur fond encre, la terre cuite tombe sous 4.5:1 : on passe au crème discret. */
+.rue .eyebrow,
+.pied .eyebrow{color:var(--cream-2)}
+
+.sec-tete{margin-bottom:clamp(28px,4vw,54px);display:grid;gap:14px;max-width:44rem}
+
+.lead{
+  font-family:var(--display);
+  font-size:clamp(1.2rem,1.7vw,1.45rem);
+  line-height:1.5;
+  color:var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   En-tête
+   -------------------------------------------------------------------------- */
+
+.tete{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(247,242,232,.94);
+  backdrop-filter:saturate(120%) blur(8px);
+  border-bottom:1px solid var(--stone);
+}
+.tete__in{
+  width:min(var(--wrap),100% - 2 * var(--pad));
+  margin-inline:auto;
+  min-height:74px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+.tete__nom{
+  color:var(--ink);
+  text-decoration:none;
+  display:inline-grid;
+  gap:5px;
+  align-content:center;
+  justify-items:start;
+  min-height:44px;
+}
+.tete__nom b{
+  font-family:var(--display);
+  font-size:1.34rem;
+  font-weight:400;
+  line-height:1.05;
+  letter-spacing:.005em;
+}
+.tete__nom span{
+  font-family:var(--sans);
+  font-size:.7rem;
+  font-weight:500;
+  letter-spacing:.19em;
+  text-transform:uppercase;
+  color:var(--ink-2);
+}
+.tete__droite{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px)}
+.tete__tel{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  min-height:44px;
+  padding:0 4px;
+  font-weight:500;
+  color:var(--ink);
+  text-decoration:none;
+  font-variant-numeric:tabular-nums;
+  border-bottom:1px solid transparent;
+  transition:border-color .2s ease,color .2s ease;
+}
+.tete__tel:hover{border-bottom-color:var(--moss);color:var(--moss)}
+.tete__tel svg{width:18px;height:18px;flex:0 0 auto}
+
+/* Pastille ouvert / fermé — état calculé en Europe/Paris (app.js) */
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 13px;
+  border:1px solid var(--stone);
+  border-radius:999px;
+  font-size:.8rem;
+  font-weight:500;
+  line-height:1.2;
+  color:var(--ink);
+  white-space:nowrap;
+  background:var(--paper);
+}
+.badge__pt{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--ink-3);
+  flex:0 0 auto;
+}
+.badge[data-etat="ouvert"] .badge__pt{background:var(--moss);box-shadow:0 0 0 3px rgba(47,81,56,.18)}
+.badge[data-etat="ferme"] .badge__pt{background:var(--clay);opacity:.75}
+.badge[data-etat="ferme"] .badge__det{color:var(--ink-3)}
+.badge--grand{
+  font-size:.9rem;
+  padding:11px 16px;
+  background:var(--paper);
+  border-color:var(--stone);
+}
+.badge--grand .badge__pt{width:8px;height:8px}
+
+/* --------------------------------------------------------------------------
+   Hero — devanture
+   -------------------------------------------------------------------------- */
+
+.hero{
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  min-height:clamp(520px,86vh,780px);
+  background:var(--ink);
+  overflow:hidden;
+  isolation:isolate;
+}
+.hero__img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  /* La façade est déjà sombre à gauche (luminance 70–98) et claire à droite
+     (135–142) : on garde l'enseigne à droite, le bloc de texte à gauche. */
+  object-position:64% 50%;
+  z-index:-2;
+}
+.hero__voile{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  /* Dégradé HORIZONTAL : le texte a sa marge solide, la devanture reste lisible. */
+  background:linear-gradient(94deg,
+    rgba(20,17,13,.89) 0%,
+    rgba(20,17,13,.80) 26%,
+    rgba(20,17,13,.48) 52%,
+    rgba(20,17,13,.12) 74%,
+    rgba(20,17,13,0) 100%);
+}
+.hero__txt{
+  position:relative;
+  width:min(var(--wrap),100% - 2 * var(--pad));
+  margin-inline:auto;
+  padding-block:clamp(120px,20vh,180px) clamp(36px,6vh,60px);
+  display:grid;
+  gap:clamp(16px,2.4vw,26px);
+  justify-items:start;
+}
+.hero__col{max-width:34rem;display:grid;gap:clamp(14px,2vw,22px);justify-items:start}
+.hero .eyebrow{color:rgba(244,238,226,.9)}
+.hero h1{
+  font-size:clamp(2.7rem,6.2vw,5.2rem);
+  line-height:.96;
+  color:var(--cream);
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.hero h1 span{display:block}
+/* Le titre est mesuré contre cette colonne : voir QA « h1 vs colonne ». */
+.hero__col{max-width:min(34rem,100%)}
+.hero__acc{
+  color:rgba(244,238,226,.94);
+  font-size:clamp(1rem,1.35vw,1.125rem);
+  line-height:1.55;
+  max-width:30rem;
+}
+.hero__act{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+/* Pas de légende sur le hero : l'adresse est dans le bandeau juste dessous,
+   et un crème à 72 % sur une photo claire ne tiendrait pas le contraste (la
+   zone droite de la devanture mesure une luminance moyenne de 102). */
+
+/* --------------------------------------------------------------------------
+   Boutons — la couleur de marque ne sert qu'ici
+   -------------------------------------------------------------------------- */
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:48px;
+  padding:0 22px;
+  border:1px solid transparent;
+  border-radius:2px;
+  font:500 .95rem/1 var(--sans);
+  letter-spacing:.015em;
+  text-decoration:none;
+  cursor:pointer;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+}
+.btn svg{width:17px;height:17px;flex:0 0 auto}
+.btn--plein{background:var(--moss);color:var(--cream);border-color:var(--moss)}
+.btn--plein:hover{background:var(--moss-deep);border-color:var(--moss-deep)}
+.btn--ligne{
+  background:transparent;
+  color:var(--ink);
+  border-color:var(--stone);
+}
+.btn--ligne:hover{border-color:var(--ink);background:var(--ink);color:var(--cream)}
+.hero .btn--ligne,.rue .btn--ligne{border-color:rgba(244,238,226,.5);color:var(--cream)}
+/* Le contour à 50 % disparaissait sur les pavés clairs de la photo : voile local
+   + trait plus franc, sans toucher au bouton sur fond clair (règle du dessus). */
+.hero .btn--ligne{
+  border-color:rgba(244,238,226,.92);
+  background:rgba(18,22,17,.34);
+  backdrop-filter:blur(2px);
+}
+.hero .btn--ligne:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+
+/* --------------------------------------------------------------------------
+   Bandeau de faits (encre)
+   -------------------------------------------------------------------------- */
+
+.faits{background:var(--ink);color:var(--cream)}
+.faits__in{
+  width:min(var(--wrap),100% - 2 * var(--pad));
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:1.1fr 1fr .9fr;
+}
+.faits li{
+  padding:24px 0 26px clamp(0px,2vw,26px);
+  display:grid;
+  gap:7px;
+  align-content:start;
+}
+.faits li + li{border-left:1px solid var(--stone-2);padding-left:clamp(18px,2.6vw,34px)}
+.faits li:first-child{padding-left:0}
+.faits__k{
+  /* .66rem (10,6 px) tombait sous le plancher de lisibilité ; 12 px sur fond encre reste compact. */
+  font-size:.75rem;
+  font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--cream-2);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.faits__k svg{width:15px;height:15px;flex:0 0 auto;opacity:.8}
+.faits__v{
+  color:var(--cream);
+  font-size:1rem;
+  font-weight:400;
+  font-variant-numeric:tabular-nums;
+}
+.faits__v small{color:var(--cream-2);font-size:.82rem;display:block;letter-spacing:.01em}
+
+/* --------------------------------------------------------------------------
+   Le métier
+   -------------------------------------------------------------------------- */
+
+.metier{padding-block:var(--section)}
+.metier__in{
+  width:min(var(--wrap),100% - 2 * var(--pad));
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:.72fr 1.28fr;
+  gap:clamp(26px,5vw,80px);
+  align-items:start;
+}
+.metier__tete{display:grid;gap:16px;position:sticky;top:110px}
+.metier h2{font-size:clamp(1.75rem,3vw,2.6rem);line-height:1.08}
+.metier__txt{
+  display:grid;
+  gap:20px;
+  max-width:56ch;
+  /* Aligne la première ligne sur le titre et non sur le sur-titre
+     (sur-titre 13 px + gouttière 16 px = 29 px). */
+  padding-top:29px;
+}
+.metier__txt p{color:var(--ink-2)}
+.metier__txt p + p{margin-top:2px}
+
+/* --------------------------------------------------------------------------
+   Ce qu'on commande (sable)
+   -------------------------------------------------------------------------- */
+
+.commande{background:var(--sand);padding-block:var(--section)}
+.commande__in{width:min(var(--wrap),100% - 2 * var(--pad));margin-inline:auto}
+.commande .sec-tete{max-width:40rem}
+.commande__grille{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(14px,2vw,26px);
+}
+.carte{
+  background:var(--paper);
+  border:1px solid var(--stone);
+  padding:clamp(22px,2.4vw,32px);
+  display:grid;
+  gap:12px;
+  align-content:start;
+}
+.carte__icone{color:var(--clay);line-height:0}
+.carte__icone svg{width:26px;height:26px}
+.carte h3{font-size:clamp(1.3rem,1.7vw,1.55rem);line-height:1.15}
+.carte p{font-size:1rem;color:var(--ink-2)}
+.commande__note{
+  margin-top:clamp(22px,3vw,34px);
+  padding-top:18px;
+  border-top:1px solid rgba(116,84,60,.28);
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 18px;
+  align-items:baseline;
+  font-size:.92rem;
+  color:var(--ink-2);
+}
+.commande__note strong{font-weight:600;color:var(--ink)}
+
+/* --------------------------------------------------------------------------
+   Galerie
+   -------------------------------------------------------------------------- */
+
+.galerie{padding-block:var(--section)}
+.galerie__in{width:min(var(--wrap),100% - 2 * var(--pad));margin-inline:auto}
+/* Le portrait donne la hauteur, la colonne de droite s'y aligne sur deux
+   rangées de 1fr. Une grille à trois colonnes laissait un vide d'environ 300 px
+   sous la légende du portrait (mesuré : hauteur du portrait fixée par son
+   ratio, rangées plus hautes que lui). */
+.galerie__grille{
+  display:grid;
+  /* 0,54 : le portrait mesure alors ~420 px de large sur 1440 (741 px de haut)
+     au lieu de 645 × 1146 pour 1,12 — la galerie occupait 1 146 px de haut. */
+  grid-template-columns:0.54fr 1fr;
+  gap:clamp(12px,1.5vw,20px);
+  align-items:stretch;
+}
+.ph{margin:0;display:grid;gap:10px;align-content:start;min-width:0}
+.ph__cadre{
+  position:relative;
+  overflow:hidden;
+  background:var(--sand);
+  border:1px solid var(--stone);
+  min-height:0;
+}
+/* L'image est sortie du flux : sinon sa hauteur intrinsèque (510 px) impose la
+   hauteur des rangées et la galerie devient plus haute que le portrait, ce qui
+   recrée un décalage de 675 px entre les deux colonnes. */
+.ph__cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph figcaption{
+  font-size:.875rem;
+  line-height:1.45;
+  color:var(--ink-3);
+  /* Deux lignes réservées : sans cela, une légende d'une ligne laisse son cadre
+     plus haut que celui du voisin et les légendes ne s'alignent plus (mesuré :
+     20 px d'écart à 1024 px entre deux vignettes de la même rangée). */
+  min-height:2.9em;
+}
+.ph--portrait{grid-column:1;grid-row:1}
+.ph--portrait .ph__cadre{aspect-ratio:800 / 1422}
+.galerie__cote{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:clamp(12px,1.5vw,20px);
+  min-height:0;
+}
+.galerie__cote .ph{grid-template-rows:minmax(0,1fr) auto;align-content:stretch;min-height:0}
+.galerie__cote .ph__cadre{height:100%}
+.ph--c{grid-column:1 / span 2}
+
+/* --------------------------------------------------------------------------
+   La rue (encre)
+   -------------------------------------------------------------------------- */
+
+.rue{background:var(--ink);color:var(--cream);padding-block:var(--section)}
+.rue__in{width:min(var(--wrap),100% - 2 * var(--pad));margin-inline:auto}
+.rue h2{color:var(--cream);font-size:clamp(1.75rem,3vw,2.6rem);line-height:1.1}
+.rue__intro{color:var(--cream-2);max-width:52ch;margin-top:14px}
+.rue__liste{
+  margin-top:clamp(28px,4vw,48px);
+  /* Multicolonne et non grille : onze entrées dans une grille à deux colonnes
+     laissaient une cellule vide en fin de liste (lue comme une liste tronquée). */
+  columns:2;
+  column-gap:clamp(28px,5vw,72px);
+}
+.rue__liste li{
+  break-inside:avoid;
+  display:grid;
+  grid-template-columns:2.4rem 1fr auto;
+  gap:14px;
+  align-items:baseline;
+  padding:12px 0;
+  border-top:1px solid var(--stone-2);
+}
+.rue__n{
+  font-family:var(--display);
+  font-size:1rem;
+  color:var(--cream-2);
+  font-variant-numeric:lining-nums;
+}
+.rue__nom{color:var(--cream);font-size:.98rem}
+.rue__typ{
+  /* Sans-serif et non italique : le Garamond italique à 14 px sur fond encre
+     perdait ses déliés (relevé par la revue visuelle). */
+  color:var(--cream-2);
+  font-size:.82rem;
+  text-align:right;
+}
+.rue__liste li.ici{
+  border-top-color:rgba(244,238,226,.5);
+  background:rgba(244,238,226,.06);
+  box-shadow:inset 2px 0 0 var(--cream-2);
+  padding-left:14px;
+}
+.rue__liste li.ici .rue__n{color:var(--cream);font-size:1.15rem}
+.rue__liste li.ici .rue__nom{font-weight:600}
+.rue__liste li.ici .rue__typ{color:var(--cream)}
+.rue__src{margin-top:22px;font-size:.8rem;color:var(--cream-2)}
+
+/* --------------------------------------------------------------------------
+   Avis
+   -------------------------------------------------------------------------- */
+
+.avis{padding-block:var(--section)}
+.avis__in{
+  width:min(var(--wrap),100% - 2 * var(--pad));
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:minmax(180px,.62fr) 1.38fr;
+  gap:clamp(26px,5vw,76px);
+  /* Hauts alignés, comme le bloc contact : mesuré, le centrage vertical
+     faisait démarrer la note 197 px sous le premier avis. */
+  align-items:start;
+}
+.avis__note{display:grid;gap:10px}
+.avis__chiffre{
+  font-family:var(--display);
+  font-size:clamp(3.6rem,6.4vw,5.4rem);
+  line-height:.86;
+  color:var(--ink);
+  font-variant-numeric:lining-nums;
+  letter-spacing:-.02em;
+}
+.avis__chiffre span{
+  font-size:.32em;
+  color:var(--ink-3);
+  letter-spacing:0;
+  line-height:1;
+  vertical-align:baseline;
+}
+.avis__src{font-size:.82rem;color:var(--ink-3);max-width:15rem}
+.avis__cites{display:grid;gap:0}
+.avis__cites blockquote{padding:clamp(18px,2.4vw,26px) 0;border-top:1px solid var(--stone)}
+.avis__cites blockquote:first-child{padding-top:0;border-top:0}
+.avis__cites p{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:clamp(1.12rem,1.5vw,1.34rem);
+  line-height:1.48;
+  color:var(--ink);
+  max-width:48ch;
+}
+.avis__cites cite{
+  display:block;
+  margin-top:12px;
+  font-family:var(--sans);
+  font-style:normal;
+  font-size:.8rem;
+  letter-spacing:.02em;
+  color:var(--ink-3);
+}
+.avis__cites cite b{font-weight:600;color:var(--ink-2)}
+
+/* --------------------------------------------------------------------------
+   Horaires (sable)
+   -------------------------------------------------------------------------- */
+
+.horaires{background:var(--sand);padding-block:var(--section)}
+.horaires__in{
+  width:min(var(--wrap),100% - 2 * var(--pad));
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:.92fr 1.08fr;
+  gap:clamp(26px,5vw,72px);
+  align-items:start;
+}
+.horaires__tete{display:grid;gap:16px;justify-items:start}
+.horaires h2{font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.1}
+.horaires__note{font-size:.86rem;color:var(--ink-2);max-width:26rem}
+.horaires__table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.horaires__table caption{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+.horaires__table th{
+  text-align:left;
+  font-family:var(--sans);
+  font-size:.95rem;
+  font-weight:500;
+  color:var(--ink);
+  padding:14px 0;
+  border-top:1px solid rgba(116,84,60,.22);
+}
+.horaires__table td{
+  text-align:right;
+  font-size:.95rem;
+  color:var(--ink-2);
+  padding:14px 0;
+  border-top:1px solid rgba(116,84,60,.22);
+  white-space:nowrap;
+}
+.horaires__table tr:last-child th,
+.horaires__table tr:last-child td{border-bottom:1px solid rgba(116,84,60,.22)}
+.horaires__table tr.ferme td{color:#665D4F}
+.horaires__table tr.is-today{background:var(--paper)}
+.horaires__table tr.is-today th{
+  box-shadow:inset 3px 0 0 var(--moss);
+  padding-left:14px;
+  font-weight:600;
+}
+.horaires__table tr.is-today td{padding-right:14px;color:var(--ink);font-weight:500}
+.horaires__table .tag{
+  display:inline-block;
+  margin-left:9px;
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--moss);
+  vertical-align:.14em;
+}
+
+/* --------------------------------------------------------------------------
+   Contact
+   -------------------------------------------------------------------------- */
+
+.contact{padding-block:var(--section)}
+.contact__in{
+  width:min(var(--wrap),100% - 2 * var(--pad));
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(30px,5vw,80px);
+  /* Hauts alignés : mesuré, les deux colonnes démarrent alors sur la même
+     ligne. Le centrage vertical faisait démarrer le formulaire plus haut que
+     le titre d'adresse et se lisait comme un défaut d'alignement. */
+  align-items:start;
+}
+.contact__g{display:grid;gap:18px;justify-items:start}
+.contact h2{font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:1.06}
+.contact__tel{
+  font-family:var(--display);
+  font-size:clamp(1.7rem,2.8vw,2.2rem);
+  line-height:1.1;
+  font-variant-numeric:lining-nums;
+}
+.contact__tel a{
+  color:var(--ink);
+  text-decoration:none;
+  border-bottom:1px solid var(--stone);
+  /* zone cliquable ≥ 44 px : la ligne typographique seule en fait 36 */
+  display:inline-flex;
+  align-items:center;
+  min-height:52px;
+}
+.contact__tel a:hover{border-bottom-color:var(--moss);color:var(--moss)}
+.contact__h{
+  font-size:.88rem;
+  color:var(--ink-2);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 14px;
+}
+.contact__h-note{color:var(--ink-3)}
+.contact__h .badge{margin-left:2px}
+
+.demande{
+  background:var(--sand);
+  border:1px solid var(--stone);
+  padding:clamp(22px,2.6vw,34px);
+  display:grid;
+  gap:14px;
+  justify-items:stretch;
+}
+.demande h3{font-size:clamp(1.25rem,1.8vw,1.5rem);line-height:1.2}
+.demande__aide{font-size:.82rem;color:var(--ink-2);line-height:1.5}
+.champ{display:grid;gap:6px}
+.champ label{font-size:.73rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.champ input,.champ select,.champ textarea{
+  font-family:var(--sans);
+  font-size:.95rem;
+  color:var(--ink);
+  background:var(--paper);
+  border:1px solid var(--stone);
+  border-radius:2px;
+  padding:12px 13px;
+  min-height:48px;
+  width:100%;
+}
+/* Flèche dessinée : celle du système jurait avec le reste de la page. */
+.champ select{
+  appearance:none;
+  -webkit-appearance:none;
+  padding-right:40px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2374543C' stroke-width='1.4'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+}
+.champ textarea{min-height:104px;resize:vertical;line-height:1.5}
+/* Le gris par défaut du navigateur tombait sous 4.5:1 sur le papier. */
+.champ input::placeholder,.champ textarea::placeholder{color:#6E6557;opacity:1}
+.champ input:hover,.champ select:hover,.champ textarea:hover{border-color:var(--ink-3)}
+.champ input:focus,.champ select:focus,.champ textarea:focus{
+  outline:2px solid var(--moss);
+  outline-offset:1px;
+  border-color:var(--moss);
+}
+.champ--paire{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.demande .btn{width:100%;margin-top:2px}
+.demande__statut{font-size:.82rem;color:var(--ink-2);min-height:1.2em}
+.demande__statut a{color:var(--moss);font-weight:500}
+
+/* --------------------------------------------------------------------------
+   Pied
+   -------------------------------------------------------------------------- */
+
+.pied{background:var(--ink);color:var(--cream-2);padding-block:clamp(34px,4vw,52px)}
+.pied__in{
+  width:min(var(--wrap),100% - 2 * var(--pad));
+  margin-inline:auto;
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px 32px;
+  align-items:center;
+  justify-content:space-between;
+}
+.pied__nom{
+  font-family:var(--display);
+  font-size:1.15rem;
+  color:var(--cream);
+  letter-spacing:.01em;
+}
+.pied__meta{font-size:.8rem;line-height:1.6;max-width:38rem}
+.pied__meta a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--stone-2);display:inline-block;min-height:44px;line-height:44px}
+
+/* --------------------------------------------------------------------------
+   Accessibilité : focus, saut de bloc, mouvement
+   -------------------------------------------------------------------------- */
+
+.skip{
+  position:absolute;
+  left:-9999px;
+  top:0;
+  z-index:100;
+  background:var(--ink);
+  color:var(--cream);
+  padding:12px 18px;
+  font-size:.9rem;
+  text-decoration:none;
+}
+.skip:focus{left:12px;top:12px}
+
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:2px solid var(--moss);
+  outline-offset:3px;
+}
+/* Sur encre, le vert feuillage ne se détache pas : anneau crème. */
+.hero :where(a,button):focus-visible,
+.rue :where(a,button):focus-visible,
+.pied :where(a,button):focus-visible,
+.faits :where(a,button):focus-visible{outline-color:var(--cream)}
+
+/* Révélation douce — neutralisée si le visiteur refuse le mouvement, et
+   totalement absente sans JavaScript (html.js est posé par le script inline). */
+.js [data-reveal]{
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);
+}
+.js [data-reveal].is-in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .js [data-reveal]{opacity:1;transform:none;transition:none}
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto !important}
+}
+
+/* --------------------------------------------------------------------------
+   Adaptations
+   -------------------------------------------------------------------------- */
+
+@media (max-width:1080px){
+  .metier__tete{position:static}
+  .avis__note{position:static}
+}
+
+@media (max-width:900px){
+  .faits__in{grid-template-columns:1fr}
+  .faits li{padding:16px 0}
+  .faits li + li{border-left:0;border-top:1px solid var(--stone-2);padding-left:0}
+  .metier__in,.commande__grille,.galerie__grille,.avis__in,.horaires__in,.contact__in{
+    grid-template-columns:1fr;
+  }
+  .rue__liste{columns:1}
+  .metier__in{gap:26px}
+  .commande__grille{gap:14px}
+  .avis__in{gap:26px}
+  .horaires__in{gap:30px}
+  .contact__in{gap:34px}
+}
+
+@media (max-width:760px){
+  .tete__in{min-height:64px}
+  .tete__nom b{font-size:1.12rem}
+  .tete__nom span{font-size:.7rem;letter-spacing:.15em}
+  .tete__nom{gap:4px}
+  .tete__tel span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tete__tel{padding:0 6px;border-bottom:0;min-width:44px;justify-content:center}
+  .badge__det{display:none}
+  .badge{padding:6px 11px;font-size:.76rem}
+  .hero__txt{padding-block:clamp(96px,24vh,150px) 34px}
+  /* Mesuré à 390 px : derrière le titre, le 90e centile de luminance montait à
+     171 (crème sur clair, illisible) parce que la photo recadrée est claire au
+     centre. Deux voiles cumulés ramènent cette zone sous 40. */
+  .hero__voile{
+    background:
+      linear-gradient(180deg, rgba(20,17,13,.46) 0%, rgba(20,17,13,.72) 34%, rgba(20,17,13,.90) 100%),
+      linear-gradient(94deg, rgba(20,17,13,.74) 0%, rgba(20,17,13,.40) 70%, rgba(20,17,13,.20) 100%);
+  }
+  .hero__act{width:100%}
+  .hero .btn{flex:1 1 auto}
+  .galerie__grille{grid-template-columns:1fr}
+  .galerie__cote{grid-template-columns:1fr;grid-template-rows:auto}
+  .galerie__cote .ph{grid-template-rows:auto auto}
+  .galerie__cote .ph__cadre{height:auto}
+  .ph--c{grid-column:1}
+  .ph--portrait .ph__cadre{aspect-ratio:4 / 5}
+  .ph--a .ph__cadre,.ph--b .ph__cadre{aspect-ratio:4 / 3}
+  .ph--c .ph__cadre{aspect-ratio:16 / 9}
+  .avis__cites p{font-size:1.08rem}
+  .champ--paire{grid-template-columns:1fr}
+  .pied__in{flex-direction:column;align-items:flex-start;gap:12px}
+}
+
+@media (max-width:420px){
+  .tete__in{gap:8px}
+  .tete__nom b{font-size:1rem}
+  .badge{padding:6px 9px}
+}
