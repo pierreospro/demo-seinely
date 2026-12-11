@@ -267,6 +267,31 @@ table.h tr.aujourdhui th::before{content:"";display:inline-block;width:6px;heigh
 }
 @media(min-width:880px){.lieu-grille{grid-template-columns:1fr 1fr}}
 
+/* --- photographies --------------------------------------------------------- */
+/* Six clichés de presse, recadrés et convertis en webp dans assets/img/.      */
+/* La maquette reste privée et noindex : crédit visible, à remplacer par les   */
+/* propres images de la maison avant toute publication réelle.                 */
+.bande-fig, .carte-fig, .histoire-photo, .lieu-photos figure{margin:0}
+.bande-fig img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;
+  background:var(--sable)}
+.fig-cap{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;
+  padding:10px clamp(20px,4.6vw,52px) 0;font-size:.78rem;line-height:1.5;
+  color:var(--gris)}
+.fig-cap span{color:var(--encre);opacity:.72;white-space:nowrap}
+.carte-fig{max-width:34rem;margin-top:clamp(20px,3vw,30px)}
+.carte-fig img{display:block;width:100%;height:auto;border:1px solid var(--filet)}
+.carte-fig .fig-cap{padding:8px 0 0}
+.lieu-photos{display:grid;grid-template-columns:1fr;gap:clamp(14px,2.4vw,24px);
+  margin-top:clamp(22px,3.6vw,34px)}
+.lieu-photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;
+  background:rgba(244,239,230,.08)}
+.lieu-photos .fig-cap{padding:8px 0 0;color:rgba(244,239,230,.7)}
+.lieu-photos .fig-cap span{color:rgba(244,239,230,.9);opacity:.8}
+.histoire-photo{max-width:40rem;margin-top:clamp(24px,4vw,38px)}
+.histoire-photo img{display:block;width:100%;height:auto;border:1px solid var(--filet)}
+.histoire-photo .fig-cap{padding:8px 0 0}
+@media(min-width:760px){.lieu-photos{grid-template-columns:1fr 1fr}}
+
 /* --- pied ------------------------------------------------------------------ */
 .pied{background:var(--encre);color:rgba(244,239,230,.8);
   padding-block:clamp(22px,3.4vw,36px)}
