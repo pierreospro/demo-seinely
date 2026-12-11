@@ -19,10 +19,11 @@ p{margin:0 0 1em}p:last-child{margin-bottom:0}
 .eyebrow{font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 
 /* ---- barre collante ---- */
-.bar{position:sticky;top:0;z-index:70;background:rgba(246,241,231,.94);backdrop-filter:blur(10px);
+.bar{position:sticky;top:0;z-index:70;background:rgba(241,232,214,.94);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line)}
 .bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.logo{font-family:var(--display);font-size:1.24rem;display:flex;align-items:baseline;gap:10px}
+.logo{font-family:var(--display);font-size:1.26rem;font-style:italic;letter-spacing:.01em;
+  display:flex;align-items:baseline;gap:10px}
 .logo em{font-family:var(--sans);font-style:normal;font-size:.56rem;letter-spacing:.2em;
   text-transform:uppercase;color:var(--muted)}
 .bar-nav{display:flex;gap:22px;font-size:.64rem;font-weight:600;letter-spacing:.16em;
@@ -35,8 +36,8 @@ p{margin:0 0 1em}p:last-child{margin-bottom:0}
 
 /* ---- héros : titre à gauche, photo réelle à droite ---- */
 .hero{padding-block:clamp(26px,4.4vw,54px) clamp(26px,3.6vw,44px);border-bottom:1px solid var(--line)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
-  gap:clamp(24px,4vw,56px);align-items:end}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:clamp(24px,4vw,52px);align-items:end}
 .hero-txt h1{margin:14px 0 18px}
 .hero-txt h1 em{font-style:italic;color:var(--accent)}
 .lede{max-width:52ch;color:var(--muted);font-size:1.02rem}
@@ -51,16 +52,29 @@ p{margin:0 0 1em}p:last-child{margin-bottom:0}
 .badge{display:inline-flex;align-items:center;gap:7px;font-size:.6rem;font-weight:600;
   letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border:1px solid var(--line);
   border-radius:999px;color:var(--muted)}
-.badge .dot{width:6px;height:6px;border-radius:50%;background:#A8402B}
-.badge.open{border-color:rgba(85,96,74,.45);color:var(--accent2)}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:#8F3A28}
+.badge.open{border-color:rgba(122,90,49,.5);color:var(--accent2)}
 .badge.open .dot{background:var(--accent2)}
 .hero-fig{margin:0}
-/* height:auto est indispensable : l'attribut height="1260" de la balise <img> est un
-   indice de présentation qui l'emporte sur aspect-ratio, et la photo s'affichait
-   alors sur 1260 px de haut — le titre se retrouvait collé en bas d'une colonne vide. */
-.hero-fig img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:saturate(.96)}
+/* height:auto est indispensable : l'attribut height de la balise <img> est un indice
+   de présentation qui l'emporte sur aspect-ratio, et la photo s'affichait alors sur
+   sa hauteur native (1260 px), titre collé en bas d'une colonne vide. */
+.hero-fig img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
 .hero-fig figcaption{font-size:.7rem;color:var(--muted);line-height:1.5;padding-top:9px;
   border-top:1px solid var(--line);margin-top:10px}
+
+/* ---- bande « la planche du goûter » : la photo réelle à côté du texte ---- */
+.gouter{border-top:1px solid var(--line)}
+.gouter-in{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);
+  gap:clamp(22px,4vw,54px);align-items:center}
+.gouter-fig{margin:0}
+.gouter-fig img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.gouter-fig figcaption{font-size:.68rem;color:var(--muted);line-height:1.5;padding-top:8px;
+  border-top:1px solid var(--line);margin-top:9px}
+.gouter h2{margin:10px 0 14px;max-width:22ch}
+.gouter p{color:var(--muted);font-size:.94rem;max-width:48ch}
+.gouter .quote{margin-top:16px;padding-top:14px;border-top:1px dotted var(--line);
+  font-size:.82rem;color:var(--muted)}
 
 /* ---- bandeau de faits ---- */
 .facts{border-bottom:1px solid var(--line);background:var(--panel)}
@@ -95,15 +109,15 @@ p{margin:0 0 1em}p:last-child{margin-bottom:0}
   gap:clamp(22px,4vw,52px);align-items:start}
 .order h2{max-width:20ch;margin-bottom:12px}
 .order p{font-size:.92rem;opacity:.9;max-width:44ch}
-.order .mock{margin-top:22px;border:1px solid rgba(251,246,236,.35);padding:16px;
+.order .mock{margin-top:22px;border:1px solid rgba(245,238,224,.35);padding:16px;
   font-size:.78rem;opacity:.9}
 .order form{display:grid;gap:10px}
 .order label{display:grid;gap:4px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
   opacity:.85}
 .order input,.order select,.order textarea{font-family:var(--sans);font-size:.9rem;
-  padding:10px 11px;border:1px solid rgba(251,246,236,.4);background:rgba(251,246,236,.08);
+  padding:10px 11px;border:1px solid rgba(245,238,224,.4);background:rgba(245,238,224,.08);
   color:var(--accent-ink);border-radius:2px}
-.order input::placeholder,.order textarea::placeholder{color:rgba(251,246,236,.55)}
+.order input::placeholder,.order textarea::placeholder{color:rgba(245,238,224,.6)}
 .order .btn{background:var(--accent-ink);color:var(--accent);justify-self:start;border:0;
   cursor:pointer;font-family:var(--sans)}
 .order .note{font-size:.68rem;opacity:.75;margin-top:2px}
@@ -167,7 +181,9 @@ footer{border-top:1px solid var(--line);padding-block:22px}
 @media (max-width:1040px){
   .grid{grid-template-columns:repeat(2,1fr)}
   .hero-grid{grid-template-columns:1fr;align-items:start}
-  .hero-fig img{aspect-ratio:16/10}
+  /* L'enseigne est carrée : la rogner en 16/10 couperait le lettrage. On garde 1/1. */
+  .hero-fig img{aspect-ratio:1/1;max-width:520px}
+  .gouter-in{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
   .quartier{grid-template-columns:1fr}
   .infos-grid{grid-template-columns:1fr 1fr}
   .order-in{grid-template-columns:1fr}
@@ -178,5 +194,7 @@ footer{border-top:1px solid var(--line);padding-block:22px}
   .grid{grid-template-columns:1fr}
   .infos-grid{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
-  .hero-fig img{aspect-ratio:4/3}
+  .hero-fig img{aspect-ratio:1/1}
+  .gouter-in{grid-template-columns:1fr}
+  .gouter-fig img{aspect-ratio:4/5;max-width:340px}
 }
