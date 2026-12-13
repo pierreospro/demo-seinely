@@ -81,7 +81,7 @@ function renderHours() {
 
   // Cartes : on met aujourd'hui en avant, puis les 6 autres jours dans l'ordre.
   const grid = $("#statusGrid");
-  grid.innerHTML = "";
+  grid.replaceChildren();
   HOURS.forEach((h, i) => {
     const card = document.createElement("div");
     card.className = "status-card" + (i === today ? " today" : "");
@@ -211,7 +211,7 @@ const state = { people: "2", service: "", date: "", time: "" };
   function fillTimeSlots(dayIndex) {
   const sel = $("#resTime");
   const slots = HOURS[dayIndex].slots;
-  sel.innerHTML = "";
+  sel.replaceChildren();
   if (!slots.length) {
     sel.innerHTML = "<option disabled selected>Fermé ce jour-là</option>";
     sel.disabled = true;

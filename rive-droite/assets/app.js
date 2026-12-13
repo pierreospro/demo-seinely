@@ -80,7 +80,7 @@
     var list = document.getElementById("jt");
     if (!list) return;
     var today = parisNow().dayIndex;
-    list.innerHTML = "";
+    list.replaceChildren();
     DAYS.forEach(function (name, i) {
       var li = document.createElement("li");
       if (i === today) li.classList.add("is-today");
