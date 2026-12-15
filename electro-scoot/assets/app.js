@@ -121,6 +121,7 @@
 
     function applySort() {
       const visible = cards.filter(c => !c.classList.contains('is-hidden'));
+      // toSorted() : même résultat que [...visible].sort(), sans copie manuelle.
       const sorted = visible.toSorted((a, b) => {
         if (state.sort === 'price-asc') return +a.dataset.price - +b.dataset.price;
         if (state.sort === 'price-desc') return +b.dataset.price - +a.dataset.price;
