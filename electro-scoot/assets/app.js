@@ -255,10 +255,54 @@
     });
   }
 
+  /* ---------- avis qui tournent sur l'accueil ---------- */
+  function initReviews() {
+    const box = $('.gquotes[data-rotate]');
+    const dataEl = $('#rev-data');
+    if (!box || !dataEl) return;
+    let items = [];
+    try { items = JSON.parse(dataEl.textContent); } catch (e) { return; }
+    if (items.length <= 3) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function make(r) {
+      const a = document.createElement('article');
+      a.className = 'gquote';
+      a.style.opacity = '0';
+      const st = document.createElement('span');
+      st.className = 'gquote__stars';
+      st.setAttribute('aria-label', r.rating + ' sur 5');
+      st.textContent = '\u2605'.repeat(r.rating);
+      const p = document.createElement('p');
+      p.textContent = r.text;
+      const f = document.createElement('footer');
+      f.textContent = r.author;
+      const sp = document.createElement('span');
+      sp.textContent = 'Avis Google \u00b7 ' + r.when + (r.tag ? ' \u00b7 ' + r.tag : '');
+      f.appendChild(sp);
+      a.append(st, p, f);
+      return a;
+    }
+    let next = 3, slot = 0;
+    setInterval(() => {
+      if (document.hidden || box.matches(':hover') || box.contains(document.activeElement)) return;
+      const old = box.children[slot];
+      if (!old) return;
+      slot = (slot + 1) % 3;
+      const el = make(items[next % items.length]);
+      next++;
+      old.style.transition = 'opacity .35s ease';
+      old.style.opacity = '0';
+      setTimeout(() => {
+        box.replaceChild(el, old);
+        requestAnimationFrame(() => { el.style.transition = 'opacity .35s ease'; el.style.opacity = '1'; });
+      }, 380);
+    }, 7000);
+  }
+
   function initYear() {
     $$('.js-year').forEach(el => el.textContent = new Date().getFullYear());
   }
 
   initStatus(); initToday(); initHead(); initNav(); initReveal();
-  initCatalogue(); initModal(); initForm(); initYear();
+  initCatalogue(); initModal(); initForm(); initReviews(); initYear();
 })();
