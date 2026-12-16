@@ -392,6 +392,15 @@ body.nav-open{overflow:hidden}
 .step::before{content:"0" counter(step);font-size:.72rem;letter-spacing:.16em;color:var(--muted);font-weight:600}
 .step h3{font-size:1.3rem;margin:.8rem 0 .45rem}
 .step p{font-size:.92rem;color:var(--ink-2)}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,3vw,3rem)}
+.guide article{border-top:1px solid var(--line);padding-top:1.3rem}
+.guide h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;line-height:1.15;letter-spacing:-.015em;margin-bottom:.7rem}
+.guide p,.guide li{font-size:.97rem;color:var(--ink-2);line-height:1.62}
+.guide a{color:var(--brand);border-bottom:1px solid currentColor}
+.guide__list{counter-reset:g;display:grid;gap:.55rem}
+.guide__list li{counter-increment:g;padding-left:1.9rem;position:relative}
+.guide__list li::before{content:counter(g);position:absolute;left:0;top:.05rem;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--brand);color:var(--paper);font-size:.72rem;font-weight:600;display:flex;align-items:center;justify-content:center}
+@media(max-width:760px){.guide{grid-template-columns:1fr;gap:1.8rem}}
 .faq{border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line-soft)}
 .faq summary{list-style:none;cursor:pointer;padding:1.2rem 0;display:flex;justify-content:space-between;gap:1.5rem;align-items:center;font-family:var(--serif);font-size:1.12rem;letter-spacing:-.01em}
