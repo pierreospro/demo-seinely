@@ -130,111 +130,6 @@
   }
 
   /* ---------------------------------------------------------------------
-     4. Le soleil sur la place
-     Lever, coucher, hauteur maximale : calculés à la volée pour les
-     coordonnées exactes du 2 de la place (49,4418 N / 1,0889 E), en heure de
-     Paris. C'est le seul bloc de la page qui change tout seul d'un jour à
-     l'autre — et c'est ce qui rend la barre des horaires utile : on y lit ce
-     que la terrasse reçoit vraiment, pas un coucher de soleil de calendrier.
-     Portage de l'algorithme solaire de SunCalc (NOAA) ; comparé à l'API
-     sunrise-sunset.org sur quatre dates : écart ≤ 2 min.
-     --------------------------------------------------------------------- */
-  var SUN_LAT = 49.441831;
-  var SUN_LON = 1.08889;
-  var RAD = Math.PI / 180;
-  var J1970 = 2440588;
-  var J2000 = 2451545;
-  var DAY_MS = 86400000;
-
-  function toDays(date) {
-    // Jours juliens depuis J2000, à midi UTC du jour demandé : la marge de
-    // 12 h évite qu'un fuseau déplace le calcul d'une journée entière.
-    var noon = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 12));
-    return noon.getTime() / DAY_MS - 0.5 + J1970 - J2000;
-  }
-
-  function sunTimes(date) {
-    var lw = RAD * -SUN_LON;
-    var phi = RAD * SUN_LAT;
-    var d = toDays(date);
-    var n = Math.round(d - 0.0009 - lw / (2 * Math.PI));
-    var ds = 0.0009 + lw / (2 * Math.PI) + n;
-
-    var M = RAD * (357.5291 + 0.98560028 * ds);
-    var C = RAD * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M));
-    var L = M + C + RAD * 102.9372 + Math.PI;
-    var e = RAD * 23.4397;
-    var dec = Math.asin(Math.sin(L) * Math.sin(e));
-
-    function transit(delta) {
-      return J2000 + delta + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
-    }
-
-    var jNoon = transit(ds);
-    var cosH = (Math.sin(RAD * -0.833) - Math.sin(phi) * Math.sin(dec)) /
-      (Math.cos(phi) * Math.cos(dec));
-    var H = Math.acos(Math.max(-1, Math.min(1, cosH)));
-    var jSet = transit(0.0009 + (H + lw) / (2 * Math.PI) + n);
-    var jRise = jNoon - (jSet - jNoon);
-
-    var toDate = function (j) { return new Date((j - J1970 + 0.5) * DAY_MS); };
-    return {
-      rise: toDate(jRise),
-      set: toDate(jSet),
-      noon: toDate(jNoon),
-      altMax: 90 - Math.abs(SUN_LAT - dec / RAD)
-    };
-  }
-
-  /* Heure de Paris d'un instant, plus la minute du jour : c'est la minute qui
-     place le segment sur la barre, pas la chaîne affichée. */
-  function parisClock(d) {
-    var parts = new Intl.DateTimeFormat("fr-FR", {
-      timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", hour12: false
-    }).formatToParts(d);
-    var h = 0, m = 0;
-    parts.forEach(function (p) {
-      if (p.type === "hour") h = parseInt(p.value, 10) % 24;
-      if (p.type === "minute") m = parseInt(p.value, 10);
-    });
-    return { h: h, m: m, minutes: h * 60 + m, label: h + " h " + (m < 10 ? "0" + m : m) };
-  }
-
-  function renderSun() {
-    var bar = document.getElementById("sunBar");
-    var arc = document.getElementById("sunArc");
-    var noon = document.getElementById("sunNoon");
-    var cap = document.getElementById("sunCap");
-    if (!bar || !arc || !noon || !cap) return;
-
-    var t = sunTimes(new Date());
-    var rise = parisClock(t.rise);
-    var set = parisClock(t.set);
-    var midi = parisClock(t.noon);
-
-    // Journée sans lever ni coucher (très haute latitude) : on n'affiche pas
-    // une barre vide sans explication.
-    var span = set.minutes - rise.minutes;
-    if (!(span > 0)) {
-      cap.textContent = "Pas de lever ni de coucher calculable aujourd’hui.";
-      return;
-    }
-
-    arc.style.left = (rise.minutes / 1440 * 100).toFixed(2) + "%";
-    arc.style.width = (span / 1440 * 100).toFixed(2) + "%";
-    noon.style.left = (midi.minutes / 1440 * 100).toFixed(2) + "%";
-
-    var hh = Math.floor(span / 60);
-    var mm = span % 60;
-    cap.textContent = "Lever " + rise.label + " · coucher " + set.label +
-      " · " + hh + " h " + (mm < 10 ? "0" + mm : mm) + " de jour · au plus haut à " +
-      midi.label + " (" + t.altMax.toFixed(1).replace(".", ",") + "°)";
-    bar.setAttribute("aria-label",
-      "Du lever au coucher du soleil : " + rise.label + " à " + set.label +
-      ", soit " + hh + " heures et " + mm + " minutes de jour.");
-  }
-
-  /* ---------------------------------------------------------------------
      4. Copier l'adresse — avec repli sur un <textarea> quand l'API
      presse-papiers est refusée (fichier local, contexte non sécurisé).
      --------------------------------------------------------------------- */
@@ -300,7 +195,6 @@
   function init() {
     setStatus();
     buildDays();
-    renderSun();
     setReveal();
     setCopy();
     setSpy();
@@ -320,8 +214,5 @@
     days: DAYS,
     openMin: OPEN_MIN,
     closeMin: CLOSE_MIN,
-    sunTimes: sunTimes,
-    parisClock: parisClock,
-    renderSun: renderSun
   };
 })();

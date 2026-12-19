@@ -631,7 +631,7 @@ ul, ol { padding: 0; list-style: none; }
    ========================================================================== */
 .carte {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(20px, 3.6vw, 52px);
 }
 .carte__col { position: relative; }
@@ -743,7 +743,9 @@ ul, ol { padding: 0; list-style: none; }
   height: 64px;
   background: rgba(23, 30, 25, 0.055);
   border-radius: 1px;
-  margin-bottom: 26px;
+  /* De la place au-dessus pour le repère 10 h 30, en dessous pour l’axe. */
+  margin-top: 30px;
+  margin-bottom: 40px;
 }
 .daybar__open {
   position: absolute;
@@ -755,7 +757,7 @@ ul, ol { padding: 0; list-style: none; }
 }
 .daybar__t {
   position: absolute;
-  top: 8px;
+  bottom: -22px;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--muted);
@@ -763,19 +765,32 @@ ul, ol { padding: 0; list-style: none; }
   white-space: nowrap;
 }
 .daybar__t:first-of-type { transform: none; }
-.daybar__t:last-of-type { transform: translateX(-100%); }
+.daybar__t--end { transform: translateX(-100%); }
 .daybar__mark {
   position: absolute;
-  bottom: 9px;
+  top: -26px;
   transform: translateX(-50%);
   font-size: 0.75rem;
   letter-spacing: 0.06em;
   font-weight: 600;
   color: #f2ecdd;
-  background: rgba(0, 0, 0, 0.22);
-  padding: 2px 7px;
+  /* Fond opaque : posé sur la limite vert / papier, un fond translucide
+     laissait le texte à ~1,9:1 d’un côté de la barre. */
+  background: var(--ink);
+  padding: 3px 8px;
   border-radius: 2px;
   white-space: nowrap;
+  z-index: 2;
+}
+.daybar__mark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 8px;
+  background: var(--ink);
+  transform: translateX(-50%);
 }
 .horaires__sub {
   font-size: 0.9rem;
@@ -818,48 +833,6 @@ ul, ol { padding: 0; list-style: none; }
   vertical-align: 0.12em;
 }
 .horaires__table .btn { margin-top: 18px; }
-
-/* ==========================================================================
-   04 — LA PLACE (chronologie + carnet de marche)
-   ========================================================================== */
-.carnet { margin-top: 0; }
-.carnet__h {
-  font-family: var(--f-display);
-  font-weight: 500;
-  font-size: 1.08rem;
-  color: var(--vert);
-  margin-bottom: 4px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-}
-.carnet li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  align-items: baseline;
-  gap: 14px;
-  padding-block: 11px;
-  border-bottom: 1px solid var(--line-soft);
-  font-size: 0.94rem;
-}
-.carnet li:first-child { border-top: 1px solid var(--line); }
-.carnet__n { font-family: var(--f-display); font-size: 1.02rem; }
-.carnet__d { color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
-.carnet__t {
-  font-weight: 600;
-  font-size: 0.76rem;
-  letter-spacing: 0.04em;
-  color: var(--vert);
-  min-width: 3.4em;
-  text-align: right;
-}
-.carnet__foot {
-  margin-top: 18px;
-  font-size: 0.86rem;
-  color: var(--muted);
-  line-height: 1.6;
-}
-.carnet__foot strong { color: var(--ink); font-weight: 600; }
-
 
 /* ==========================================================================
    05 — GROUPES (bandeau sombre)
@@ -1114,53 +1087,13 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 /* ==========================================================================
-   SOLEIL — la barre du jour, sur la même échelle de 24 h que la maison
-   ========================================================================== */
-.sun { margin-bottom: 26px; }
-.sun__bar {
-  position: relative;
-  height: 22px;
-  background: rgba(23, 30, 25, 0.055);
-  border-radius: 1px;
-}
-.sun__arc {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: linear-gradient(90deg, rgba(168, 132, 63, 0.4), var(--laiton) 18%,
-    var(--laiton) 82%, rgba(168, 132, 63, 0.4));
-}
-.sun__noon {
-  position: absolute;
-  top: -3px;
-  bottom: -3px;
-  width: 1px;
-  background: rgba(23, 30, 25, 0.55);
-}
-.sun__cap {
-  margin-top: 12px;
-  font-size: 0.9rem;
-  color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
-}
-.sun__note {
-  margin-top: 6px;
-  font-size: 0.78rem;
-  line-height: 1.55;
-  color: var(--muted);
-  max-width: 48ch;
-}
-
-/* ==========================================================================
-   04 — LA PLACE
+   04 — LA PLACE (chronologie seule)
    ========================================================================== */
 .sec--place { background: var(--paper-2); }
-.place {
-  display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-  gap: clamp(30px, 5vw, 72px);
-  align-items: start;
-}
+/* Une seule colonne : le carnet de distances a été retiré, une grille à deux
+   colonnes laisserait une bande vide à droite. */
+.place { display: block; }
+.place__txt { max-width: 72ch; }
 .place__lead {
   font-family: var(--f-display);
   font-weight: 400;
@@ -1177,10 +1110,6 @@ ul, ol { padding: 0; list-style: none; }
   max-width: 60ch;
   margin-bottom: 1.05em;
 }
-
-/* Les quatre dates : une chronologie courte, lisible sans légende.
-   L’année est en italique terracotta, le titre en sauge — même paire que
-   partout ailleurs, pour que le bloc appartienne à la page. */
 .chroniq { margin-top: 22px; border-top: 1px solid var(--line); }
 .chroniq__row {
   display: grid;
@@ -1286,8 +1215,6 @@ ul, ol { padding: 0; list-style: none; }
   .chroniq__year { font-size: 1.24rem; }
   .place__lead { max-width: none; }
   .venir__dl > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
-  .carnet li { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
-  .carnet__d { display: none; }
   .voisins__list li { grid-template-columns: 2.6em minmax(0, 1fr); row-gap: 2px; }
   .voisins__what { grid-column: 2; text-align: left; font-size: 0.75rem; }
   .foot__cols { grid-template-columns: minmax(0, 1fr); }
