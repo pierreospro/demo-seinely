@@ -1,5 +1,5 @@
 
-/* La puce ouvert/fermé, la case du jour et le curseur de la frise.
+/* La puce ouvert/fermé et la case du jour.
    Tout se calcule en Europe/Paris depuis la table #horaires-json : aucune heure
    n'est écrite deux fois dans le fichier. Aucun nom de maison ici — ce fichier
    part en clair, la porte ne protège que index.html. */
@@ -64,22 +64,6 @@
     } else {
       puce.classList.remove('ouvert');
       puceTxt.textContent = 'Fermé';
-    }
-  }
-
-  /* ---- le curseur de la frise ----------------------------------------- */
-  var piste = document.querySelector('.frise-piste');
-  var curseur = document.getElementById('curseur');
-  var debut = piste ? parseFloat(piste.getAttribute('data-debut')) : NaN;
-  var fin = piste ? parseFloat(piste.getAttribute('data-fin')) : NaN;
-  var noteCurseur = document.getElementById('curseur-note');
-  if (curseur && piste && creneau && !isNaN(debut) && !isNaN(fin) && fin > debut) {
-    var pct = Math.max(0, Math.min(100, (n.min - debut) / (fin - debut) * 100));
-    curseur.style.left = pct.toFixed(2) + '%';
-    curseur.classList.add('on');
-    if (noteCurseur) {
-      noteCurseur.textContent = 'Le trait marque l’heure qu’il est à Paris : ' +
-        hh(n.min) + '.';
     }
   }
 
