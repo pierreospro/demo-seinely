@@ -73,9 +73,9 @@ a{color:inherit}
 .btn:hover{background:var(--rouge-fonce)}
 .btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;
   stroke-linecap:round;stroke-linejoin:round}
-.btn-filet{display:inline-flex;align-items:center;gap:10px;text-decoration:underline 2px var(--encre);text-decoration-skip-ink:none;text-underline-offset:14px;
+.btn-filet{display:inline-flex;align-items:center;gap:10px;text-decoration:none;
   font-weight:700;font-size:.81rem;letter-spacing:.1em;text-transform:uppercase;
-  padding:13px 2px;padding-bottom:calc(13px + 2px)}
+  padding:13px 2px;border-bottom:2px solid var(--encre)}
 .btn-filet svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;
   stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
 .btn-filet:hover svg{transform:translateX(3px)}
@@ -148,13 +148,13 @@ a{color:inherit}
 .plat-nom{grid-column:1;font-weight:700;font-size:1rem;letter-spacing:-.005em}
 .plat-prix{grid-column:2;justify-self:end;font-family:var(--display);font-weight:500;
   font-size:.98rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-/* Prix non publié : le tiret garde la colonne et son alignement, en retrait
-   typographique pour ne pas se confondre avec un tarif. */
-.plat-prix--vide{color:var(--gris);font-weight:400}
-.carte-legende{margin:10px 0 0;font-size:.8rem;line-height:1.5;color:var(--gris);
-  letter-spacing:.01em}
-.carte-legende i{font-family:var(--display);font-style:normal;font-weight:500;
-  color:var(--encre);margin-right:2px}
+/* Section à un seul plat publié : la ligne prend la tenue d'une carte, pour ne
+   pas ressembler à une liste qui attend ses voisines. */
+.plats--unique .plat{padding-block:18px}
+.plats--unique .plat-nom{font-family:var(--display);font-weight:600;
+  font-size:clamp(1.22rem,2.5vw,1.55rem);letter-spacing:-.015em}
+.plats--unique .plat-prix{font-size:clamp(1.1rem,2.1vw,1.35rem);font-weight:600}
+.plats--unique .plat .plat-comp{font-size:.93rem}
 .plat-comp{grid-column:1/-1;font-size:.88rem;line-height:1.5;color:var(--gris)}
 .plat-comp:empty{display:none}
 .plat.moment-on{background:rgba(166,43,43,.08);box-shadow:inset 2px 0 0 var(--rouge)}
@@ -249,12 +249,13 @@ table.h tr.aujourdhui th,table.h tr.aujourdhui td{background:rgba(166,43,43,.09)
 table.h tr.aujourdhui th::before{content:"";display:inline-block;width:6px;height:6px;
   border-radius:50%;background:var(--rouge);margin-right:8px;vertical-align:middle}
 .infos-carte{display:grid;gap:12px;align-content:start}
-.infos-tel a{font-family:var(--display);font-weight:600;text-decoration:underline 2px var(--rouge);text-decoration-skip-ink:none;text-underline-offset:13px;
-  font-size:clamp(1.55rem,3vw,2.05rem);letter-spacing:-.025em;padding-bottom:calc(2px + 2px);display:inline-block}
+.infos-tel a{font-family:var(--display);font-weight:600;text-decoration:underline 2px var(--rouge);text-decoration-skip-ink:none;text-underline-offset:3px;
+  font-size:clamp(1.55rem,3vw,2.05rem);letter-spacing:-.025em;padding-bottom:2px;display:inline-block}
 .infos-adr{font-size:.97rem;line-height:1.55}
-.infos-lien{justify-self:start;text-decoration:underline 1px var(--or);text-decoration-skip-ink:none;text-underline-offset:6px;font-size:.79rem;font-weight:700;
-  letter-spacing:.11em;text-transform:uppercase;color:var(--or-texte);padding-bottom:calc(2px + 1px)}
-.infos-lien:hover{color:var(--encre);text-decoration-color:var(--encre)}
+.infos-lien{justify-self:start;text-decoration:none;font-size:.79rem;font-weight:700;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--or-texte);
+  border-bottom:1px solid var(--or);padding-bottom:2px}
+.infos-lien:hover{color:var(--encre);border-bottom-color:var(--encre)}
 .infos-note{font-size:.8rem;line-height:1.5;color:var(--gris);border-top:1px solid var(--filet);
   padding-top:10px}
 @media(min-width:820px){
@@ -265,30 +266,14 @@ table.h tr.aujourdhui th::before{content:"";display:inline-block;width:6px;heigh
 }
 @media(min-width:880px){.lieu-grille{grid-template-columns:1fr 1fr}}
 
-/* --- photographies --------------------------------------------------------- */
-/* Six clichés de presse, recadrés et convertis en webp dans assets/img/.      */
-/* La maquette reste privée et noindex : crédit visible, à remplacer par les   */
-/* propres images de la maison avant toute publication réelle.                 */
-.bande-fig, .carte-fig, .histoire-photo, .lieu-photos figure{margin:0}
-.bande-fig img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;
-  background:var(--sable)}
-.fig-cap{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;
-  padding:10px clamp(20px,4.6vw,52px) 0;font-size:.78rem;line-height:1.5;
-  color:var(--gris)}
-.fig-cap span{color:var(--encre);opacity:.72;white-space:nowrap}
-.carte-fig{max-width:34rem;margin-top:clamp(20px,3vw,30px)}
-.carte-fig img{display:block;width:100%;height:auto;border:1px solid var(--filet)}
-.carte-fig .fig-cap{padding:8px 0 0}
-.lieu-photos{display:grid;grid-template-columns:1fr;gap:clamp(14px,2.4vw,24px);
-  margin-top:clamp(22px,3.6vw,34px)}
-.lieu-photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;
-  background:rgba(244,239,230,.08)}
-.lieu-photos .fig-cap{padding:8px 0 0;color:rgba(244,239,230,.7)}
-.lieu-photos .fig-cap span{color:rgba(244,239,230,.9);opacity:.8}
-.histoire-photo{max-width:40rem;margin-top:clamp(24px,4vw,38px)}
-.histoire-photo img{display:block;width:100%;height:auto;border:1px solid var(--filet)}
-.histoire-photo .fig-cap{padding:8px 0 0}
-@media(min-width:760px){.lieu-photos{grid-template-columns:1fr 1fr}}
+/* --- carte intégrée et pied légal ------------------------------------------ */
+.carte-osm{margin-top:clamp(20px,3vw,30px)}
+.carte-osm iframe{display:block;width:100%;height:clamp(240px,34vw,340px);
+  border:1px solid var(--filet-fort);background:var(--sable)}
+.pied-legal{width:100%;margin:6px 0 0;padding-top:10px;
+  border-top:1px solid rgba(244,239,230,.16);font-size:.76rem;line-height:1.6;
+  color:rgba(244,239,230,.66)}
+.pied-legal a{color:rgba(244,239,230,.8)}
 
 /* --- pied ------------------------------------------------------------------ */
 .pied{background:var(--encre);color:rgba(244,239,230,.8);
@@ -297,7 +282,7 @@ table.h tr.aujourdhui th::before{content:"";display:inline-block;width:6px;heigh
   gap:8px 26px;font-size:.79rem}
 .pied-seinely{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
   color:var(--or-clair)}
-.pied a{color:var(--pierre);text-decoration:underline 1px rgba(216,178,106,.5);text-decoration-skip-ink:none;text-underline-offset:2px}
+.pied a{color:var(--pierre);text-decoration:underline 1px rgba(216,178,106,.5);text-decoration-skip-ink:none;text-underline-offset:3px}
 .pied-sources{width:100%;font-size:.75rem;line-height:1.5;color:rgba(244,239,230,.62)}
 
 /* --- reveal ---------------------------------------------------------------- */
