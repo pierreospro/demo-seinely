@@ -73,6 +73,4 @@
     ligne.classList.add('ici');
     ligne.setAttribute('aria-current', 'date');
   }
-  var caseMaison = document.querySelector('.tableau--voisins tr[data-maison]');
-  if (caseMaison) caseMaison.classList.add('ici');
 })();
