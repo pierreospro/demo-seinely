@@ -1013,13 +1013,6 @@ ul, ol { padding: 0; list-style: none; }
 .foot__p { line-height: 1.85; color: rgba(233, 227, 213, 0.74); }
 .foot__p a {text-decoration:underline 1px rgba(233, 227, 213, 0.28);text-decoration-skip-ink:none;text-underline-offset:2px}
 .foot__p a:hover { text-decoration-color:#d9a06a; }
-.foot__src {
-  flex-basis: 100%;
-  font-size: 0.78rem;
-  line-height: 1.6;
-  color: rgba(233, 227, 213, 0.62);
-  margin-bottom: 4px;
-}
 .foot__base {
   display: flex;
   justify-content: space-between;
@@ -1089,7 +1082,14 @@ ul, ol { padding: 0; list-style: none; }
 /* ==========================================================================
    04 — LA PLACE (chronologie seule)
    ========================================================================== */
-.sec--place { background: var(--paper-2); }
+.sec--place {
+  background: var(--paper-2);
+  /* Deux paddings de section (2 × 100 px) se cumulaient entre la dernière
+     chronique et « Y venir » : une bande de sable vide. On garde la
+     respiration, pas le trou. */
+  padding-bottom: clamp(28px, 3.4vw, 44px);
+}
+.sec--venir { padding-top: clamp(32px, 3.8vw, 52px); }
 /* Une seule colonne : le carnet de distances a été retiré, une grille à deux
    colonnes laisserait une bande vide à droite. */
 .place { display: block; }
