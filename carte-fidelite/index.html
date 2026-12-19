@@ -76,13 +76,13 @@
           <div class="card__points"><span class="card__big">160</span><span class="card__unit">points</span></div><p class="card__count">prochain palier : 200</p>
         </div>
         <div class="card__foot">
-          <span class="card__rule">1 € → 1 point, 200 points → 20 € offerts</span>
+          <span class="card__rule">1 € → 1 point · récompense au palier de 200</span>
           <span class="card__bars" aria-hidden="true"></span>
         </div>
       </article>
           <p class="mtile__nav">Restaurant</p>
           <p class="mtile__name">Maison Verdier</p>
-          <p class="mtile__tag">Points · 1 € → 1 point, 200 points → 20 € offerts</p>
+          <p class="mtile__tag">Points · 1 € → 1 point · récompense au palier de 200</p>
           <a href="#m-points">Voir le parcours</a>
         </div><div class="mtile">
           
@@ -93,7 +93,7 @@
         </div>
         <div class="card__mid">
           <p class="card__brand">Les Trois Épis</p>
-          <p class="card__prog">Commerce / boulangerie · tampons</p>
+          <p class="card__prog">Commerce de proximité · tampons</p>
           <div class="card__stamps" aria-label="Exemple : 5 tampons sur 12"><span class="stamp is-on" aria-hidden="true"></span><span class="stamp is-on" aria-hidden="true"></span><span class="stamp is-on" aria-hidden="true"></span><span class="stamp is-on" aria-hidden="true"></span><span class="stamp is-on" aria-hidden="true"></span><span class="stamp" aria-hidden="true"></span><span class="stamp" aria-hidden="true"></span><span class="stamp" aria-hidden="true"></span><span class="stamp" aria-hidden="true"></span><span class="stamp" aria-hidden="true"></span><span class="stamp" aria-hidden="true"></span><span class="stamp" aria-hidden="true"></span></div><p class="card__count">5 / 12 visites</p>
         </div>
         <div class="card__foot">
@@ -101,7 +101,7 @@
           <span class="card__bars" aria-hidden="true"></span>
         </div>
       </article>
-          <p class="mtile__nav">Commerce / boulangerie</p>
+          <p class="mtile__nav">Commerce de proximité</p>
           <p class="mtile__name">Les Trois Épis</p>
           <p class="mtile__tag">Tampons · 12 visites → 1 pain au choix</p>
           <a href="#m-commerce">Voir le parcours</a>
@@ -144,7 +144,7 @@
           </div>
           <div>
             <p class="model__promise">Le comptoir s&#x27;en souvient à votre place</p>
-            <p class="model__pitch">Le client scanne une fois, la carte reste dans son téléphone. Au dixième passage, la maison offre le suivant — et le patron voit enfin qui revient.</p>
+            <p class="model__pitch">Le client scanne une fois, la carte reste dans son téléphone. Le dixième passage déclenche la récompense prévue avec la maison — et le patron voit enfin qui revient.</p>
             <p class="model__rule"><b>Exemple de règle</b> — 10 passages → 1 offert. Le nombre de
               passages et la récompense se calent avec le patron ; rien n'est décidé ici.</p>
           </div>
@@ -237,7 +237,7 @@
           <div>
             <p class="model__promise">Chaque repas laisse une trace</p>
             <p class="model__pitch">Pas de carte papier à tamponner : un montant saisi en caisse, des points qui montent. Le client voit son solde, la maison sait qui revient et quand le féliciter.</p>
-            <p class="model__rule"><b>Exemple de règle</b> — 1 € → 1 point, 200 points → 20 € offerts. Le nombre de
+            <p class="model__rule"><b>Exemple de règle</b> — 1 € → 1 point · récompense au palier de 200. Le nombre de
               passages et la récompense se calent avec le patron ; rien n'est décidé ici.</p>
           </div>
         </header>
@@ -259,7 +259,7 @@
               <span class="scr__minimark">MV</span>
               <span class="scr__mininame">Maison Verdier</span>
             </div>
-            <p class="scr__small">Carte de fidélité · 1 € → 1 point, 200 points → 20 € offerts</p>
+            <p class="scr__small">Carte de fidélité · 1 € → 1 point · récompense au palier de 200</p>
             <span class="scr__btn">Ajouter</span>
             <p class="scr__ghost">maquette — bouton inactif</p>
           </div></div>
@@ -338,7 +338,7 @@
           <div class="phone__frame">
           <div class="scr scr--scan">
             <p class="scr__hint">Scannez pour recevoir votre carte</p>
-            <div class="scr__qrwrap"><img class="scr__qr" src="assets/qr/commerce.png" alt="QR de démonstration du modèle Commerce / boulangerie" width="150" height="150"></div>
+            <div class="scr__qrwrap"><img class="scr__qr" src="assets/qr/commerce.png" alt="QR de démonstration du modèle Commerce de proximité" width="150" height="150"></div>
             <p class="scr__small">Les Trois Épis · carte de fidélité</p>
           </div></div>
           <figcaption><span class="phone__n">Au comptoir</span>Le client scanne le QR de la caisse — une seule fois.</figcaption>
@@ -509,8 +509,9 @@
           <p><strong style="color:#F2EDE2">Prêt aujourd'hui.</strong> Le générateur de pass
             signe le jeton RS256 exigé par Google, produit le lien « Ajouter à Google Wallet »
             et son QR, crée la classe et l'objet par l'API, et envoie un message qui s'affiche
-            sur l'écran verrouillé. Le QR de chaque maquette ouvre la démonstration du modèle.
-            Côté Apple, la structure du pass est décrite mais non signée.</p>
+            sur l'écran verrouillé. Les six démos de la tournée portent déjà la section, aux
+            couleurs de chaque maison. Côté Apple, le pass est écrit et prêt à signer : il
+            manque le certificat, donc le compte développeur.</p>
           <p class="status__note">Rien n'est émis vers un vrai téléphone à cette étape : il
             manque un compte émetteur, qui demande une session Google.</p>
         </div>
@@ -526,8 +527,15 @@
               service, télécharger sa clé JSON et lui donner le rôle Developer dans la console.</li>
             <li>Ajouter l'adresse Google du téléphone destinataire dans « Set up test accounts ».</li>
           </ul>
-          <p class="status__code">python3 gwallet.py setup --class-suffix mon-commerce …<br>
-            python3 gwallet.py link --class-suffix mon-commerce …</p>
+          <p class="status__code">python3 gwallet.py status<br>
+            python3 gwallet.py setup --class-suffix mon-commerce --name "Mon Commerce" \<br>
+            &nbsp;&nbsp;--program "Carte Mon Commerce" --color '#1D2A3E'<br>
+            python3 gwallet.py link --class-suffix mon-commerce --name "Mon Commerce" \<br>
+            &nbsp;&nbsp;--program "Carte Mon Commerce" --color '#1D2A3E' --account pierre</p>
+          <p class="status__note">Le lien produit en mode démonstration ne s'ouvre que pour les
+            comptes déclarés « test » — le téléphone de pierreos en fait partie — et la carte
+            porte la mention TEST ONLY. Passer en production est gratuit, demande le profil
+            d'entreprise et une revue Google de deux jours ouvrés au plus.</p>
         </div>
       </div>
     </div>
@@ -551,7 +559,7 @@
   if (!m) return;
   var el = document.getElementById('m-' + m);
   if (!el) return;
-  var names = {"bar": "Bar / bistrot", "points": "Restaurant", "commerce": "Commerce / boulangerie", "premium": "Premium sobre"};
+  var names = {"bar": "Bar / bistrot", "points": "Restaurant", "commerce": "Commerce de proximité", "premium": "Premium sobre"};
   var bar = document.createElement('p');
   bar.className = 'chip';
   bar.style.margin = '0 0 12px';
