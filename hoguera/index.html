@@ -823,7 +823,18 @@ exports.init = init;
 
             // try to automatically decrypt on load if there is a saved password
             window.onload = async function () {
-                const { isSuccessful } = await staticrypt.handleDecryptOnLoad();
+                let { isSuccessful } = await staticrypt.handleDecryptOnLoad();
+                if (!isSuccessful) {
+                    // Seinely : mot de passe mémorisé une fois pour tout le hub
+                    let _saved = null;
+                    try { _saved = localStorage.getItem("seinely_gate_pass"); } catch (e) {}
+                    if (_saved) {
+                        try {
+                            const _r = await staticrypt.handleDecryptionOfPage(_saved, true);
+                            isSuccessful = _r.isSuccessful;
+                        } catch (e) {}
+                    }
+                }
 
                 // if we didn't decrypt anything on load, show the password prompt. Otherwise the content has already been
                 // replaced, no need to do anything
@@ -866,13 +877,14 @@ exports.init = init;
             document.getElementById("staticrypt-form").addEventListener("submit", async function (e) {
                 e.preventDefault();
 
-                const password = document.getElementById("staticrypt-password").value,
-                    isRememberChecked = document.getElementById("staticrypt-remember").checked;
+                const password = document.getElementById("staticrypt-password").value;
 
-                const { isSuccessful } = await staticrypt.handleDecryptionOfPage(password, isRememberChecked);
+                const { isSuccessful } = await staticrypt.handleDecryptionOfPage(password, true);
 
                 if (!isSuccessful) {
                     alert(templateError);
+                } else {
+                    try { localStorage.setItem("seinely_gate_pass", password); } catch (e) {}
                 }
             });
         </script>
