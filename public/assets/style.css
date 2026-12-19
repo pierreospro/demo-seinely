@@ -1,0 +1,256 @@
+
+/* ==========================================================================
+   La maquette « l'enseigne en un mot » : la maison, l'homme, la place
+   Clash Display (enseigne) / Satoshi (texte), auto-hébergées.
+   Aucun nom de maison ici : la porte ne chiffre qu'index.html.
+   ========================================================================== */
+:root{
+  --ink:#191A17;          /* noir des ombres de la salle */
+  --ink-soft:#2C3431;     /* vert-noir des boiseries */
+  --paper:#E9E4D2;        /* crème des murs, remonté d'un ton */
+  --sand:#C9C1AD;         /* crème en pleine ombre */
+  --slate:#495252;        /* ardoise du carrelage */
+  --muted:#B9B2A0;        /* légendes sur --ink */
+  --accent:#C08A4E;       /* ocre des boiseries, éclairci : actions et filets actifs */
+  --filet:rgba(25,26,23,.16);
+  --filet-clair:rgba(233,228,210,.22);
+  --display:"Clash Display","Arial Black",Helvetica,Arial,sans-serif;
+  --sans:"Satoshi",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--ink)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;line-height:.98;
+  letter-spacing:-.015em}
+h1{font-size:inherit}
+h2{font-size:clamp(1.75rem,4.4vw,3rem)}
+h3{font-size:1.15rem;font-weight:500;line-height:1.2;letter-spacing:0}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+table{border-collapse:collapse;width:100%}
+caption{text-align:left}
+
+.cadre{width:100%;max-width:1180px;margin-inline:auto;padding-inline:clamp(18px,4.5vw,44px)}
+.bloc{padding-block:clamp(48px,6.5vw,96px)}
+.bloc--ink{background:var(--ink);color:var(--paper)}
+.bloc--ink .eyebrow{color:var(--accent)}
+.saut{position:absolute;left:-9999px}
+.saut:focus{position:fixed;left:12px;top:12px;z-index:99;background:var(--paper);
+  color:var(--ink);padding:10px 16px;font-size:.94rem}
+.eyebrow{font-family:var(--display);font-weight:500;font-size:.78rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:14px}
+.tete{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between;
+  margin-bottom:clamp(26px,3.4vw,44px)}
+.tete h2{max-width:22ch}
+.chapeau{max-width:62ch;font-size:1.02rem;color:var(--slate)}
+.bloc--ink .chapeau{color:var(--muted)}
+.legende{font-size:.78rem;line-height:1.5;color:var(--slate)}
+.bloc--ink .legende{color:var(--muted)}
+
+/* --- 1. le héros : l'enseigne + la salle ---------------------------------- */
+.manchette{position:relative;background:var(--ink);color:var(--paper);overflow:hidden;
+  min-height:min(90vh,780px);display:flex;flex-direction:column;justify-content:flex-end}
+.manchette-toile{position:absolute;inset:0;margin:0}
+.manchette-toile img{width:100%;height:100%;object-fit:cover}
+.manchette-toile::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(96deg,rgba(25,26,23,.97) 0%,rgba(25,26,23,.95) 24%,
+    rgba(25,26,23,.80) 46%,rgba(25,26,23,.34) 70%,rgba(25,26,23,.12) 100%)}
+.manchette-texte{position:relative;z-index:2;padding-block:clamp(34px,6vw,72px) clamp(26px,4vw,48px)}
+.manchette-texte .cadre{max-width:1180px}
+.kicker{font-family:var(--display);font-weight:500;font-size:.8rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:clamp(14px,2.4vw,26px)}
+.mot{font-family:var(--display);font-weight:600;font-size:clamp(3.6rem,15.5vw,11.6rem);
+  line-height:.82;letter-spacing:-.02em;display:block;margin-bottom:clamp(16px,2.6vw,28px)}
+.manchette-sous{max-width:34ch;font-size:clamp(.98rem,1.6vw,1.18rem);line-height:1.5;
+  color:var(--paper)}
+.manchette-pied{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;
+  margin-top:clamp(22px,3.4vw,36px)}
+.puce{display:inline-flex;align-items:center;gap:9px;font-size:.8rem;letter-spacing:.06em;
+  border:1px solid var(--filet-clair);padding:8px 13px;color:var(--muted)}
+.puce i{width:7px;height:7px;border-radius:50%;background:var(--muted);display:block}
+.puce.ouvert{border-color:var(--accent);color:var(--paper)}
+.puce.ouvert i{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-family:var(--display);font-weight:500;font-size:.86rem;
+  letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:13px 20px;
+  border:1px solid transparent;transition:background-color .18s,border-color .18s,color .18s}
+.btn--plein{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.btn--plein:hover{background:var(--paper);border-color:var(--paper)}
+.btn--vide{color:var(--paper);border-color:var(--filet-clair)}
+.btn--vide:hover{border-color:var(--accent);color:var(--accent)}
+
+@media (max-width:759px){
+  .manchette{min-height:0}
+  .manchette-toile{position:relative;inset:auto;aspect-ratio:2/1}
+  .manchette-toile::after{background:linear-gradient(180deg,rgba(25,26,23,.10) 0%,
+    rgba(25,26,23,.55) 72%,rgba(25,26,23,.96) 100%)}
+  .manchette-sous{max-width:44ch}
+}
+
+/* --- 2. le bandeau qui défile -------------------------------------------- */
+.bandeau{background:var(--ink-soft);color:var(--paper);overflow:hidden;padding:0;
+  border-top:1px solid var(--filet-clair);border-bottom:1px solid var(--filet-clair)}
+.bandeau-piste{display:flex;width:max-content;animation:defile 46s linear infinite}
+.bandeau-piste span{display:block;padding:15px .55em;white-space:nowrap;
+  font-family:var(--display);font-weight:500;font-size:.86rem;letter-spacing:.14em;
+  text-transform:uppercase}
+@keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .bandeau-piste{animation:none;width:auto;flex-wrap:wrap;justify-content:center;padding-inline:16px}
+  .bandeau-piste [aria-hidden="true"]{display:none}
+  .bandeau-piste span{white-space:normal;text-align:center;padding-block:10px}
+}
+
+/* --- 3. la journée, en minutes réelles ----------------------------------- */
+.frise{margin-top:8px}
+.frise-echelle{position:relative;height:22px;margin-bottom:6px}
+.frise-echelle span{position:absolute;top:0;transform:translateX(-50%);
+  font-size:.72rem;letter-spacing:.06em;color:var(--slate);white-space:nowrap}
+.frise-echelle span.fin{transform:translateX(-100%)}
+.frise-piste{display:flex;height:118px;border:1px solid var(--filet);
+  background:var(--paper);overflow:hidden}
+.frise-seg{position:relative;height:100%;border-right:1px solid var(--filet)}
+.frise-seg:last-child{border-right:0}
+.seg-a{background:rgba(73,82,82,.16)}
+.seg-b{background:rgba(73,82,82,.32)}
+.seg-c{background:var(--ink-soft)}
+.seg-d{background:var(--accent)}
+.frise-curseur{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--accent);
+  display:none}
+.frise-curseur::before{content:"";position:absolute;top:-3px;left:-3px;width:8px;height:8px;
+  border-radius:50%;background:var(--accent)}
+.frise-curseur.on{display:block}
+.frise-notes{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;
+  justify-content:space-between}
+.moments{margin-top:clamp(24px,3.4vw,38px);border-top:1px solid var(--filet)}
+.moments li{display:grid;grid-template-columns:4.6rem 1fr auto;gap:12px 16px;
+  align-items:baseline;padding:14px 0;border-bottom:1px solid var(--filet)}
+.m-h{font-family:var(--display);font-weight:500;font-size:1.02rem;letter-spacing:.02em}
+.m-t{font-size:.98rem}
+.m-d{font-size:.78rem;letter-spacing:.06em;color:var(--slate);white-space:nowrap}
+.curseur-note{font-size:.78rem;color:var(--slate)}
+
+/* --- 4. ce qu'on sert ---------------------------------------------------- */
+.sert{display:grid;gap:1px;background:var(--filet-clair);margin-top:6px}
+@media (min-width:840px){.sert{grid-template-columns:repeat(3,1fr)}}
+.sert article{background:var(--ink);padding:clamp(22px,3vw,32px)}
+.sert svg{color:var(--accent);margin-bottom:16px}
+.sert h3{color:var(--paper);margin-bottom:12px}
+.sert p{font-size:.96rem;line-height:1.6;color:var(--muted)}
+.sert .src{display:block;margin-top:16px;font-size:.72rem;line-height:1.5;
+  letter-spacing:.03em;color:var(--accent)}
+.legende-carte{margin-top:clamp(20px,2.6vw,28px);font-size:.86rem;line-height:1.55;
+  color:var(--muted);border-left:2px solid var(--accent);padding-left:16px;max-width:64ch}
+
+/* --- 5. la salle, la place ------------------------------------------------ */
+.duo{display:grid;gap:clamp(16px,2.4vw,26px)}
+@media (min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.duo figure{margin:0}
+.duo img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;background:var(--sand)}
+.duo figcaption,.place figcaption,.place-fontaine figcaption{margin-top:9px;font-size:.72rem;
+  line-height:1.5;color:var(--slate)}
+.salle-txt{display:grid;gap:clamp(24px,3.4vw,40px);align-items:start}
+@media (min-width:960px){.salle-txt{grid-template-columns:1.05fr .95fr}}
+.salle-txt p{font-size:1.02rem;line-height:1.62;max-width:56ch}
+.salle-txt p + p{margin-top:14px}
+.tableau{font-size:.92rem}
+.tableau caption{font-size:.72rem;line-height:1.5;color:var(--slate);padding-bottom:10px;
+  max-width:46ch}
+.tableau th,.tableau td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--filet);
+  vertical-align:baseline}
+.tableau thead th{font-family:var(--display);font-weight:500;font-size:.78rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--slate);
+  border-bottom:1px solid var(--ink)}
+.tableau td.m,.tableau th.m{text-align:right;padding-right:0;white-space:nowrap}
+.tableau--voisins td:first-child{font-family:var(--display);font-weight:500}
+.tableau--voisins tr.ici td{background:var(--sand)}
+.tableau--voisins tr.ici td:first-child{box-shadow:inset 3px 0 0 var(--ink-soft)}
+
+/* --- 6. bande de la place : pleine largeur, donc padding:0 ---------------- */
+.place{padding:0;margin:0;background:var(--ink)}
+.place figure{margin:0}
+.place img{width:100%;height:auto}
+.place figcaption{max-width:1180px;margin-inline:auto;padding:12px clamp(18px,4.5vw,44px) 16px;
+  font-size:.72rem;line-height:1.5;color:var(--muted)}
+.place figcaption b{color:var(--paper);font-weight:400}
+.place a{color:var(--paper);text-decoration-color:var(--accent);text-underline-offset:2px}
+
+/* --- 7. les voisins ------------------------------------------------------ */
+.voisins-grille{display:grid;gap:clamp(22px,3vw,34px)}
+@media (min-width:900px){.voisins-grille{grid-template-columns:1.55fr .85fr;align-items:start}}
+.place-fontaine{margin:0}
+.place-fontaine img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--sand)}
+.densite{margin-top:16px;font-size:.86rem;color:var(--slate)}
+
+/* --- 8. la maison -------------------------------------------------------- */
+.maison-grille{display:grid;gap:clamp(28px,4vw,52px)}
+@media (min-width:900px){.maison-grille{grid-template-columns:1fr 1.05fr;align-items:start}}
+.registre{margin:0;border-top:1px solid var(--filet-clair)}
+.registre div{display:grid;grid-template-columns:1fr;gap:2px 18px;
+  padding:12px 0;border-bottom:1px solid var(--filet-clair)}
+@media (min-width:520px){.registre div{grid-template-columns:11rem 1fr}}
+.registre dt{font-family:var(--display);font-weight:500;font-size:.78rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent)}
+.registre dd{margin:0;font-size:.98rem;color:var(--paper)}
+.maison-cite blockquote{margin:0}
+.maison-cite blockquote p{font-family:var(--display);font-weight:500;
+  font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.16;letter-spacing:-.01em;color:var(--paper)}
+.maison-cite blockquote footer{margin-top:20px;font-size:.8rem;letter-spacing:.06em;
+  color:var(--muted)}
+.maison-cite blockquote footer b{color:var(--accent);font-weight:500}
+
+/* --- 9. horaires & contact ---------------------------------------------- */
+.heures-grille{display:grid;gap:clamp(26px,3.6vw,46px)}
+@media (min-width:860px){.heures-grille{grid-template-columns:1fr 1fr;align-items:start}}
+.tableau--jours th[scope="row"]{font-weight:400;font-family:var(--sans)}
+.tableau--jours tr.ici td,.tableau--jours tr.ici th{background:var(--sand)}
+.tableau--jours tr.ici th{font-weight:700;box-shadow:inset 3px 0 0 var(--ink-soft)}
+.ferme{color:var(--slate)}
+.contact{margin:0;border-top:1px solid var(--filet)}
+.contact div{padding:13px 0;border-bottom:1px solid var(--filet)}
+.contact dt{font-family:var(--display);font-weight:500;font-size:.78rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:4px}
+.contact dd{margin:0;font-size:1rem}
+.contact a{text-decoration-color:var(--slate);text-underline-offset:2px}
+.num{white-space:nowrap}
+
+/* --- 10. la carte -------------------------------------------------------- */
+.plan{display:grid;gap:clamp(18px,2.6vw,28px)}
+@media (min-width:860px){.plan{grid-template-columns:1.4fr .6fr;align-items:start}}
+.plan iframe{width:100%;height:clamp(280px,38vw,420px);border:1px solid var(--filet-clair);
+  background:var(--ink-soft)}
+.plan dd,.plan p{color:var(--muted);font-size:.9rem;line-height:1.6}
+.plan dt{font-family:var(--display);font-weight:500;font-size:.78rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.plan dl{margin:0}
+.plan dl div{padding:12px 0;border-bottom:1px solid var(--filet-clair)}
+.plan a{color:var(--paper);text-decoration-color:var(--accent);text-underline-offset:2px}
+
+/* --- 11. avis & presse --------------------------------------------------- */
+.cite{margin:0;padding:clamp(22px,3vw,34px);background:var(--sand);border-left:4px solid var(--ink-soft)}
+.cite p{font-size:clamp(1.02rem,1.9vw,1.22rem);line-height:1.55}
+.cite footer{margin-top:18px;font-size:.78rem;letter-spacing:.06em;color:var(--ink-soft)}
+.cite footer b{font-weight:700}
+.notes{display:grid;gap:1px;background:var(--filet);margin-top:clamp(24px,3vw,34px)}
+@media (min-width:760px){.notes{grid-template-columns:repeat(3,1fr)}}
+.notes div{background:var(--paper);padding:clamp(18px,2.4vw,26px)}
+.notes .src{font-family:var(--display);font-weight:500;font-size:.78rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--slate)}
+.notes .val{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,4vw,2.6rem);
+  line-height:1;margin:10px 0 6px}
+.notes .eff{font-size:.86rem}
+.notes .det{margin-top:10px;font-size:.72rem;line-height:1.5;color:var(--slate)}
+
+/* --- pied ---------------------------------------------------------------- */
+.pied{background:var(--ink);color:var(--muted);padding-block:clamp(34px,4.6vw,56px)}
+.pied a{color:var(--paper);text-decoration-color:var(--accent);text-underline-offset:2px}
+.pied p{font-size:.86rem;line-height:1.6}
+.pied .seinely{font-family:var(--display);font-weight:500;font-size:.78rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.pied .credits{margin-top:18px;font-size:.72rem;max-width:82ch}
+.pied .credits a{margin:0 1px}
