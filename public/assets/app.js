@@ -1,76 +1,83 @@
 
-/* La puce ouvert/fermé et la case du jour.
+/* La puce ouvert/fermé, la case du jour, et la révélation des sections.
    Tout se calcule en Europe/Paris depuis la table #horaires-json : aucune heure
    n'est écrite deux fois dans le fichier. Aucun nom de maison ici — ce fichier
    part en clair, la porte ne protège que index.html. */
 (function () {
-  var brut = document.getElementById('horaires-json');
-  var H = brut ? JSON.parse(brut.textContent) : {};
   var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
 
-  function creneaux(j) { return H[String(j)] || []; }
-
-  function maintenant() {
-    var p = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Paris', hour12: false, weekday: 'short',
-      hour: '2-digit', minute: '2-digit'
-    }).formatToParts(new Date());
-    var o = {};
-    p.forEach(function (x) { o[x.type] = x.value; });
-    return {
-      jour: { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday],
-      min: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10)
-    };
-  }
-
   function hh(m) {
-    var v = ((m % 1440) + 1440) % 1440;
-    var h = Math.floor(v / 60), r = v % 60;
-    return r ? h + 'h' + (r < 10 ? '0' + r : r) : h + 'h';
+    return ('0' + Math.floor(m / 60)).slice(-2) + 'h' + (m % 60 ? ('0' + (m % 60)).slice(-2) : '');
   }
 
-  var n = maintenant();
+  var table = document.getElementById('horaires-json');
+  if (!table) return;
+  var H = JSON.parse(table.textContent);
 
-  /* Créneau en cours : celui du jour, ou celui de la veille s'il passe minuit. */
-  var creneau = null;
-  [0, -1].forEach(function (d) {
-    creneaux((n.jour + d + 7) % 7).forEach(function (s) {
-      var a = s[0] + d * 1440, b = s[1] + d * 1440;
-      if (n.min >= a && n.min < b) creneau = [a, b];
-    });
-  });
+  // Heure de Paris, quel que soit le fuseau du visiteur.
+  var parts = new Intl.DateTimeFormat('fr-FR', {
+    timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit',
+    weekday: 'long', hour12: false
+  }).formatToParts(new Date());
+  var now = {};
+  parts.forEach(function (p) { now[p.type] = p.value; });
+  var jour = JOURS.indexOf(String(now.weekday || '').toLowerCase());
+  if (jour < 0) jour = new Date().getDay();
+  var min = (parseInt(now.hour, 10) % 24) * 60 + parseInt(now.minute, 10);
 
-  /* Prochaine ouverture, cherchée sur huit jours. */
-  var prochain = null;
-  for (var d = 0; d < 8 && !prochain; d++) {
-    var slots = creneaux((n.jour + d) % 7);
-    for (var i = 0; i < slots.length; i++) {
-      if (d > 0 || slots[i][0] > n.min) { prochain = { dans: d, a: slots[i][0] }; break; }
+  // Créneau courant et prochaine ouverture, à partir de la table.
+  var creneau = null, prochain = null, i, d, s;
+  for (i = 0; i < 8; i++) {
+    d = (jour + i) % 7;
+    s = H[d];
+    if (!s || !s.length) continue;
+    for (var k = 0; k < s.length; k++) {
+      if (i === 0 && min >= s[k][0] && min < s[k][1]) creneau = s[k];
+      if (!prochain && (i > 0 || s[k][0] > min)) prochain = { dans: i, a: s[k][0] };
     }
   }
 
-  /* ---- la puce --------------------------------------------------------- */
   var puce = document.getElementById('statut');
-  var puceTxt = puce && puce.querySelector('.puce-txt');
-  if (puce && puceTxt) {
+  if (puce) {
+    var txt = puce.querySelector('.puce-txt');
     if (creneau) {
       puce.classList.add('ouvert');
-      puceTxt.textContent = 'Ouvert — ferme à ' + hh(creneau[1]);
+      txt.textContent = 'Ouvert — ferme à ' + hh(creneau[1]);
     } else if (prochain) {
       puce.classList.remove('ouvert');
-      puceTxt.textContent = prochain.dans === 0
+      txt.textContent = prochain.dans === 0
         ? 'Fermé — ouvre à ' + hh(prochain.a)
-        : 'Fermé — ouvre ' + JOURS[(n.jour + prochain.dans) % 7] + ' à ' + hh(prochain.a);
+        : 'Fermé — ouvre ' + JOURS[(jour + prochain.dans) % 7] + ' à ' + hh(prochain.a);
     } else {
       puce.classList.remove('ouvert');
-      puceTxt.textContent = 'Fermé';
+      txt.textContent = 'Fermé';
     }
   }
 
-  /* ---- la case du jour, dans le tableau des sept jours ----------------- */
-  var ligne = document.querySelector('.tableau--jours tr[data-jour="' + n.jour + '"]');
+  var ligne = document.querySelector('.tableau--jours tr[data-jour="' + jour + '"]');
   if (ligne) {
     ligne.classList.add('ici');
     ligne.setAttribute('aria-current', 'date');
   }
+})();
+
+/* Révélation : un seul observateur, jamais au-dessus du premier écran,
+   `unobserve` après passage. Coupée par prefers-reduced-motion (CSS). */
+(function () {
+  var cibles = document.querySelectorAll('.bloc h2, .bloc .eyebrow, .lignes li, .ph, .citation');
+  if (!cibles.length) return;
+  cibles.forEach(function (el) { el.classList.add('apparait'); });
+  if (!('IntersectionObserver' in window)) {
+    cibles.forEach(function (el) { el.classList.add('vu'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  cibles.forEach(function (el) {
+    if (el.getBoundingClientRect().top > window.innerHeight * 0.9) io.observe(el);
+    else el.classList.add('vu');
+  });
 })();
