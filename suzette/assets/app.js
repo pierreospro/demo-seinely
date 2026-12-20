@@ -1,6 +1,6 @@
 
 /* Suzette — état d'ouverture (horaires réels, Europe/Paris), jour courant,
-   et une seule révélation de section. Aucune dépendance, < 4 Ko. */
+   une seule révélation de section. Aucune dépendance, < 4 Ko. */
 (function () {
   'use strict';
   window.__errs = [];
@@ -11,7 +11,6 @@
   var H = {};
   try { H = JSON.parse(document.getElementById('horaires-json').textContent); } catch (e) {}
 
-  // Heure locale de Rouen, quel que soit le fuseau du visiteur.
   function paris() {
     var d = new Date();
     var f = new Intl.DateTimeFormat('fr-FR', {
@@ -55,11 +54,9 @@
     puce.setAttribute('data-ouvert', e.o ? '1' : '0');
   }
 
-  // Jour courant dans le tableau des horaires (la liste commence au lundi).
   var ligne = document.querySelector('.h tr[data-day="' + paris().day + '"]');
   if (ligne) ligne.className += ' aujourdhui';
 
-  // Une seule révélation, une seule fois, jamais au-dessus du premier écran.
   var cibles = [].slice.call(document.querySelectorAll('.reveal'));
   var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !reduit) {
@@ -69,9 +66,8 @@
       });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.12 });
     cibles.forEach(function (c) { io.observe(c); });
-    // Filet de sécurité : un navigateur dont l'observateur ne se déclenche pas
-    // (onglet jamais peint, capture pleine page) ne doit pas laisser de sections
-    // invisibles. Passé 3 s, tout est visible, sans animation.
+    // Filet de sécurité : jamais de section invisible (capture pleine page,
+    // onglet non peint, observateur muet).
     setTimeout(function () {
       cibles.forEach(function (c) { c.classList.add('vu'); });
       io.disconnect();
