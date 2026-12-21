@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Page publique assumée : c'est le lien qu'on met dans un e-mail. Aucune
+     donnée client, seulement un jeton d'ajout Wallet signé (public par nature). -->
+<meta name="robots" content="noindex,nofollow">
+<title>Rive Droite — carte de fidélité Google Wallet</title>
+<meta name="description" content="Ajoutez la carte de fidélité du Rive Droite à Google Wallet. Démonstration de test, Android.">
+<meta name="theme-color" content="#F5F0E4">
+<style>
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/newsreader-400-normal-latin.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:400;font-display:swap;src:url("../assets/fonts/newsreader-400-italic-latin.woff2") format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url("../assets/fonts/instrument-sans-400-normal-latin.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/ibm-plex-mono-400-normal-latin.woff2") format("woff2")}
+
+:root{
+  --paper:#f5f0e4; --paper-2:#ebe2ce; --ink:#16130e; --ink-2:#443c31; --ink-3:#6b6152;
+  --bleu:#1e4b67; --laiton:#a8843f; --line:rgba(22,19,14,.18); --line-soft:rgba(22,19,14,.09);
+  --f-display:"Newsreader",Georgia,serif; --f-text:"Instrument Sans",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-text);
+  font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,p,ol{margin:0}
+.wrap{max-width:660px;margin:0 auto;padding:clamp(28px,6vw,56px) clamp(18px,5vw,32px) clamp(40px,6vw,64px)}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bleu);margin-bottom:12px}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(2.1rem,6.6vw,3.2rem);line-height:1.02;letter-spacing:-.03em;margin-bottom:14px}
+h1 em{font-style:italic;letter-spacing:-.04em}
+.lede{font-family:var(--f-display);font-size:clamp(1.1rem,2.8vw,1.3rem);line-height:1.4;color:var(--ink-2);max-width:44ch;margin-bottom:28px}
+
+/* Aperçu de la carte : mêmes couleurs et même logo que la classe Wallet
+   (3388…rivet-droite), pas une illustration approximative. */
+.carte{
+  background:var(--bleu);color:var(--paper);border-radius:14px;padding:18px 18px 16px;
+  max-width:380px;display:flex;flex-direction:column;gap:14px;
+  box-shadow:0 18px 34px -26px rgba(20,18,15,.6);
+}
+.carte__top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.carte__logo{width:46px;height:46px;border-radius:8px;background:var(--paper);object-fit:contain;padding:3px}
+.carte__tag{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--laiton);color:#14110d;padding:3px 8px;border-radius:999px}
+.carte__prog{font-family:var(--f-display);font-style:italic;font-size:1.2rem;line-height:1.1}
+.carte__membre{font-size:.86rem;color:rgba(245,240,228,.78);margin-top:2px}
+.carte__bas{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  border-top:1px solid rgba(245,240,228,.22);padding-top:10px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em}
+.carte__pts{font-size:.95rem;color:var(--paper)}
+
+.bloc{margin-top:28px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:380px;
+  min-height:52px;padding:14px 20px;background:var(--ink);color:var(--paper);
+  border:1px solid var(--ink);border-radius:0;text-decoration:none;
+  font-family:var(--f-mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
+  transition:background .25s ease,border-color .25s ease;
+}
+.btn:hover,.btn:focus-visible{background:var(--bleu);border-color:var(--bleu)}
+.btn svg{width:22px;height:22px;flex:none}
+.note{font-size:.82rem;line-height:1.55;color:var(--ink-3);max-width:44ch;margin-top:10px}
+
+.qr{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.qr img{width:190px;height:190px;background:#fff;padding:10px;border:1px solid var(--line);image-rendering:pixelated}
+.qr p{font-size:.86rem;line-height:1.55;color:var(--ink-2);max-width:30ch}
+
+h2{font-family:var(--f-display);font-weight:400;font-size:1.35rem;letter-spacing:-.02em;margin-bottom:10px}
+.etapes{counter-reset:s;list-style:none;padding:0}
+.etapes li{counter-increment:s;position:relative;padding:10px 0 10px 2.2em;border-bottom:1px solid var(--line-soft);font-size:.95rem;color:var(--ink-2)}
+.etapes li::before{content:counter(s);position:absolute;left:0;top:10px;font-family:var(--f-mono);font-size:.8rem;color:var(--bleu)}
+
+.etat{
+  margin-top:30px;border:1px solid var(--line);border-left:3px solid var(--laiton);
+  background:rgba(168,132,63,.07);padding:14px 16px;
+}
+.etat p{font-size:.86rem;line-height:1.6;color:var(--ink-2)}
+.etat b{color:var(--ink)}
+.etat code{font-family:var(--f-mono);font-size:.78rem;word-break:break-all;color:var(--ink)}
+
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.04em;color:var(--ink-3);line-height:1.8}
+footer a{color:var(--bleu);text-decoration:none;border-bottom:1px solid var(--line)}
+@media (max-width:420px){
+  .qr img{width:100%;max-width:240px;height:auto}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <p class="eyebrow">Rive Droite · 2, place de la Pucelle · Rouen</p>
+  <h1>Votre carte de fidélité,<br><em>dans Google Wallet</em></h1>
+  <p class="lede">Une carte à votre nom dans le téléphone, sans application à
+  installer. Celle-ci est une <strong>carte de démonstration</strong> : le
+  programme — nombre de passages, récompense — reste à définir avec la maison.</p>
+
+  <!-- Aperçu fidèle : même fond (#1E4B67), même logo, même libellés que la classe
+       Google Wallet créée pour le Rive Droite. -->
+  <div class="carte">
+    <div class="carte__top">
+      <img class="carte__logo" src="logo.png" width="46" height="46" alt="Logo Rive Droite">
+      <span class="carte__tag">Test</span>
+    </div>
+    <div>
+      <p class="carte__prog">Carte de fidélité</p>
+      <p class="carte__membre">Membre démo — carte de test</p>
+    </div>
+    <div class="carte__bas">
+      <span>Passages (test)</span>
+      <span class="carte__pts">5</span>
+    </div>
+  </div>
+
+  <div class="bloc">
+    <a class="btn" href="https://pay.google.com/gp/v/save/eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ3YWxsZXQtaXNzdWVyQHNlaW5lbHktd2FsbGV0LmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiZ29vZ2xlIiwidHlwIjoic2F2ZXRvd2FsbGV0IiwiaWF0IjoxNzk3ODY3Mjc3LCJleHAiOjE4MDA0NTkyNzcsIm9yaWdpbnMiOltdLCJwYXlsb2FkIjp7ImxveWFsdHlDbGFzc2VzIjpbXSwibG95YWx0eU9iamVjdHMiOlt7ImlkIjoiMzM4ODAwMDAwMDAyMzI1ODgzOC5yaXZlLWRyb2l0ZS1kZW1vLW1lbWJyZSIsImNsYXNzSWQiOiIzMzg4MDAwMDAwMDIzMjU4ODM4LnJpdmUtZHJvaXRlIn1dfX0.kU8WrX284zM9kgDgGChPYt6Qf6l2paWKxqh4tJZKRH5E9tgJZsCiijAxfvJ74ED6nxdoIdDgowQ9iCDHWWC-stHrYX0WzUDIYS09OfkRB4V2r0EJ_10bWEAVDTMtzoKVXemGJYJRhEuBaG0OtiIb8alml18kq1yt8Y4ewsYV8IaxpUIT5RripmyifGemCUKXGH8Osy7ZfXOyg3cTejvWcwhNcDX9-YgCPeCfUT2yKkJK_dQQ5aV1MdMvgdSbBWAxwG5AMinnisDOQacGWJdQezl_WL9MmRj43TOUibLLjUsQTOdcrjSkTs_nqbMC0xHeffB-8ktwLqsYwPe9Ki_Jmw">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2.5" y="6" width="19" height="13" rx="2.5"/>
+        <path d="M2.5 10.5h19" stroke-linecap="round"/>
+        <circle cx="17" cy="14.5" r="1.6" fill="currentColor" stroke="none"/>
+      </svg>
+      Ajouter à Google Wallet
+    </a>
+    <p class="note">Uniquement sur Android, avec le compte Google qui doit
+    recevoir la carte. Sur iPhone, la carte n'est pas encore disponible.</p>
+  </div>
+
+  <div class="qr">
+    <img src="qr.png" width="190" height="190" alt="QR code d’ajout à Google Wallet">
+    <p>Ou scannez ce QR avec l'appareil photo d'un téléphone Android : il ouvre
+    exactement le même lien d'ajout.</p>
+  </div>
+
+  <div class="bloc">
+    <h2>Comment l'ajouter</h2>
+    <ol class="etapes">
+      <li>Ouvrez cette page sur le téléphone Android concerné, avec le compte Google qui doit recevoir la carte.</li>
+      <li>Touchez « Ajouter à Google Wallet », connectez-vous si Google le demande.</li>
+      <li>La carte apparaît dans l'application Google Wallet, à votre nom.</li>
+    </ol>
+  </div>
+
+  <div class="etat">
+    <p><b>État vérifié le 21 décembre 2026, via l'API Google Wallet.</b>
+    Classe <code>3388000000023258838.rive-droite</code> : <b>approuvée</b>
+    (<code>reviewStatus: approved</code>). Objet
+    <code>3388000000023258838.rive-droite-demo-membre</code> : <b>actif</b>.
+    L'émetteur Seinely n'est donc plus en examen pour cette carte.</p>
+    <p style="margin-top:10px"><b>Limite à connaître :</b> si Google refuse
+    l'ajout sur votre compte, c'est que ce compte n'est pas encore autorisé par
+    l'émetteur — dans ce cas, envoyez l'adresse Gmail à Seinely pour qu'elle soit
+    ajoutée aux comptes de test. Aucun ajout public n'est promis pour l'instant.</p>
+  </div>
+
+  <footer>
+    Carte de démonstration — programme à définir avec la maison.<br>
+    Maquette réalisée par Seinely · <a href="mailto:contact@seinely.com">contact@seinely.com</a><br>
+    <a href="../">Retour à la démo du Rive Droite</a>
+  </footer>
+
+</main>
+</body>
+</html>
