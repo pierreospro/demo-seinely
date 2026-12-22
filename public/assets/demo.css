@@ -1,0 +1,175 @@
+
+/* Tokens repris de la maquette (papier clair, encre, bois) pour que les outils
+   ne ressemblent pas à un autre produit que le site. */
+:root{
+  --bg:#F2EBDD; --bg2:#E8DDC8; --ink:#17181A; --ink2:#332C25;
+  --acc:#7A4A2C; --acc2:#2A3243; --line:rgba(23,24,26,.16);
+  --flash:#2F6B4F; --warn:#8A5A1E; --stop:#8C3B2E;
+  --display:'Archivo Expanded','Arial Black',Helvetica,Arial,sans-serif;
+  --sans:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --wrap:1080px; --gut:20px;
+  --d1:180ms; --d2:250ms; --d3:350ms; --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--acc);color:var(--bg)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:700;line-height:1.05;
+  letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.4vw,3.1rem)}
+h2{font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.1}
+h3{font-size:1.02rem;letter-spacing:0}
+p{margin:0}
+ul,ol,dl{margin:0;padding:0}
+li{list-style:none}
+table{border-collapse:collapse;width:100%}
+figure{margin:0}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+@media(min-width:820px){.wrap{padding-inline:32px}}
+
+/* --- barre d'outils : c'est une démo, on le dit et on navigue ------------- */
+.barre{position:sticky;top:0;z-index:20;background:var(--ink);color:#E9E1CE;
+  border-bottom:1px solid rgba(242,235,221,.18)}
+.barre .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;
+  padding-block:9px;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em}
+.barre b{color:var(--bg);font-weight:400;text-transform:uppercase;letter-spacing:.14em}
+.barre nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-left:auto}
+.barre a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;
+  transition:border-color var(--d1) var(--ease),color var(--d1) var(--ease)}
+.barre a:hover,.barre a[aria-current]{border-bottom-color:#C9B99B;color:#fff}
+
+.tete{padding-block:clamp(28px,4vw,54px) clamp(20px,2.6vw,30px);
+  border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+.lede{margin-top:14px;font-size:1.06rem;line-height:1.6;max-width:64ch;color:var(--ink2)}
+.section{padding-block:clamp(28px,4vw,52px);border-bottom:1px solid var(--line)}
+.section:last-of-type{border-bottom:0}
+.section h2{margin-bottom:8px}
+.section > .wrap > p.sous{color:var(--ink2);max-width:70ch;margin-bottom:20px}
+
+/* --- cartes, tableaux ---------------------------------------------------- */
+.grille{display:grid;gap:16px}
+@media(min-width:760px){.grille.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grille.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:#FBF7EC;border:1px solid var(--line);padding:20px}
+.card h3{margin-bottom:6px}
+.card p{font-size:.96rem;color:var(--ink2)}
+.card .prix{font-family:var(--display);font-size:1.6rem;margin-top:10px}
+.card .prix small{font-family:var(--mono);font-size:.72rem;color:var(--ink2)}
+
+table.t{font-family:var(--mono);font-size:.85rem;margin-top:6px}
+table.t th,table.t td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);
+  vertical-align:top}
+table.t thead th{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink2);border-bottom:1px solid var(--ink)}
+table.t td.n,table.t th.n{text-align:right;white-space:nowrap;padding-right:0}
+
+.duo{display:grid;gap:28px;align-items:start}
+@media(min-width:820px){.duo{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px}}
+
+/* À 390 px un tableau à trois colonnes ne tient pas : on resserre plutôt que
+   de laisser la page défiler horizontalement. */
+@media(max-width:700px){
+  table.t{font-size:.78rem}
+  table.t th,table.t td{padding:8px 6px 8px 0;overflow-wrap:anywhere}
+  table.t td.n,table.t th.n{padding-right:0}
+}
+
+/* --- étiquettes, notes, statuts ------------------------------------------ */
+.tag{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;
+  text-transform:uppercase;border:1px solid var(--line);padding:3px 8px;color:var(--ink2)}
+.tag--ok{border-color:rgba(47,107,79,.45);color:var(--flash)}
+.tag--warn{border-color:rgba(138,90,30,.5);color:var(--warn)}
+.tag--stop{border-color:rgba(140,59,46,.5);color:var(--stop)}
+.note{border-left:2px solid var(--acc);padding:12px 0 12px 16px;margin-top:18px;
+  font-size:.94rem;color:var(--ink2);max-width:72ch}
+.note strong{color:var(--ink)}
+.vide{color:var(--stop);font-family:var(--mono);font-size:.78rem;letter-spacing:.02em}
+
+/* --- boutons ------------------------------------------------------------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;
+  padding:0 20px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);
+  font-family:var(--display);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;
+  transition:background-color var(--d2) var(--ease),transform var(--d1) var(--ease)}
+.btn:hover{background:var(--acc);border-color:var(--acc)}
+.btn:active{transform:translateY(1px)}
+.btn--ligne{background:transparent;color:var(--ink)}
+.btn--ligne:hover{background:rgba(23,24,26,.05);border-color:var(--ink);color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* --- pied ---------------------------------------------------------------- */
+.pied{padding-block:28px;background:var(--ink);color:#B5AA96;
+  font-family:var(--mono);font-size:.74rem;line-height:1.7}
+.pied a{color:var(--bg);text-decoration:none;border-bottom:1px solid rgba(242,235,221,.28)}
+
+/* --- Tablée : plan de salle ---------------------------------------------- */
+.salle{display:grid;gap:22px;margin-top:8px}
+@media(min-width:900px){.salle{grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr)}}
+.plan{position:relative;background:#FBF7EC;border:1px solid var(--line);padding:10px}
+.plan svg{display:block;width:100%;height:auto}
+.plan .table{cursor:pointer}
+.plan .table rect{fill:#EFE7D5;stroke:#17181A;stroke-width:1.4;
+  transition:fill var(--d2) var(--ease)}
+.plan .table:hover rect{fill:#E3D8BF}
+.plan .table.choisie rect{fill:#7A4A2C;stroke:#7A4A2C}
+.plan .table.choisie text{fill:#F2EBDD}
+.plan text{font-family:'Instrument Sans',sans-serif;font-size:13px;fill:#17181A;
+  pointer-events:none;user-select:none}
+.plan text.small{font-size:10px;fill:#6B6656}
+.plan .mur{fill:none;stroke:#17181A;stroke-width:2.4}
+.plan .meuble{fill:#DED3BC;stroke:#17181A;stroke-width:1}
+.resa{border:1px solid var(--line);background:#FBF7EC;padding:20px}
+.resa h3{margin-bottom:4px}
+.resa .choix{font-family:var(--mono);font-size:.8rem;color:var(--ink2);margin-block:10px 14px}
+.resa input,.resa select{width:100%;min-height:44px;padding:10px;border:1px solid var(--line);
+  background:#fff;font:inherit;font-size:.95rem;margin-bottom:10px}
+.resa label{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink2);margin-bottom:5px}
+.retour{font-family:var(--mono);font-size:.8rem;margin-top:12px;min-height:1.4em;color:var(--flash)}
+
+/* --- Wallet -------------------------------------------------------------- */
+.cartew{max-width:420px;aspect-ratio:1.586/1;border-radius:14px;padding:18px;
+  background:linear-gradient(135deg,#1B1C1F,#332C25 58%,#6B4A31);color:#F2EBDD;
+  box-shadow:0 18px 36px -22px rgba(23,24,26,.7);display:flex;flex-direction:column;
+  justify-content:space-between;position:relative;overflow:hidden}
+.cartew::after{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;height:120%;
+  background:radial-gradient(circle,rgba(192,138,78,.35),transparent 62%)}
+.cartew .haut{display:flex;justify-content:space-between;align-items:flex-start;
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase}
+.cartew .nom{font-family:var(--display);font-size:1.5rem;letter-spacing:.02em}
+.cartew .pts{font-family:var(--display);font-size:2rem;line-height:1}
+.cartew .bas{display:flex;justify-content:space-between;align-items:flex-end;
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.1em}
+.cartew .code{display:flex;gap:3px;margin-top:6px}
+.cartew .code i{width:9px;height:9px;background:#F2EBDD;opacity:.22;display:block;border-radius:1px}
+.cartew .code i.on{opacity:.95}
+
+/* --- Patron -------------------------------------------------------------- */
+.notifs{border:1px solid var(--line);background:#FBF7EC}
+.notif{display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:start;
+  padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;
+  transition:background-color var(--d1) var(--ease)}
+.notif:last-child{border-bottom:0}
+.notif:hover{background:#F5EEDC}
+.notif.lu{opacity:.62}
+.notif .pastille{width:9px;height:9px;border-radius:50%;background:var(--acc);margin-top:7px}
+.notif.lu .pastille{background:var(--line)}
+.notif .quand{font-family:var(--mono);font-size:.7rem;color:var(--ink2);white-space:nowrap}
+.notif b{font-family:var(--display);font-size:.9rem;font-weight:500}
+.notif p{font-size:.92rem;color:var(--ink2);margin-top:2px}
+.compteur{font-family:var(--mono);font-size:.76rem;color:var(--ink2);margin-top:10px}
+
+/* --- QR ------------------------------------------------------------------ */
+.qrbox{display:grid;gap:20px;justify-items:start}
+@media(min-width:700px){.qrbox{grid-template-columns:auto 1fr}}
+.qrbox img{width:220px;height:220px;background:#fff;padding:10px;border:1px solid var(--line)}
+code{font-family:var(--mono);font-size:.8rem;background:#EFE7D5;padding:2px 6px;
+  word-break:break-all}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
