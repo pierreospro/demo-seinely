@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Précommande — CUIVRÉ Rouen · Démonstration Seinely</title>
+<meta name="description" content="Précommande retrait bûches et pains chez Cuivré — démonstration, aucun envoi réel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="demo-ribbon">Démonstration Seinely — maquette non publiée, aucun envoi réel</div>
+<header><div class="bar">
+<a class="logo" href="index.html">CUIVR<em>É</em></a>
+<nav><a href="index.html">Accueil</a><a href="carte.html">La carte</a><a href="tablee.html" class=actif>Précommande</a><a href="wallet.html">Fidélité</a><a href="patron.html">Côté patron</a><a href="fiche-google.html">Fiche Google</a><a href="offre.html">Offre</a><a href="qr-avis.html">QR avis</a></nav>
+</div></header>
+
+<section class="bloc"><div class="wrap">
+<p class="tag">Tablée adaptée fournil · Précommande retrait</p>
+<h2 class="display titre">Précommander,<br><span class="metal">retirer sans file</span></h2>
+<p class="lead">Le 23 décembre, la file des retraits de bûches peut manger la matinée d'une équipe de deux associés. Voici le parcours client : on choisit, on paie ou on réserve, on retire au comptoir avec son nom. <b>Cette page est une démonstration : aucun envoi réel, aucune commande n'arrive en boutique.</b></p>
+
+<form id="preco" style="margin-top:34px;max-width:760px">
+<div class="deux">
+<div class="champ"><label for="produit">Produit</label>
+<select id="produit">
+<option value="35.90">Bûche Délicate Vanille 5-7 pers. — 35,90 €</option>
+<option value="35.90">Bûche Parfum Cacao 5-7 pers. — 35,90 €</option>
+<option value="35.90">Bûche Tout Noisette 5-7 pers. — 35,90 €</option>
+<option value="35.90">Bûche Pavlova Exotique 5-7 pers. — 35,90 €</option>
+<option value="7.90">Brioche feuilletée — 7,90 €</option>
+<option value="0">Tourte cuivrée — prix confirmé en boutique</option>
+<option value="0">Foie gras de canard IGP maison — prix confirmé en boutique</option>
+</select></div>
+<div class="champ"><label for="qte">Quantité</label>
+<select id="qte"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+</div>
+<div class="deux">
+<div class="champ"><label for="date">Jour de retrait</label><input type="date" id="date" required></div>
+<div class="champ"><label for="heure">Heure de retrait</label>
+<select id="heure"><option>7h30 – 9h</option><option>9h – 11h</option><option selected>11h – 13h</option><option>13h – 16h</option><option>16h – 19h</option></select></div>
+</div>
+<div class="deux">
+<div class="champ"><label for="nom">Nom du retrait</label><input id="nom" type="text" placeholder="Ex. : Martin" required></div>
+<div class="champ"><label for="tel">Téléphone (confirmation)</label><input id="tel" type="tel" placeholder="06 00 00 00 00"></div>
+</div>
+<div class="champ"><label for="mot">Un mot pour le fournil (optionnel)</label><textarea id="mot" rows="2" placeholder="Ex. : inscription sur la bûche, allergie à signaler…"></textarea></div>
+<p class="lead" id="total" style="margin:10px 0 18px"></p>
+<button class="btn" type="submit">Valider la précommande (démo)</button>
+<div class="note" id="confirm" hidden></div>
+</form>
+
+<div class="cols" style="margin-top:44px">
+<div class="fiche"><h3>Pour le client</h3><p>Il commande depuis son canapé, choisit son créneau, et retire sans faire la file du 24 décembre. Confirmation immédiate, rappel le jour J.</p></div>
+<div class="fiche"><h3>Pour le fournil</h3><p>La production se planifie la veille : combien de bûches vanille, combien de tourtes, pour quelle heure. Fini les commandes notées sur un coin de papier pendant le rush.</p></div>
+<div class="fiche"><h3>En vrai, deux niveaux</h3><p>Réservation simple avec paiement au retrait, ou paiement en ligne avec empreinte bancaire anti-no-show via Stripe — c'est la formule Croissance. La maison a déjà annoncé une commande de bûches en ligne sur Instagram : l'enjeu est de la brancher à tout le reste (carte, fidélité, avis).</p></div>
+</div>
+</div></section>
+<script>
+const p=document.getElementById('produit'),q=document.getElementById('qte'),t=document.getElementById('total');
+function maj(){const prix=parseFloat(p.value),n=parseInt(q.value);
+t.innerHTML=prix>0?('Total estimé : <b>'+(prix*n).toFixed(2).replace('.',',')+' €</b> — à régler au retrait ou en ligne selon la formule choisie.'):'Total : <b>prix confirmé en boutique</b> — ce produit n\'a pas de prix public sourcé, la démo n\'en invente pas.';}
+p.onchange=maj;q.onchange=maj;maj();
+document.getElementById('preco').addEventListener('submit',e=>{e.preventDefault();
+const c=document.getElementById('confirm');const nom=document.getElementById('nom').value.trim()||'—';
+const d=document.getElementById('date').value||'jour à choisir';const h=document.getElementById('heure').value;
+c.hidden=false;c.innerHTML='<b>Démonstration — rien n\'a été envoyé.</b> En vrai, '+nom+' recevrait une confirmation pour le retrait du '+d+' ('+h+'), et la commande apparaîtrait dans l\'écran Côté patron de Simon et Antoine. Essayez-le : <a href="patron.html">voir Côté patron</a>.';
+c.scrollIntoView({behavior:'smooth',block:'center'});});
+</script>
+
+<footer><div class="wrap"><div class="cols">
+<div><h4>Cuivré</h4><p>42-44 rue Saint-Nicolas<br>76000 Rouen — à environ 100 m de la cathédrale<br>Téléphone relevé : 02 76 61 16 73 <em>(à confirmer en boutique)</em></p></div>
+<div><h4>Horaires relevés</h4><p>7h30 – 19h30<br>Dimanche : sources contradictoires, à confirmer sur place.</p></div>
+<div><h4>La maison</h4><p>Simon Cotelle &amp; Antoine Colas<br>Ouverture le 21 octobre 2026<br>Instagram : @patisserie_cuivre</p></div>
+<div><h4>Démonstration</h4><p>Maquette réalisée par Seinely, sans engagement pour la maison. Aucune commande, aucun message n'est transmis depuis ces pages.<br>Contact Seinely : <a href="mailto:contact@seinely.com">contact@seinely.com</a></p></div>
+</div></div></footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

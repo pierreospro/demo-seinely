@@ -1,0 +1,39 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Wallet fidélité — Little Big Café (démo Seinely)</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="demo-ribbon">Démonstration Seinely — maquette visuelle, aucune carte n'est émise pour le Little Big Café.</div>
+<header class="top"><div class="top-in"><a class="logo" href="index.html">Little <b>Big</b> <i>Café</i></a><nav><a href="index.html">Accueil</a><a href="carte.html">La Boucle</a><a href="tablee.html">Tablée</a><a href="patron.html">Côté patron</a><a href="offre.html">Offre</a></nav></div></header>
+<section><div class="wrap">
+<span class="eyebrow">Wallet · fidélité familles</span>
+<h1>La carte des habituées, dans le téléphone.</h1>
+<p style="max-width:760px">Les jeunes parents reviennent chaque semaine — goûter, brunch, atelier. Une carte de fidélité dans Google Wallet (et Apple Wallet selon le branchement) remplace la carte papier perdue au fond du sac à langer : tampons scannés au comptoir, récompense choisie par Marine et Manon, et un petit mot quand un nouvel atelier ouvre.</p>
+<div class="grid g2">
+<div>
+<div class="wallet-card">
+<div style="display:flex;justify-content:space-between;align-items:start"><div><div class="display" style="font-size:1.6rem">Little Big Café</div><div>Carte familles · 29 rue aux Ours, Rouen</div></div><span class="tag" style="background:var(--beurre)">MAQUETTE</span></div>
+<div class="tampons" id="tampons"></div>
+<p id="compteur" style="font-weight:700">4 tampons sur 10 — plus que 6 cafés avant la récompense.</p>
+<p style="opacity:.9;font-size:.92rem">Exemple de mécanique, à définir ensemble : 10 boissons = 1 boisson offerte, ou brunch enfant offert. Rien n'est décidé pour le café.</p>
+</div>
+<p style="margin-top:18px"><button class="btn jaune" id="tamponner">Simuler un tampon au comptoir</button> <button class="btn alt" id="reset">Réinitialiser</button></p>
+<p><span class="tag warn">Maquette non émise</span> Le bouton ne fait que l'animation ci-dessus, dans votre navigateur.</p>
+</div>
+<div>
+<div class="card"><h3>Ce que la carte ferait en vrai</h3><ul>
+<li>Ajout en un tap depuis un QR au comptoir ou le site, sans application à installer</li>
+<li>Tampons validés par scan au comptoir ; historique visible par la cliente et par le café</li>
+<li>Annonce des ateliers et brunchs spéciaux aux porteuses de la carte</li>
+<li>Peut coexister avec la carte cadeau déjà proposée via le Linktree, et avec les idées « Carte Ateliers » / « Little Big Carte » annoncées côté entreprises</li></ul></div>
+<div class="card rose" style="margin-top:20px"><h3>Limites honnêtes, dites avant de signer</h3><ul>
+<li>Sur l'écran verrouillé, Google Wallet affiche une <strong>notification générique</strong> ; le texte personnalisé se lit <strong>dans la carte</strong>, pas en bannière libre</li>
+<li>Maximum <strong>3 notifications par carte et par 24 h</strong> côté Google — on n'enverra pas un message par jour</li>
+<li>L'émission réelle demande la validation de l'émetteur Seinely côté Google et le branchement au café ; cette page n'émet rien</li>
+<li>Apple Wallet demande un certificat développeur payant : à décider ensemble, pas promis d'office</li></ul></div>
+</div></div>
+</div></section>
+<footer class="site"><div class="wrap"><p><a href="index.html">← Retour à l'accueil démo</a> · Démo Seinely non publiée.</p></div></footer>
+<script>
+let n=4;const box=document.getElementById('tampons'),c=document.getElementById('compteur');
+function draw(){box.innerHTML='';for(let i=0;i<10;i++){const s=document.createElement('span');s.className='tampon'+(i<n?' plein':'');s.textContent=i<n?'☕':(i+1);box.appendChild(s);}
+c.textContent=n>=10?'Carte pleine : récompense débloquée (exemple), on repart à zéro au comptoir.':n+' tampon'+(n>1?'s':'')+' sur 10 — plus que '+(10-n)+' avant la récompense.';}
+document.getElementById('tamponner').onclick=()=>{if(n<10)n++;draw();};
+document.getElementById('reset').onclick=()=>{n=4;draw();};draw();
+</script></body></html>

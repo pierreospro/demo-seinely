@@ -1,0 +1,39 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Tablée — réservation directe — Chez l'Gros, Rouen (démo Seinely)</title><meta name="description" content=""><link rel="stylesheet" href="style.css"></head><body>
+<div class="top"><span>Démo Seinely — maquette, rien n'est publié</span><a href="tel:+33232835723">02 32 83 57 23</a></div>
+<header class="nav"><div class="navin"><a class="logo" href="index.html">Chez <span>l'Gros</span><small>Bistrot · Rouen</small></a>
+<nav class="links"><a href="index.html">La maison</a><a href="carte.html">La carte</a><a href="tablee.html">Réserver</a><a href="wallet.html">Fidélité</a><a href="fiche-google.html">Avis</a></nav>
+<a class="btn" href="tablee.html">Réserver une table</a></div></header>
+
+<section><div class="wrap"><span class="demo-tag">Tablée · démo — aucun envoi réel</span>
+<h2 style="margin-top:.8rem">Réserver <em>en direct</em>,<br>sans intermédiaire.</h2>
+<p class="lead" style="max-width:820px">Aujourd'hui, Chez l'Gros n'a pas de site propre : on réserve par téléphone, et un guide signale une présence TheFork (non vérifiée directement). Tablée, c'est la réservation sur le site de la maison, avec le plan de salle — les demandes arrivent chez Tony, pas chez une plateforme.</p>
+<div class="grid2" style="align-items:start">
+<div><h3>Plan de salle <small>(démo étiquetée — le vrai plan sera dessiné avec la maison)</small></h3>
+<div class="plan" id="plan"></div>
+<p><b>Table choisie :</b> <span id="sel">aucune — touchez une table libre</span></p>
+<div class="note">Tables grisées = déjà prises dans cet exemple. En vrai, Tony bloque ses tables, ses congés et ses services depuis « Côté patron ».</div></div>
+<div class="card"><h3>Votre demande</h3>
+<form onsubmit="event.preventDefault();confirmResa()">
+<label>Nom</label><input required placeholder="Votre nom" id="rnom">
+<label>Téléphone</label><input required placeholder="06 …" id="rtel">
+<label>Jour</label><select id="rjour"><option>Lundi</option><option>Mardi</option><option selected>Mercredi</option><option>Jeudi</option><option>Vendredi</option></select>
+<p style="margin:-.4rem 0 .8rem"><small>Samedi et dimanche : la maison est fermée, ils ne sont donc pas proposés.</small></p>
+<label>Service</label><select id="rserv"><option>Midi — 12h00</option><option>Midi — 12h30</option><option>Midi — 13h00</option><option>Soir — 19h30</option><option>Soir — 20h00</option></select>
+<label>Convives</label><select id="rcouv"><option>2 personnes</option><option>3 personnes</option><option>4 personnes</option><option>5 personnes</option><option>6 personnes</option><option>Groupe (privatisation 12 pers. possible)</option></select>
+<button class="btn" type="submit">Envoyer la demande (démo)</button></form>
+<div id="resa-ok"></div>
+<p><small>Démo : rien n'est envoyé, rien n'est enregistré. En vrai, la demande part chez le patron, qui accepte ou refuse depuis son téléphone ; le client reçoit la confirmation. Pour réserver pour de vrai aujourd'hui : <a href="tel:+33232835723">02 32 83 57 23</a>.</small></p></div>
+</div></div></section>
+<script>
+const tables=[["T1 · 2p",0],["T2 · 2p",1],["T3 · 4p",0],["T4 · 4p",0],["T5 · 2p",0],["T6 · 6p",1],["T7 · 4p",0],["T8 · 2p",0],["Terrasse 1 · 4p",0],["Terrasse 2 · 4p",1],["Patio · 6p",0],["Comptoir",0]];
+let chosen="";
+const plan=document.getElementById('plan');
+tables.forEach(([n,occ])=>{const d=document.createElement('button');d.type='button';d.className='table-seat'+(occ?' occ':'');d.textContent=n+(occ?' · prise':'');
+d.onclick=()=>{if(occ)return;document.querySelectorAll('.table-seat').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');chosen=n;document.getElementById('sel').textContent=n;};plan.appendChild(d);});
+function confirmResa(){const nom=document.getElementById('rnom').value;
+document.getElementById('resa-ok').innerHTML='<div class="note"><b>Demande simulée, '+nom.replace(/</g,'&lt;')+'.</b><br>'+document.getElementById('rjour').value+' · '+document.getElementById('rserv').value+' · '+document.getElementById('rcouv').value+(chosen?' · table '+chosen:'')+'<br>En vrai, Tony la verrait aussitôt dans « Côté patron » et la confirmerait d\'un geste. Ici, rien n\'a été envoyé.</div>';}
+</script>
+<footer><div class="wrap footgrid"><div><div class="logo" style="color:#f6ecd8">Chez <span>l'Gros</span></div><p>42 rue de la Vicomté, 76000 Rouen<br>Quartier du Vieux-Marché, sous la place de la Pucelle.<br><a href="tel:+33232835723">02 32 83 57 23</a></p></div>
+<div><b>Horaires</b><p>Lundi – vendredi<br>12h00 – 14h00<br>19h30 – 21h00<br>Samedi &amp; dimanche : fermé</p></div>
+<div><b>Démo Seinely</b><p>Maquette réalisée à partir d'informations publiques (22/12/2026). Prix et ardoise à confirmer avec la maison. Contact Seinely : <a href="mailto:contact@seinely.com">contact@seinely.com</a></p></div></div></footer>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')));document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script></body></html>

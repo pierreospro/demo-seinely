@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Tablée — Coffee Cat · Démonstration Seinely</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="topbar"><div class="topbar-in"><a class="logo" href="index.html">Coffee <span>Cat</span> 🐾</a>
+<nav class="main"><a href="index.html">Le café</a><a href="carte.html">La Boucle</a><a href="tablee.html">Tablée</a><a href="wallet.html">Wallet</a><a href="patron.html">Côté patron</a><a href="fiche-google.html">Fiche Google</a><a href="offre.html">Offre</a><a href="qr-avis.html">QR avis</a></nav>
+<a class="btn" href="index.html">← Site démo</a></div></header>
+<section><div class="wrap"><p class="kicker">Tablée · Démonstration</p>
+<h2>Réserver un créneau de visite <span class="tag demo">DÉMO</span></h2>
+<p style="max-width:46em">Aujourd'hui, le Coffee Cat fonctionne <strong>sans réservation</strong> : on vient, on est placé selon la place disponible. Dans une petite salle où les chats donnent le tempo, les créneaux réservables éviteraient les attentes à la porte et les déceptions — surtout le samedi et pendant les vacances.</p>
+<p class="note"><strong>Étiquette démo :</strong> la capacité réelle de la salle n'est pas publique, donc aucun faux plan de salle et aucun nombre de places inventé ici. Les créneaux ci-dessous montrent le principe ; la jauge exacte serait réglée avec Malaurie. <strong>Aucune demande n'est envoyée</strong> depuis cette page.</p>
+<div class="grid g2" style="margin-top:26px">
+<div class="card reveal"><h3>1 · Choisissez un créneau (exemple)</h3>
+<label for="jour">Jour de visite</label><select id="jour"><option>Mercredi — 10h à 18h</option><option>Jeudi — 10h à 18h</option><option>Vendredi — 10h à 18h</option><option>Samedi — 10h à 18h</option><option>Dimanche — 10h à 17h30</option></select>
+<div class="slot-grid" id="slots"></div>
+<label for="pers">Nombre de personnes</label><select id="pers"><option>1 personne</option><option selected>2 personnes</option><option>3 personnes</option><option>4 personnes</option><option>Groupe — à confirmer avec la maison</option></select>
+</div>
+<div class="card reveal"><h3>2 · Vos coordonnées (démo)</h3>
+<label for="nom">Nom</label><input id="nom" placeholder="Votre nom">
+<label for="tel">Téléphone</label><input id="tel" placeholder="06 …">
+<label for="msg">Un mot pour la maison ?</label><textarea id="msg" rows="3" placeholder="Anniversaire, première visite, envie d'adopter…"></textarea>
+<button class="btn terra" onclick="demo()">Envoyer la demande (démo)</button>
+<div id="out" class="note" style="margin-top:16px">Rien ne part d'ici : cette page est une maquette. Dans la version réelle, la demande arriverait directement dans le Côté patron de Malaurie, qui confirme ou propose un autre créneau.</div>
+</div></div>
+<div class="grid g3" style="margin-top:24px">
+<div class="card reveal"><h3>🐾 Rythme des chats</h3><p>Des créneaux espacés protègent le calme de la salle — et donc le bien-être des pensionnaires.</p></div>
+<div class="card reveal"><h3>☕ Zéro attente à la porte</h3><p>Les habitués réservent leur pause ; les curieux savent à quelle heure venir.</p></div>
+<div class="card reveal"><h3>💛 Adoption sereine</h3><p>Un créneau « rencontre » peut se réserver pour passer du temps avec un chat précis, sans foule.</p></div>
+</div></div></section>
+<script>
+const heures=['10h00','10h45','11h30','12h15','13h00','13h45','14h30','15h15','16h00','16h45','17h15'];
+const box=document.getElementById('slots');let sel=null;
+heures.forEach(h=>{const b=document.createElement('button');b.className='slot';b.textContent=h;
+b.onclick=()=>{document.querySelectorAll('.slot').forEach(s=>s.classList.remove('sel'));b.classList.add('sel');sel=h;};box.appendChild(b);});
+function demo(){const o=document.getElementById('out');
+if(!sel){o.textContent='Choisissez d\'abord un créneau à gauche — en démo, bien sûr : rien ne sera envoyé.';return;}
+o.textContent='Démo : votre demande pour '+document.getElementById('jour').value.split(' —')[0].toLowerCase()+' à '+sel+' ('+document.getElementById('pers').value+') s\'afficherait ici comme « en attente de confirmation ». Aucun envoi réel n\'a eu lieu.';}
+</script>
+<footer><div class="wrap"><p><strong>Démonstration Seinely</strong> — maquette non publiée, informations publiques uniquement, aucun envoi réel. Coffee Cat, 1 place du Général de Gaulle, 76000 Rouen · 02 35 00 51 13.</p>
+<p><a href="index.html">Accueil</a> · <a href="carte.html">La Boucle</a> · <a href="tablee.html">Tablée</a> · <a href="wallet.html">Wallet</a> · <a href="patron.html">Côté patron</a> · <a href="fiche-google.html">Fiche Google</a> · <a href="offre.html">Offre</a> · <a href="qr-avis.html">QR avis</a></p></div></footer>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('visible')),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
+</body></html>

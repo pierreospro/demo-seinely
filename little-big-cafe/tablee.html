@@ -1,0 +1,46 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Tablée — réserver brunch ou atelier, Little Big Café (démo Seinely)</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="demo-ribbon">Démonstration Seinely — aucun envoi réel : ce formulaire ne transmet rien au café. Aujourd'hui, la réservation se fait par e-mail.</div>
+<header class="top"><div class="top-in"><a class="logo" href="index.html">Little <b>Big</b> <i>Café</i></a><nav><a href="index.html">Accueil</a><a href="carte.html">La Boucle</a><a href="wallet.html">Wallet</a><a href="patron.html">Côté patron</a><a href="offre.html">Offre</a></nav></div></header>
+<section><div class="wrap">
+<span class="eyebrow">Tablée · réservation</span>
+<h1>Le brunch du samedi, sans l'échange d'e-mails.</h1>
+<p style="max-width:760px">Aujourd'hui, le brunch du samedi se réserve par e-mail à <a href="mailto:contact@littlebigcafe.fr">contact@littlebigcafe.fr</a>, les groupes de 8 et plus en semaine aussi, et les ateliers via Instagram. Tablée transformerait ça en réservation directe : la famille choisit, Marine ou Manon confirme depuis « Côté patron », personne ne perd un message entre deux services.</p>
+<div class="grid g2">
+<form class="card" id="resa">
+<h3>Demande de réservation — démo</h3>
+<label for="type">Quoi ?</label>
+<select id="type"><option>Brunch du samedi</option><option>Atelier parent-enfant</option><option>Grande table en semaine (8 et +)</option><option>Privatisation (anniversaire, baby shower…)</option></select>
+<label for="date">Date souhaitée</label><input type="date" id="date" required>
+<label for="heure">Heure d'arrivée</label>
+<select id="heure"><option>10h00</option><option>10h30</option><option>11h00</option><option>11h30</option><option>12h00</option><option>12h30</option><option>13h00</option><option>15h00 (goûter / atelier)</option></select>
+<label for="adultes">Adultes</label><input type="number" id="adultes" min="1" max="20" value="2">
+<label for="enfants">Enfants</label><input type="number" id="enfants" min="0" max="20" value="1">
+<label for="besoins">Besoins particuliers</label>
+<select id="besoins"><option>Aucun en particulier</option><option>Chaise haute</option><option>Place pour poussette à table</option><option>Option végane</option><option>Sans gluten</option><option>Sans lactose</option></select>
+<label for="nom">Nom</label><input id="nom" placeholder="Votre nom" autocomplete="name">
+<p style="margin-top:18px"><button class="btn" type="submit">Envoyer la demande (démo)</button></p>
+<p><span class="tag warn">Démo</span> Aucune donnée ne quitte cette page.</p>
+<div class="resultat honnete" id="out" role="status"></div>
+</form>
+<div>
+<div class="card ciel"><h3>Ce que Tablée changerait ici</h3><ul>
+<li><strong>Brunch du samedi</strong> : créneaux et jauge visibles, fini les allers-retours e-mail le vendredi soir</li>
+<li><strong>Ateliers</strong> : places limitées gérées automatiquement, liste d'attente si c'est complet</li>
+<li><strong>Familles</strong> : chaises hautes et poussettes annoncées à l'avance, salle préparée</li>
+<li><strong>Confirmation</strong> par Marine ou Manon depuis le téléphone, rappel automatique la veille</li>
+<li>Annulation simple par le client, sans téléphoner pendant le service</li></ul></div>
+<div class="card" style="margin-top:20px"><h3>Règles actuelles relevées</h3><ul>
+<li>Samedi matin : priorité au brunch ; les cafés restent bienvenus, on peut demander de laisser la place aux brunchs en pointe</li>
+<li>Groupes de 8 et plus : réservation possible en semaine</li>
+<li>Privatisation : anniversaires, baby showers, sur demande par e-mail</li>
+<li>Horaires : mardi 11h30–18h, mercredi–samedi 10h–18h</li></ul>
+<p>Source : publication Instagram du café du 25/02/2026 et fiche du café. À revalider avec Marine et Manon avant branchement.</p></div>
+</div></div>
+</div></section>
+<footer class="site"><div class="wrap"><p><a href="index.html">← Retour à l'accueil démo</a> · Démo Seinely non publiée, aucun envoi réel.</p></div></footer>
+<script>
+document.getElementById('resa').addEventListener('submit',e=>{e.preventDefault();
+const v=id=>document.getElementById(id).value;
+const out=document.getElementById('out');out.classList.add('on');
+out.innerHTML='<strong>Demande simulée — rien n\'a été envoyé.</strong><br>'+v('type')+' · '+(v('date')||'date à choisir')+' à '+v('heure')+' · '+v('adultes')+' adulte(s), '+v('enfants')+' enfant(s) · '+v('besoins')+(v('nom')?' · au nom de '+v('nom'):'')+'.<br>En vrai, cette demande arriverait dans « Côté patron » et Marine ou Manon la confirmerait en un tap. Pour réserver aujourd\'hui : contact@littlebigcafe.fr ou 06 69 41 56 71.';});
+</script></body></html>

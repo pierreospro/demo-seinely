@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fidélité Wallet — CUIVRÉ Rouen · Démonstration Seinely</title>
+<meta name="description" content="Carte de fidélité Google Wallet aux couleurs de Cuivré — maquette non émise, limites dites franchement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="demo-ribbon">Démonstration Seinely — maquette non publiée, aucun envoi réel</div>
+<header><div class="bar">
+<a class="logo" href="index.html">CUIVR<em>É</em></a>
+<nav><a href="index.html">Accueil</a><a href="carte.html">La carte</a><a href="tablee.html">Précommande</a><a href="wallet.html" class=actif>Fidélité</a><a href="patron.html">Côté patron</a><a href="fiche-google.html">Fiche Google</a><a href="offre.html">Offre</a><a href="qr-avis.html">QR avis</a></nav>
+</div></header>
+
+<section class="bloc"><div class="wrap">
+<p class="tag">Fidélité · Google Wallet</p>
+<h2 class="display titre">La carte cuivre,<br><span class="metal">dans le téléphone</span></h2>
+<p class="lead">Une boulangerie vit de ses habitués du matin. Plutôt qu'une carte carton qui finit à la machine, Cuivré peut offrir une carte de fidélité qui vit dans Google Wallet : on la montre au comptoir, les tampons s'y accumulent, et la maison peut prévenir ses clients d'une fournée spéciale.</p>
+
+<div class="cols" style="align-items:start">
+<div>
+<div class="wallet-card" role="img" aria-label="Maquette de carte de fidélité Cuivré aux tons cuivre">
+<div style="display:flex;justify-content:space-between;align-items:start;position:relative;z-index:1">
+<div><div class="nom">CUIVRÉ</div><div style="font-size:.72rem;letter-spacing:.22em;text-transform:uppercase">Boulangerie · Pâtisserie · Rouen</div></div>
+<div style="font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;text-align:right">Fidélité<br>Fournil</div>
+</div>
+<div style="position:relative;z-index:1">
+<div class="tampons" id="tampons"></div>
+<div style="display:flex;justify-content:space-between;margin-top:14px;font-size:.8rem"><span>10 tampons = 1 brioche feuilletée offerte*</span><span>42-44 rue Saint-Nicolas</span></div>
+</div>
+</div>
+<p style="margin-top:16px"><button class="btn" id="tamponner">Simuler un tampon (démo)</button> <button class="btn ghost" id="reset">Réinitialiser</button></p>
+<p style="color:var(--os2);font-size:.85rem;margin-top:12px">* Mécanique d'exemple, à décider avec Simon et Antoine : brioche offerte, -10 %, viennoiserie du dimanche… La carte ci-dessus est une <b>maquette non émise</b> : aucun lien d'ajout réel n'est actif dans cette démonstration.</p>
+</div>
+<div>
+<div class="fiche"><h3>Comment ça marche, en vrai</h3><p>Un QR au comptoir, le client scanne, la carte s'ajoute à son Google Wallet en dix secondes. À chaque passage, un tampon. Quand la carte est pleine, la récompense s'affiche. Aucune application à installer, aucun compte à créer.</p></div>
+<div class="fiche" style="margin-top:22px"><h3>Ce que la maison peut envoyer</h3><p>« Fournée de brioches feuilletées à 16h », « bûches : plus que 12 vanille pour le 24 »… Le message arrive dans la carte du client. Limites honnêtes, dites d'avance : la notification sur l'écran verrouillé reste générique côté Google, le texte personnalisé se lit dans la carte, et c'est maximum 3 notifications par carte et par 24 h.</p></div>
+<div class="fiche" style="margin-top:22px"><h3>État réel côté Seinely</h3><p>Des cartes de démonstration fonctionnelles existent déjà sur téléphone. L'émission publique à tous les clients demande l'activation définitive de l'émetteur dans la console Google Wallet : c'est une étape administrative, pas un développement. Apple Wallet demanderait en plus un certificat développeur payant — on le dira avant, pas après.</p></div>
+</div>
+</div>
+</div></section>
+<script>
+let n=4;const zone=document.getElementById('tampons');
+function dessiner(){zone.innerHTML='';for(let i=0;i<10;i++){const d=document.createElement('div');d.className='tampon'+(i<n?' plein':'');d.textContent=i<n?'✕':(i+1);zone.appendChild(d);}}
+dessiner();
+document.getElementById('tamponner').onclick=()=>{if(n<10){n++;dessiner();if(n===10)alert('Carte pleine (démo) : en vrai, la récompense s\'afficherait dans le Wallet du client.');}};
+document.getElementById('reset').onclick=()=>{n=0;dessiner();};
+</script>
+
+<footer><div class="wrap"><div class="cols">
+<div><h4>Cuivré</h4><p>42-44 rue Saint-Nicolas<br>76000 Rouen — à environ 100 m de la cathédrale<br>Téléphone relevé : 02 76 61 16 73 <em>(à confirmer en boutique)</em></p></div>
+<div><h4>Horaires relevés</h4><p>7h30 – 19h30<br>Dimanche : sources contradictoires, à confirmer sur place.</p></div>
+<div><h4>La maison</h4><p>Simon Cotelle &amp; Antoine Colas<br>Ouverture le 21 octobre 2026<br>Instagram : @patisserie_cuivre</p></div>
+<div><h4>Démonstration</h4><p>Maquette réalisée par Seinely, sans engagement pour la maison. Aucune commande, aucun message n'est transmis depuis ces pages.<br>Contact Seinely : <a href="mailto:contact@seinely.com">contact@seinely.com</a></p></div>
+</div></div></footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

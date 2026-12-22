@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wallet — Fidélité café (maquette) · Artefact, Rouen</title>
+<meta name="description" content="Maquette de carte de fidélité Google Wallet pour Artefact : tampons café, limites de notification honnêtes, carte non émise.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-bar">Démonstration Seinely — Wallet, maquette visuelle : aucune carte n'est émise</div>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html">Artefact<small>Cantine caféinée · Rouen</small></a>
+<nav><a href="index.html">Le site</a><a href="carte.html">La Boucle</a><a href="tablee.html">Tablée</a><a href="patron.html">Côté patron</a><a href="offre.html">L'offre</a></nav>
+<a class="btn ghost" href="tel:+33629481503">06 29 48 15 03</a>
+</div></header>
+
+<main>
+<section class="page-hero"><div class="wrap">
+<span class="etiquette">Outil 03 · Wallet — maquette non émise</span>
+<h1>La fidélité café,<br>dans le téléphone</h1>
+<p>Les habitués d'Artefact reviennent pour le café, la carte de la semaine, la lumière sur la place. Une carte de fidélité dans Google Wallet — pas d'application à installer, pas de carton à perdre — leur donne une raison de plus, et à Marie-Sophie un canal direct quand la nouvelle carte sort.</p>
+</div></section>
+
+<section class="bloc" style="padding-top:64px"><div class="wrap">
+<div class="split" style="align-items:start">
+<div>
+<div class="wallet-card" aria-label="Maquette de carte de fidélité Artefact">
+<a class="logo" href="index.html">Artefact<small style="color:#e8a06a">Cantine caféinée · Rouen</small></a>
+<p class="titulaire">Carte de fidélité — maquette</p>
+<p class="nom">Les habitués de la place</p>
+<div class="tampons" id="tampons" role="group" aria-label="Tampons de démonstration, cliquez pour simuler"></div>
+<p id="tampon-msg" style="font-size:.92rem;color:#e6c9a8;position:relative;z-index:1">6 tampons sur 10 — plus que 4 cafés avant le offert. (Cliquez les tampons pour simuler.)</p>
+<div class="qr" aria-hidden="true"><div class="qr-grille" id="qr"></div></div>
+<p style="font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:#cdb894;margin-top:12px;position:relative;z-index:1">QR de démonstration — ne scanne rien</p>
+</div>
+<p style="text-align:center;color:var(--gris);font-size:.9rem;margin-top:20px">Design aux couleurs de la maison : comptoir doré, ocre, typographie du site. Mécanique « 10 cafés, le 11<sup>e</sup> offert » donnée à titre d'exemple — à définir avec Marie-Sophie.</p>
+</div>
+
+<div class="prose">
+<p class="eyebrow">Comment ça marcherait</p>
+<h2 style="font-size:2.4rem;text-transform:uppercase;margin:12px 0 20px">Simple, des deux côtés du comptoir</h2>
+<p><strong>Côté client :</strong> un lien ou un QR au comptoir ajoute la carte à Google Wallet en dix secondes. À chaque café, l'équipe scanne le QR de la carte, le tampon s'ajoute. L'historique des tampons est consultable sur la carte.</p>
+<p><strong>Côté maison :</strong> depuis <a href="patron.html">Côté patron</a>, Marie-Sophie voit le nombre de cartes actives et peut envoyer un mot aux porteurs — par exemple le mardi matin : « Nouvelle carte cette semaine, le hot dog kimchi-raclette est de retour. »</p>
+<div class="honnete">
+<strong>Les limites, honnêtement :</strong>
+<ul style="margin:12px 0 0 18px">
+<li>Cette carte est une <strong>maquette visuelle, non émise</strong> : aucun lien d'ajout réel n'existe pour Artefact aujourd'hui.</li>
+<li>Sur l'écran verrouillé, Google Wallet affiche une <strong>notification générique</strong> (« Artefact a mis à jour votre carte ») ; le texte personnalisé se lit en ouvrant la carte. On ne promet pas plus.</li>
+<li>Google limite les notifications à <strong>3 par carte et par 24 h</strong> — largement assez pour un mot par semaine.</li>
+<li>Apple Wallet demanderait un certificat développeur payant : non inclus dans cette maquette, à décider ensemble.</li>
+</ul>
+</div>
+<p>La fidélité fait partie de la formule <strong>Croissance</strong> — voir <a href="offre.html">l'offre</a>.</p>
+</div>
+</div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+<p class="legal" style="border:0;margin:0;padding:0">Démonstration Seinely — carte non émise, QR décoratif. <a href="index.html">Retour au site</a> · <a href="offre.html">L'offre Seinely</a> · <a href="mailto:contact@seinely.com">contact@seinely.com</a></p>
+</div></footer>
+<script>
+const zone=document.getElementById('tampons'),msg=document.getElementById('tampon-msg');let pleins=6;
+function dessiner(){
+  zone.innerHTML='';
+  for(let i=0;i<10;i++){
+    const b=document.createElement('button');b.className='tampon'+(i<pleins?' plein':'');
+    b.textContent=i<pleins?'☕':(i+1);b.setAttribute('aria-label','Tampon '+(i+1));
+    b.addEventListener('click',()=>{pleins=(i+1===pleins)?i:i+1;dessiner()});
+    zone.appendChild(b);
+  }
+  msg.textContent=pleins>=10?'Carte pleine : le prochain café est offert. (Simulation — aucune carte réelle.)':
+    pleins+' tampon'+(pleins>1?'s':'')+' sur 10 — plus que '+(10-pleins)+' café'+(10-pleins>1?'s':'')+' avant le offert. (Cliquez les tampons pour simuler.)';
+}
+dessiner();
+const qr=document.getElementById('qr');let graine=42;
+for(let i=0;i<49;i++){graine=(graine*1103515245+12345)%2147483648;const c=document.createElement('i');if(graine%3===0)c.className='v';qr.appendChild(c)}
+</script>
+</body>
+</html>

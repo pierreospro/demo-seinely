@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>La Boucle — Coffee Cat · Démonstration Seinely</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="topbar"><div class="topbar-in"><a class="logo" href="index.html">Coffee <span>Cat</span> 🐾</a>
+<nav class="main"><a href="index.html">Le café</a><a href="carte.html">La Boucle</a><a href="tablee.html">Tablée</a><a href="wallet.html">Wallet</a><a href="patron.html">Côté patron</a><a href="fiche-google.html">Fiche Google</a><a href="offre.html">Offre</a><a href="qr-avis.html">QR avis</a></nav>
+<a class="btn" href="index.html">← Site démo</a></div></header>
+<section><div class="wrap"><p class="kicker">La Boucle · Démonstration</p>
+<h2>La carte du Coffee Cat, et un assistant qui ne raconte pas d'histoires</h2>
+<p style="max-width:46em">Cette page reprend uniquement les produits publiquement connus de la maison. <strong>Les prix ne sont pas publiés en ligne</strong> : ils sont affichés au café et seront repris ici, exacts, dès confirmation avec Malaurie. L'assistant ci-dessous répond à partir de cette même carte — s'il ne sait pas, il le dit.</p>
+<div class="grid g2" style="margin-top:26px">
+<div class="card reveal"><h3>☕ La carte connue</h3><div class="menu-item"><div><b>Cappuccino</b><p>Le préféré des habitués</p></div><span class="prix">prix au café</span></div><div class="menu-item"><div><b>Maccahino</b><p>Le coup de cœur de Malaurie</p></div><span class="prix">prix au café</span></div><div class="menu-item"><div><b>Cafés de spécialité</b><p>Qualité barista, gamme supérieure</p></div><span class="prix">prix au café</span></div><div class="menu-item"><div><b>Matcha</b><p>À la carte du café</p></div><span class="prix">prix au café</span></div><div class="menu-item"><div><b>Thés raffinés</b><p>Sélection de thés parfumés</p></div><span class="prix">prix au café</span></div><div class="menu-item"><div><b>Chocolat viennois</b><p>Et chocolats chauds</p></div><span class="prix">prix au café</span></div><div class="menu-item"><div><b>Milk-shakes</b><p>Selon la carte du moment</p></div><span class="prix">prix au café</span></div><div class="menu-item"><div><b>Dalgona</b><p>Cité par les visiteurs</p></div><span class="prix">prix au café</span></div><div class="menu-item"><div><b>Cinnamon rolls</b><p>Faits maison</p></div><span class="prix">prix au café</span></div><div class="menu-item"><div><b>Cookies</b><p>Faits maison</p></div><span class="prix">prix au café</span></div><div class="menu-item"><div><b>Pâtisseries de saison</b><p>Produits de saison</p></div><span class="prix">prix au café</span></div><div class="menu-item"><div><b>Brunch maison</b><p>Le midi, entre amis ou en solo</p></div><span class="prix">prix au café</span></div><div class="menu-item"><div><b>Avocado toast</b><p>Le classique de la maison</p></div><span class="prix">prix au café</span></div><div class="menu-item"><div><b>Chakchuka</b><p>Selon les plats du jour</p></div><span class="prix">prix au café</span></div><div class="menu-item"><div><b>Options végétariennes & véganes</b><p>Des options pour tout le monde</p></div><span class="prix">prix au café</span></div>
+<p class="note">Prix à demander à la maison — aucun prix inventé dans cette démo.</p></div>
+<div class="card reveal"><h3>🐾 Demandez à La Boucle</h3>
+<p>Essayez : « brunch », « végane », « matcha », « adoption », « horaires », « réservation », « prix »…</p>
+<label for="q">Votre question</label><input id="q" placeholder="Ex. : vous avez des options véganes ?">
+<button class="btn" onclick="ask()">Demander</button>
+<div id="ans" class="note" style="margin-top:18px">Bonjour ! Je connais la carte publique du Coffee Cat, les règles de la maison et le principe de l'adoption. Posez-moi une question.</div>
+</div></div></div></section>
+<script>
+const KB=[
+[/brunch|midi|salé|avocado|chakchuka|shakshuka/i,"Le midi, le brunch maison est à l'honneur : avocado toast, chakchuka selon les plats du jour, avec des options végétariennes et véganes. Les prix sont affichés au café."],
+[/végan|vegan|végétarien|vegetarien/i,"Oui : la maison propose des options végétariennes et véganes, pour que tout le monde y trouve son compte. Le détail du jour est à demander au comptoir."],
+[/matcha|thé|the /i,"Côté boissons douces : matcha et une sélection de thés raffinés et parfumés."],
+[/café|cafe|cappuccino|maccahino|dalgona/i,"Le cappuccino est le préféré des habitués, le maccahino est le coup de cœur de Malaurie. Cafés de spécialité, qualité barista."],
+[/chocolat/i,"Chocolat viennois et chocolats chauds sont à la carte."],
+[/pâtisserie|patisserie|cookie|cinnamon|gâteau|gateau|douceur/i,"Douceurs faites maison : cinnamon rolls, cookies et pâtisseries de saison, avec des produits de saison."],
+[/prix|combien|tarif/i,"Les prix ne sont pas publiés en ligne : ils sont affichés au café. Dans la version réelle de La Boucle, ils seraient repris ici exactement, après confirmation de la maison — jamais inventés."],
+[/adopt/i,"Les chats vivent au café en famille d'accueil pour l'association Un espoir pour demain. Si l'affinité est là, le formulaire d'adoption se remplit sur place et l'association prend le relais."],
+[/chat|règle|regle|dort|caresse/i,"Les chats circulent librement. Trois règles douces : ne pas réveiller un chat qui dort, ne pas forcer le contact, ne pas les nourrir. C'est le chat qui choisit."],
+[/horaire|ouvert|fermé|ferme|dimanche|lundi/i,"Mercredi 10h–18h, mardi au samedi 10h–18h et dimanche 10h–17h30 selon la fiche. Certaines sources parlent d'une ouverture 7j/7 depuis fin août 2026 : vérifiez l'horaire du jour sur Instagram @coffeecat_rouen."],
+[/réserv|reserv|créneau|creneau|place/i,"Aujourd'hui, le Coffee Cat ne prend pas de réservations : on vient et l'on est placé selon la place disponible. La page Tablée de cette démo montre ce que des créneaux réservables changeraient."],
+[/adresse|où|venir|accès|acces/i,"1 place du Général de Gaulle, 76000 Rouen, à côté de l'Hôtel de Ville, en face de l'église Saint-Ouen. Tél. 02 35 00 51 13."],
+[/avis|note/i,"4,8/5 pour 270 avis Google, relevé le 22 décembre 2026. Les clientes et clients saluent surtout l'accueil de la propriétaire."]];
+function ask(){const q=document.getElementById('q').value;const a=document.getElementById('ans');
+for(const [re,txt] of KB){if(re.test(q)){a.textContent=txt;return;}}
+a.textContent="Je ne sais pas — et je préfère vous le dire plutôt qu'inventer. Demandez au comptoir ou par téléphone au 02 35 00 51 13, Malaurie vous répondra mieux que moi.";}
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')ask();});
+</script>
+<footer><div class="wrap"><p><strong>Démonstration Seinely</strong> — maquette non publiée, informations publiques uniquement, aucun envoi réel. Coffee Cat, 1 place du Général de Gaulle, 76000 Rouen · 02 35 00 51 13.</p>
+<p><a href="index.html">Accueil</a> · <a href="carte.html">La Boucle</a> · <a href="tablee.html">Tablée</a> · <a href="wallet.html">Wallet</a> · <a href="patron.html">Côté patron</a> · <a href="fiche-google.html">Fiche Google</a> · <a href="offre.html">Offre</a> · <a href="qr-avis.html">QR avis</a></p></div></footer>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('visible')),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
+</body></html>

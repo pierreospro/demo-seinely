@@ -1,0 +1,64 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Commande &amp; livraison (démo) — Histoire de Fleurs, Rouen</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="demo-bandeau">Démonstration Seinely — aucune commande réelle n'est envoyée</div>
+<header class="top"><a class="nom" href="index.html">Histoire <em>de</em> Fleurs</a><nav><a href="index.html">Accueil</a><a href="carte.html">La Boucle</a><a href="patron.html">Côté patron</a><a href="offre.html">Offre</a></nav></header>
+<main class="wrap">
+ <div class="page-hero">
+  <a class="retour" href="index.html">← Retour à la boutique</a>
+  <p class="etiquette-demo" style="display:table;margin-top:1.2rem">Outil de démonstration n° 02 · adapté fleuriste</p>
+  <h1>Commander un bouquet, <em>même le lundi.</em></h1>
+  <p class="lede">Aujourd'hui, tout passe par le téléphone — impossible quand la boutique est fermée le lundi, ou quand Laurent a les mains dans les fleurs un samedi de décembre. Voici le parcours de commande en ligne pensé pour un fleuriste : l'occasion, la date, le mot sur la carte. <strong>Ceci est une maquette : rien n'est envoyé, rien n'est payé.</strong> Pour une vraie commande, c'est le <a href="tel:+33235881041">02 35 88 10 41</a>.</p>
+ </div>
+
+ <div class="deux" style="padding-bottom:4rem">
+  <form class="carte-outil" id="commande">
+   <h2 class="display" style="font-size:2rem">Votre commande <em style="color:var(--terra)">(démo)</em></h2>
+   <label for="occasion">L'occasion</label>
+   <select id="occasion">
+    <option>Anniversaire</option><option>Mariage</option><option>Remerciement</option><option>Naissance</option>
+    <option>Fêtes de fin d'année</option><option>Juste pour le plaisir</option><option>Autre occasion</option>
+   </select>
+   <label for="creation">La création</label>
+   <select id="creation">
+    <option>Bouquet frais à la demande</option><option>Bouquet de roses</option><option>Fleurs séchées</option>
+    <option>Composition florale</option><option>Plante d'intérieur</option><option>Plante d'extérieur</option>
+    <option>Bouquet de mariée (à discuter en boutique)</option>
+   </select>
+   <label for="budget">Votre budget — Laurent compose en fonction</label>
+   <input id="budget" type="text" inputmode="numeric" placeholder="Ex. : 40 € (aucun tarif imposé : la maison compose selon votre budget)">
+   <label for="mode">Retrait ou livraison</label>
+   <select id="mode"><option>Retrait en boutique, 55 rue Ganterie</option><option>Livraison à domicile (zones et frais à confirmer par Laurent)</option></select>
+   <label for="date">Date souhaitée</label>
+   <input id="date" type="date">
+   <label for="mot">Le mot sur la carte</label>
+   <textarea id="mot" rows="3" placeholder="Ex. : Joyeux anniversaire Maman, on t'aime fort."></textarea>
+   <label for="nom">Votre nom et téléphone (pour la confirmation)</label>
+   <input id="nom" type="text" placeholder="Nom — 06 …">
+   <button class="btn plein" type="submit" style="margin-top:1.6rem;width:100%">Envoyer la demande (démo — aucun envoi réel)</button>
+   <div class="resultat" id="resultat" role="status"></div>
+  </form>
+
+  <div class="texte">
+   <h2 class="titre" style="font-size:2.4rem">Comment ça marcherait, <em>en vrai</em></h2>
+   <p style="margin-top:1.2rem"><strong>1. La demande arrive chez Laurent</strong>, sur son téléphone (voir la page <a href="patron.html">Côté patron</a>) et par e-mail — pas dans un logiciel compliqué.</p>
+   <p><strong>2. Il confirme</strong> la composition possible selon l'arrivage du jour, le prix exact dans votre budget, et le créneau de retrait ou de livraison. Rien n'est promis avant son accord : c'est de l'artisanat, pas un entrepôt.</p>
+   <p><strong>3. Le paiement</strong> se fait à la confirmation (lien de paiement) ou en boutique au retrait, selon ce que Laurent préfère.</p>
+   <p><strong>4. Le mot sur la carte</strong> est écrit à la main, comme aujourd'hui — le numérique s'arrête là où commence le geste.</p>
+   <h3 class="display" style="font-size:1.7rem;color:var(--sage);margin-top:2rem">Ce qui reste à décider avec Laurent</h3>
+   <p>Les zones de livraison et leurs frais, le délai minimum de commande, les gammes de prix affichées (ou le budget libre, qui est sa marque de fabrique), et les jours où la commande en ligne est fermée — par exemple les veilles de fête, quand la boutique est déjà pleine. La maquette ne tranche rien à sa place.</p>
+  </div>
+ </div>
+</main>
+<footer class="pied"><div class="wrap"><p class="display">Histoire <em>de</em> Fleurs</p>
+<p style="margin-top:.6rem">55 rue Ganterie, 76000 Rouen · <a href="tel:+33235881041">02 35 88 10 41</a> · <a href="index.html">Retour à l'accueil de la démo</a></p>
+<p class="mentions">Maquette Seinely non publiée — contact@seinely.com</p></div></footer>
+<script>
+document.getElementById('commande').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const r=document.getElementById('resultat');
+ const date=v('date')?new Date(v('date')+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'date à préciser';
+ r.innerHTML='<strong>Démo — rien n\'a été envoyé.</strong><br>Voici la demande que Laurent recevrait :<br>• '+v('creation')+' pour : '+v('occasion').toLowerCase()+'<br>• Budget indiqué : '+(v('budget')||'à discuter')+'<br>• '+v('mode')+' — '+date+'<br>• Mot sur la carte : « '+(v('mot')||'—')+' »<br>Il confirmerait ensuite la composition et le prix exact avant tout paiement. Pour commander pour de vrai : <a href="tel:+33235881041">02 35 88 10 41</a>.';
+ r.classList.add('visible');r.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script></body></html>

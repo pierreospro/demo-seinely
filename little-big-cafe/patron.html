@@ -1,0 +1,37 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Côté patron — Little Big Café (démo Seinely)</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="demo-ribbon">Démonstration Seinely — maquette « Côté patron », toutes les données ci-dessous sont des exemples étiquetés, aucune donnée réelle du café.</div>
+<header class="top"><div class="top-in"><a class="logo" href="index.html">Little <b>Big</b> <i>Café</i></a><nav><a href="index.html">Accueil</a><a href="carte.html">La Boucle</a><a href="tablee.html">Tablée</a><a href="wallet.html">Wallet</a><a href="offre.html">Offre</a></nav></div></header>
+<section><div class="wrap">
+<span class="eyebrow">Côté patron · l'appli de Marine, Manon et Choca</span>
+<h1>Tout le café, depuis le téléphone.</h1>
+<p style="max-width:760px">Une coquille modulaire, installable sur l'écran d'accueil, protégée par connexion : seulement les modules utiles au Little Big Café — brunch et ateliers (Tablée), carte du jour (La Boucle), fidélité familles (Wallet), événements et avis. Voici à quoi ressemblerait une semaine type. <strong>Chiffres et noms = exemples fictifs.</strong></p>
+
+<div class="grid g3">
+<div class="card"><span class="tag info">Exemple</span><div class="kpi">Samedi brunch</div><p><strong>9 tables réservées</strong> · 22 adultes, 11 enfants · 4 chaises hautes à préparer. 2 demandes en attente de confirmation.</p><p><button class="btn" data-act="confirm">Confirmer les 2 demandes</button></p></div>
+<div class="card ciel"><span class="tag info">Exemple</span><div class="kpi">Atelier motricité</div><p><strong>8 places sur 10</strong> prises pour samedi 10h15, liste d'attente : 2 familles. Rappel automatique la veille au soir.</p><p><button class="btn alt" data-act="atelier">Ouvrir un 2ᵉ créneau</button></p></div>
+<div class="card beurre"><span class="tag info">Exemple</span><div class="kpi">Fidélité</div><p><strong>37 cartes Wallet</strong> actives, 12 tampons cette semaine, 3 récompenses débloquées. Annonce « nouvel atelier » prête à envoyer.</p><p><button class="btn jaune" data-act="wallet">Préparer l'annonce</button></p></div>
+</div>
+<div class="resultat honnete" id="out" role="status" style="margin-top:18px"></div>
+
+<div class="grid g2" style="margin-top:24px">
+<div class="card"><h3>Demandes à traiter <span class="tag info">exemples fictifs</span></h3>
+<table><tr><th>Demande</th><th>Détail</th><th>État</th></tr>
+<tr><td>Brunch samedi 11h</td><td>2 adultes, 1 enfant, chaise haute</td><td><span class="tag warn">À confirmer</span></td></tr>
+<tr><td>Atelier sommeil bébé</td><td>1 parent + bébé</td><td><span class="tag ok">Confirmée</span></td></tr>
+<tr><td>Privatisation baby shower</td><td>Dimanche après-midi, 15 pers.</td><td><span class="tag warn">À chiffrer</span></td></tr>
+<tr><td>Grande table mercredi</td><td>9 adultes, option végane</td><td><span class="tag ok">Confirmée</span></td></tr></table></div>
+<div class="card"><h3>Ce que vous piloteriez ici</h3><ul>
+<li><strong>Carte du jour</strong> : plat, prix, rupture — le site et La Boucle suivent aussitôt</li>
+<li><strong>Événements</strong> : Père Noël, Elsa, Boum des Kidz… publiés une fois, visibles partout, inscriptions comptées</li>
+<li><strong>Horaires de fêtes</strong> : modifiés ici, répercutés sur le site (et rappel pour la fiche Google)</li>
+<li><strong>Avis</strong> : nouveaux avis Google signalés, réponses préparées à valider</li>
+<li><strong>Fidélité</strong> : tampons, récompenses, annonce atelier aux porteuses de carte</li></ul>
+<p>Accès protégé par connexion, une par associée. Cette maquette n'a ni compte ni données réelles.</p></div>
+</div>
+</div></section>
+<footer class="site"><div class="wrap"><p><a href="index.html">← Retour à l'accueil démo</a> · Démo Seinely non publiée.</p></div></footer>
+<script>
+const out=document.getElementById('out');
+const msgs={confirm:"Exemple : les 2 demandes de brunch passeraient en « confirmées » et les familles recevraient leur confirmation. Ici, rien n'est envoyé.",atelier:"Exemple : un second créneau d'atelier s'ouvrirait et les 2 familles en liste d'attente seraient prévenues. Ici, rien n'est créé.",wallet:"Exemple : l'annonce partirait aux 37 cartes (notification générique sur l'écran verrouillé, texte dans la carte, max 3 par 24 h). Ici, aucun envoi."};
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{out.classList.add('on');out.textContent=msgs[b.dataset.act];out.scrollIntoView({behavior:'smooth',block:'nearest'});});
+</script></body></html>
