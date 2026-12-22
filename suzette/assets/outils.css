@@ -1,0 +1,104 @@
+/* -*- coding: utf-8 -*-
+   Peau des pages « outils » de la démo Suzette.
+
+   Les autres démos ont un demo.css dédié ; Suzette n'avait qu'une page, donc
+   ces sept pages n'avaient aucun style. On reprend les jetons de la maison
+   (--paper, --ink, --accent déjà posés dans assets/style.css) pour que la
+   greffe reste du même dessin, sans toucher au style de la page d'accueil.
+   Aucune requête réseau : polices déjà servies par assets/fonts.css. */
+
+:root{
+  --paper:#F4ECDC; --paper-2:#E7DAC0; --ink:#241C15; --ink-2:#4A3F33;
+  --accent:#8C2F2A; --or:#A57B27; --line:#D8C7A8;
+  --display:'EB Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.62 var(--display);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;height:auto}
+a{color:inherit}
+
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.barre{background:var(--ink);color:var(--paper);border-bottom:1px solid rgba(244,236,220,.16)}
+.barre .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:48px;padding-top:8px;padding-bottom:8px}
+.barre b{font:700 .72rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#E7DAC0}
+.barre nav{display:flex;flex-wrap:wrap;gap:2px 4px}
+.barre nav a{font:.82rem/1 var(--sans);text-decoration:none;padding:10px 11px;border-radius:8px;
+  color:#F4ECDC;min-height:40px;display:inline-flex;align-items:center}
+.barre nav a:hover{background:rgba(244,236,220,.12)}
+.barre nav a[aria-current="page"]{background:var(--paper);color:var(--ink);font-weight:600}
+
+.tete{padding:clamp(30px,5vw,56px) 0 clamp(10px,2vw,18px)}
+.eyebrow{font:700 .72rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(1.75rem,4.2vw,2.8rem);line-height:1.1;
+  margin:.5rem 0 0;letter-spacing:-.01em}
+.lede{font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.55;color:var(--ink-2);max-width:62ch;margin:.9rem 0 0}
+
+.sec{padding:clamp(26px,4vw,44px) 0;border-top:1px solid var(--line)}
+.sec:first-of-type{border-top:0}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.2rem,2.4vw,1.55rem);margin:0 0 .5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(12px,2vw,20px)}
+.card{background:#FFFdf7;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,20px)}
+.card h3{font:600 1rem/1.3 var(--sans);margin:0 0 .35rem;letter-spacing:.01em}
+.card p{margin:.35rem 0 0;font-size:.98rem;line-height:1.55;color:var(--ink-2)}
+.note{margin:18px 0 0;font-size:.9rem;line-height:1.55;color:var(--ink-2);max-width:66ch;
+  border-left:3px solid var(--or);padding-left:12px}
+.prix{font:600 1.05rem/1 var(--sans);color:var(--accent)}
+
+.ligne{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.ligne:last-child{border-bottom:0}
+.ligne b{font:600 1rem/1.3 var(--sans)}
+.ligne span{font-size:.95rem;color:var(--ink-2)}
+
+.plan{background:#FFFdf7;border:1px solid var(--line);border-radius:12px;padding:clamp(12px,2vw,20px)}
+.plan svg{width:100%;height:auto;display:block}
+.tables{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tables button{font:600 .95rem/1 var(--sans);min-height:48px;min-width:64px;padding:10px 14px;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;cursor:pointer}
+.tables button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#F4ECDC}
+.retour{margin-top:14px;font:600 .9rem/1.4 var(--sans)}
+
+.wallet{max-width:420px;aspect-ratio:1.586/1;border-radius:14px;padding:18px;display:flex;
+  flex-direction:column;justify-content:space-between;color:#F4ECDC;
+  background:radial-gradient(120% 90% at 108% -10%,rgba(216,178,106,.30),transparent 62%),var(--accent)}
+.wallet__top{display:flex;justify-content:space-between;align-items:center}
+.wallet__chip{font:700 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;
+  background:#D8B26A;color:#14110D;padding:4px 8px;border-radius:999px}
+.wallet__brand{font-family:var(--display);font-size:1.35rem;margin:0}
+.wallet__tag{font:.72rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;opacity:.72;margin:4px 0 0}
+.wallet__stamps{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:12px}
+.wallet__stamps i{display:block;aspect-ratio:1;border-radius:50%;border:1px solid rgba(244,236,220,.34)}
+.wallet__stamps i.on{background:#D8B26A;border-color:#D8B26A}
+.wallet__foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px;
+  font:.78rem/1.2 var(--sans);opacity:.9}
+
+.plan-offre{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.palier{background:#FFFdf7;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2vw,22px);
+  display:flex;flex-direction:column;gap:10px}
+.palier__nom{font:700 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.palier__prix{font-family:var(--display);font-size:1.5rem;line-height:1.15;margin:0}
+.palier__sub{font:.85rem/1.4 var(--sans);color:var(--ink-2);margin:0}
+.palier ul{margin:6px 0 0;padding-left:1.1rem;font-size:.95rem;line-height:1.5;color:var(--ink-2)}
+
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .9rem/1.3 var(--sans);width:38%}
+
+.qr{display:flex;flex-wrap:wrap;gap:clamp(16px,3vw,28px);align-items:flex-start}
+.qr figure{margin:0;background:#FFFdf7;border:1px solid var(--line);border-radius:12px;padding:14px}
+.qr img{display:block;width:min(240px,60vw);height:auto;image-rendering:pixelated}
+.qr .code{font:.8rem/1.45 var(--sans);word-break:break-all;color:var(--ink-2);margin:10px 0 0;max-width:52ch}
+
+.pied{margin-top:clamp(26px,4vw,44px);background:var(--ink);color:#E7DAC0;padding:clamp(20px,3vw,32px) 0;
+  font:.86rem/1.55 var(--sans)}
+.pied p{margin:0 0 .5rem;max-width:78ch}
+.pied a{color:#F4ECDC}
+
+@media (max-width:560px){
+  .barre .wrap{gap:4px}
+  .barre nav a{padding:10px 9px;font-size:.79rem}
+  .ligne{flex-direction:column;gap:2px}
+  .ligne span{font-size:.9rem}
+}
