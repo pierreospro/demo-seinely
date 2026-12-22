@@ -65,3 +65,14 @@ footer.site{background:var(--encre);color:#EFE3D2;padding:36px 0;margin-top:20px
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media(max-width:760px){body{font-size:16px}.hero-grid{grid-template-columns:1fr}.hero-photo img{height:300px}nav{display:none}.top-in{justify-content:center}.outils{padding:20px}.offre.reco{transform:none}section{padding:32px 0}}
+
+/* Correctif mobile (390 px) — déploiement du 23/12/2026 : supprime les
+   débordements horizontaux constatés en Chrome (captures/ mesures réelles).
+   Aucun changement au-dessus de 520 px : le rendu desktop reste identique. */
+@media (max-width:520px){
+  img{max-width:100%;height:auto}
+  table{font-size:.8rem}
+  th,td{padding:6px 5px}
+  .wallet-card,.walletcard{width:auto;max-width:100%;min-width:0}
+  .split>*,.dash>*{min-width:0}
+}

@@ -129,3 +129,18 @@ input,select,textarea{width:100%;padding:.8rem;border:1px solid var(--ligne);bac
  section.bloc{padding:3.2rem 0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Correctif mobile (390 px) — déploiement du 23/12/2026 : supprime les
+   débordements horizontaux constatés en Chrome (captures/ mesures réelles).
+   Aucun changement au-dessus de 520 px : le rendu desktop reste identique. */
+@media (max-width:520px){
+  img{max-width:100%;height:auto}
+  table{font-size:.8rem}
+  th,td{padding:6px 5px}
+  .wallet-card,.walletcard{width:auto;max-width:100%;min-width:0}
+  .split>*,.dash>*{min-width:0}
+}
+
+@media (max-width:520px){
+  .wallet{width:auto;max-width:100%}
+}

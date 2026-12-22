@@ -154,3 +154,14 @@ table.audit th{background:var(--bordeaux);color:var(--creme);font-family:'Playfa
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:none}
 @media(max-width:760px){.duo,.carte-cols{grid-template-columns:1fr}nav.links{display:none}.menu-carte{padding:34px 20px}section{padding:52px 0}.personnes{grid-template-columns:1fr}}
+
+/* Correctif mobile (390 px) — déploiement du 23/12/2026 : supprime les
+   débordements horizontaux constatés en Chrome (captures/ mesures réelles).
+   Aucun changement au-dessus de 520 px : le rendu desktop reste identique. */
+@media (max-width:520px){
+  img{max-width:100%;height:auto}
+  table{font-size:.8rem}
+  th,td{padding:6px 5px}
+  .wallet-card,.walletcard{width:auto;max-width:100%;min-width:0}
+  .split>*,.dash>*{min-width:0}
+}

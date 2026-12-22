@@ -206,3 +206,20 @@ section.bloc{padding:64px 0}
 }
 /* Correction mobile 22/12 : en-tête non rogné */
 @media(max-width:760px){.nav{padding:12px 0;gap:10px}.logo{font-size:1.35rem;letter-spacing:.18em}.logo small{letter-spacing:.24em}.nav .btn{padding:10px 12px;letter-spacing:.08em;white-space:nowrap}}
+
+/* Correctif mobile (390 px) — déploiement du 23/12/2026 : supprime les
+   débordements horizontaux constatés en Chrome (captures/ mesures réelles).
+   Aucun changement au-dessus de 520 px : le rendu desktop reste identique. */
+@media (max-width:520px){
+  img{max-width:100%;height:auto}
+  table{font-size:.8rem}
+  th,td{padding:6px 5px}
+  .wallet-card,.walletcard{width:auto;max-width:100%;min-width:0}
+  .split>*,.dash>*{min-width:0}
+}
+
+@media (max-width:520px){
+  .split .wallet-card{width:100%}
+  .dash aside{width:100%;max-width:100%}
+  .dash{grid-template-columns:1fr}
+}
