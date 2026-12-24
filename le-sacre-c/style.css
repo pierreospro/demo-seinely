@@ -1,0 +1,46 @@
+:root{--ink:#0C0E12;--paper:#F3EDE1;--gold:#C9A227;--gold2:#D8B24A;--mut:#6E675B;--line:#D8CDB6}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;padding-top:44px}
+h1,h2,.logo{font-family:"Fraunces",Georgia,serif}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:60}
+.skip:focus{left:8px;top:8px}
+/* Bandeau pratique fixe */
+.pratique{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;gap:16px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--paper);padding:8px clamp(14px,4vw,40px);font-size:.92rem}
+.pratique__cta{background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;padding:6px 14px;border-radius:999px;white-space:nowrap}
+@media(max-width:640px){.pratique__horaires{display:none}}
+.entete{display:flex;align-items:center;gap:20px;padding:16px clamp(14px,4vw,40px);border-bottom:1px solid var(--line)}
+.logo{font-size:1.5rem;font-weight:700;text-decoration:none;margin-right:auto}
+.menu{display:flex;gap:18px}
+.menu a{text-decoration:none;font-weight:600}
+.menu-btn{display:none;background:none;border:2px solid var(--ink);border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.tel{font-weight:700;text-decoration:none;white-space:nowrap}
+@media(max-width:760px){
+  .menu-btn{display:block}
+  .menu{display:none;position:absolute;top:96px;left:0;right:0;background:var(--paper);flex-direction:column;padding:14px 20px;border-bottom:1px solid var(--line)}
+  .menu.ouvert{display:flex}
+  .entete{position:relative}
+}
+main{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+section{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--line)}
+section:first-child{border-top:none}
+.hero__sur{text-transform:uppercase;letter-spacing:.12em;color:var(--mut);font-weight:600}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;margin:.2em 0}
+h2{font-size:clamp(1.5rem,3.5vw,2.2rem)}
+.hero__txt{max-width:62ch;font-size:1.08rem}
+.cta{display:inline-block;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;min-height:44px}
+.cta--main{background:var(--ink);color:var(--paper)}
+.cta--secondaire{border:2px solid var(--ink)}
+.hero__actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero__faits{list-style:none;padding:0;display:flex;gap:22px;flex-wrap:wrap}
+.outils{background:var(--ink);color:var(--paper);border-radius:16px;padding:clamp(22px,4vw,40px);margin:10px 0}
+.outils h2{margin-top:0}
+.outils a{color:var(--gold2)}
+.carte-liste{list-style:none;padding:0;max-width:640px}
+.carte-liste li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.pratique-liste div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pratique-liste dt{font-weight:700}
+.pratique-liste dd{margin:0}
+.pratique-actions{display:flex;gap:12px;flex-wrap:wrap}
+footer{max-width:1120px;margin:0 auto;padding:30px clamp(18px,4vw,40px) 50px;color:var(--mut);font-size:.92rem}
