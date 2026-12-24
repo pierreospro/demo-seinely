@@ -1,0 +1,198 @@
+/* Mona Fleurs — démonstration Seinely. Design « étal de marché » : papier kraft,
+   vert profond, terracotta, ardoise. Typographies : Fraunces (titres),
+   Karla (texte), Caveat (ardoise manuscrite). */
+:root{
+  --creme:#faf3e6; --papier:#f3e7d3; --kraft:#e7d3ae;
+  --vert:#1d3b2a; --vert2:#2c5a3e; --sauge:#8fae94;
+  --terra:#c2542b; --terra-fonce:#9c3f1e; --rose:#e8a7a0; --mimosa:#e9b44c;
+  --encre:#26312a; --ardoise:#22382c;
+  --rayon:18px; --ombre:0 18px 40px rgba(29,59,42,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--encre);
+  font-family:Karla,"Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.6;
+  background-image:radial-gradient(rgba(29,59,42,.05) 1px,transparent 1px);background-size:22px 22px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:.15em 0 .45em;color:var(--vert);font-weight:600}
+h1{font-size:clamp(2.6rem,8vw,4.8rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,5vw,2.9rem)}
+h3{font-size:1.35rem}
+p{margin:.5em 0 1em}
+a{color:var(--terra-fonce)}
+img,svg{max-width:100%}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:800;color:var(--terra);margin:0 0 .4em}
+.note{font-size:.93rem;opacity:.82}
+.ardoise-txt{font-family:'Caveat',cursive;font-weight:600;font-size:1.45rem;line-height:1.25}
+
+/* Bandeau démo + navigation */
+.demo-bar{background:var(--vert);color:#f5ecd9;text-align:center;font-size:.86rem;padding:8px 14px;letter-spacing:.02em}
+.demo-bar strong{color:var(--mimosa)}
+header.site{position:sticky;top:0;z-index:50;background:rgba(250,243,230,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--vert)}
+.nav{display:flex;align-items:center;gap:18px;padding:12px 0}
+.logo{font-family:Fraunces,Georgia,serif;font-size:1.7rem;font-weight:700;color:var(--vert);text-decoration:none;line-height:1}
+.logo em{font-style:italic;color:var(--terra)}
+.logo small{display:block;font-family:Karla,sans-serif;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--terra-fonce);margin-top:3px}
+.nav nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.nav nav a{text-decoration:none;color:var(--vert);font-weight:700;font-size:.95rem;padding:7px 11px;border-radius:999px}
+.nav nav a:hover,.nav nav a.actif{background:var(--vert);color:var(--creme)}
+.nav .tel{background:var(--terra);color:#fff!important}
+.nav .tel:hover{background:var(--terra-fonce)}
+
+/* Hero étal de marché */
+.hero{background:linear-gradient(160deg,var(--vert) 0%,var(--vert2) 78%);color:var(--creme);overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:58px 22px 64px}
+.hero h1{color:var(--creme)}
+.hero h1 em{color:var(--mimosa);font-style:italic}
+.hero .sur{letter-spacing:.26em;text-transform:uppercase;font-size:.8rem;font-weight:800;color:var(--rose)}
+.hero p.lead{font-size:1.18rem;max-width:34rem;color:#f0e6d2}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;background:var(--terra);color:#fff!important;text-decoration:none;font-weight:800;
+  padding:13px 24px;border-radius:999px;border:2px solid var(--terra);transition:transform .15s,background .15s}
+.btn:hover{background:var(--terra-fonce);transform:translateY(-2px)}
+.btn.clair{background:transparent;border-color:var(--creme);color:var(--creme)!important}
+.btn.clair:hover{background:rgba(250,243,230,.14)}
+.btn.vert{background:var(--vert);border-color:var(--vert)}
+.btn.vert:hover{background:var(--vert2)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.meta span{border:1.5px solid rgba(250,243,230,.55);border-radius:999px;padding:5px 13px;font-size:.92rem}
+.ardoise{background:var(--ardoise);border:10px solid #6d4a2f;border-radius:8px;padding:24px 26px;color:#f7efdb;
+  box-shadow:var(--ombre);transform:rotate(1.6deg);position:relative}
+.ardoise::before{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(247,239,219,.35);border-radius:4px;pointer-events:none}
+.ardoise .titre{font-family:'Caveat',cursive;font-weight:600;font-size:2rem;color:var(--mimosa);text-align:center;margin:0}
+.ardoise ul{list-style:none;margin:14px 0 6px;padding:0;font-family:'Caveat',cursive;font-weight:600;font-size:1.5rem;line-height:1.45}
+.ardoise li{display:flex;justify-content:space-between;gap:14px;}
+.ardoise li span:last-child{white-space:nowrap}border-bottom:1px dotted rgba(247,239,219,.35);padding:3px 0}
+.ardoise .pied{text-align:center;font-size:.85rem;opacity:.8;margin:10px 0 0}
+.bouquet-art{display:block;margin:0 auto}
+
+/* Bloc outils démo */
+.outils{background:var(--papier);border-bottom:3px double var(--vert);padding:34px 0 40px}
+.outils h2{font-size:1.35rem;letter-spacing:.14em;text-transform:uppercase;font-family:Karla,sans-serif;font-weight:800}
+.outils .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.outils a{display:block;background:#fffaf0;color:var(--vert);text-decoration:none;border:2px solid var(--vert);
+  border-radius:14px;padding:16px;font-weight:800;box-shadow:4px 4px 0 var(--vert);transition:transform .15s,box-shadow .15s}
+.outils a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--vert)}
+.outils a small{display:block;font-weight:400;font-size:.88rem;opacity:.78;margin-top:4px;line-height:1.4}
+.outils a .num{font-family:Fraunces,serif;font-style:italic;color:var(--terra);margin-right:6px}
+
+section.bloc{padding:58px 0}
+section.bloc.alt{background:#fffaf0;border-top:1px solid var(--kraft);border-bottom:1px solid var(--kraft)}
+.grille2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.grille3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.carte-bloc{background:#fffaf0;border:1.5px solid var(--kraft);border-radius:var(--rayon);padding:26px;box-shadow:0 8px 24px rgba(29,59,42,.07)}
+.carte-bloc h3{margin-top:0}
+.etiquette{display:inline-block;background:var(--mimosa);color:var(--vert);font-weight:800;font-size:.78rem;
+  letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:999px;transform:rotate(-1.5deg)}
+.etiquette.rose{background:var(--rose)}
+.etiquette.sauge{background:var(--sauge);color:#fff}
+
+/* Carte des bouquets façon étiquettes de marché */
+.carte-liste{list-style:none;padding:0;margin:0}
+.carte-liste li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:15px 4px;border-bottom:2px dotted var(--kraft)}
+.carte-liste .nom{font-family:Fraunces,serif;font-size:1.22rem;color:var(--vert);font-weight:600}
+.carte-liste .desc{display:block;font-family:Karla,sans-serif;font-size:.94rem;font-weight:400;color:var(--encre);opacity:.85;max-width:34rem}
+.carte-liste .prix{font-family:'Caveat',cursive;font-weight:600;font-size:1.7rem;color:var(--terra-fonce);white-space:nowrap;transform:rotate(-2deg)}
+.carte-liste .prix small{font-size:1rem;opacity:.75}
+
+/* Étapes */
+.etapes{counter-reset:etape;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+.etapes article{background:#fffaf0;border:1.5px solid var(--kraft);border-radius:var(--rayon);padding:24px;position:relative}
+.etapes article::before{counter-increment:etape;content:counter(etape);font-family:Fraunces,serif;font-style:italic;
+  font-size:2.4rem;color:var(--terra);display:block;line-height:1;margin-bottom:8px}
+
+/* Formulaire précommande */
+form.commande{background:#fffaf0;border:2px solid var(--vert);border-radius:var(--rayon);padding:28px;box-shadow:6px 6px 0 var(--vert)}
+form.commande label{display:block;font-weight:800;color:var(--vert);margin:18px 0 7px}
+form.commande label:first-child{margin-top:0}
+form.commande input,form.commande select,form.commande textarea{width:100%;padding:12px 14px;border:1.5px solid var(--sauge);
+  border-radius:10px;font:inherit;background:#fff;color:var(--encre)}
+form.commande input:focus,form.commande select:focus,form.commande textarea:focus{outline:3px solid var(--mimosa);border-color:var(--vert)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips button{font:inherit;font-weight:800;padding:9px 18px;border-radius:999px;border:2px solid var(--vert);
+  background:transparent;color:var(--vert);cursor:pointer}
+.chips button.choisi{background:var(--vert);color:var(--creme)}
+.recap{background:var(--papier);border:1.5px dashed var(--terra);border-radius:12px;padding:18px 20px;margin-top:22px;white-space:pre-line}
+.recap:empty{display:none}
+
+/* Wallet maquette */
+.wallet-carte{max-width:400px;border-radius:24px;padding:26px;color:var(--creme);position:relative;overflow:hidden;
+  background:linear-gradient(140deg,var(--vert) 55%,var(--vert2));box-shadow:var(--ombre)}
+.wallet-carte::after{content:"✿";position:absolute;right:-18px;bottom:-46px;font-size:11rem;color:rgba(233,180,76,.16);line-height:1}
+.wallet-carte .nom{font-family:Fraunces,serif;font-size:2rem;font-weight:700}
+.wallet-carte .nom em{color:var(--mimosa);font-style:italic}
+.wallet-carte .sous{letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;color:var(--rose);font-weight:800}
+.tampons{display:flex;gap:9px;margin:20px 0 8px;flex-wrap:wrap}
+.tampons button{width:38px;height:38px;border-radius:50%;border:2px dashed rgba(250,243,230,.6);background:transparent;
+  color:transparent;font-size:1.15rem;cursor:pointer;padding:0}
+.tampons button.plein{background:var(--mimosa);border-style:solid;border-color:var(--mimosa);color:var(--vert)}
+.wallet-carte .pied{font-size:.85rem;opacity:.85}
+
+/* Téléphone Côté patron */
+.telephone{max-width:370px;margin:auto;background:#14231b;border-radius:42px;padding:14px;box-shadow:var(--ombre)}
+.telephone .ecran{background:var(--creme);border-radius:32px;overflow:hidden;min-height:560px}
+.telephone .barre{background:var(--vert);color:var(--creme);padding:20px 20px 16px}
+.telephone .barre .nom{font-family:Fraunces,serif;font-size:1.35rem;font-weight:700}
+.telephone .barre .nom em{color:var(--mimosa);font-style:italic}
+.telephone .corps{padding:16px}
+.module{background:#fffaf0;border:1.5px solid var(--kraft);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.module h4{margin:0 0 6px;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:var(--terra-fonce)}
+.module p{margin:0;font-size:.95rem}
+.module .pastille{float:right;background:var(--terra);color:#fff;border-radius:999px;font-size:.78rem;font-weight:800;padding:2px 10px}
+
+/* Audit + offre */
+.audit{list-style:none;padding:0;margin:0}
+.audit li{padding:14px 0 14px 40px;border-bottom:1.5px dotted var(--kraft);position:relative}
+.audit li::before{position:absolute;left:2px;top:12px;font-size:1.15rem}
+.audit li.ok::before{content:"✿";color:var(--vert2)}
+.audit li.attention::before{content:"!";font-family:Fraunces,serif;font-weight:700;color:#fff;background:var(--terra);
+  width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;font-size:.95rem}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px;align-items:stretch}
+.plans article{background:#fffaf0;border:2px solid var(--kraft);border-radius:var(--rayon);padding:28px;display:flex;flex-direction:column}
+.plans article.reco{border-color:var(--vert);box-shadow:6px 6px 0 var(--vert);position:relative}
+.plans .badge{position:absolute;top:-15px;left:24px;background:var(--terra);color:#fff;font-weight:800;font-size:.78rem;
+  letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:999px}
+.plans h3{font-size:1.6rem;margin-bottom:2px}
+.plans .prix{font-family:Fraunces,serif;color:var(--vert);margin:10px 0}
+.plans .prix strong{font-size:2.5rem}
+.plans .prix s{opacity:.5;font-size:1.2rem}
+.plans .prix .mois{display:block;font-family:Karla,sans-serif;font-size:1rem;font-weight:700}
+.plans ul{padding-left:1.15em;margin:12px 0 20px}
+.plans li{margin:6px 0}
+.plans .btn{margin-top:auto;text-align:center}
+.qr-cadre{border:3px dashed var(--terra);border-radius:var(--rayon);padding:30px;text-align:center;background:#fffaf0}
+.qr-cadre .zone{width:170px;height:170px;margin:0 auto 16px;border:2px solid var(--kraft);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;color:var(--terra-fonce);font-family:'Caveat',cursive;font-weight:600;font-size:1.5rem;
+  background:repeating-linear-gradient(45deg,#fffaf0 0 12px,var(--papier) 12px 24px);padding:12px}
+
+/* Histoire / frise */
+.frise{list-style:none;padding:0;margin:0;border-left:3px solid var(--sauge)}
+.frise li{padding:6px 0 26px 30px;position:relative}
+.frise li::before{content:"✿";position:absolute;left:-15px;top:2px;background:var(--creme);color:var(--terra);
+  width:28px;height:28px;text-align:center;line-height:28px;font-size:1.1rem}
+.frise .quand{font-family:'Caveat',cursive;font-weight:600;font-size:1.5rem;color:var(--terra-fonce)}
+.frise h3{margin:2px 0 4px}
+
+footer.site{background:var(--vert);color:#e9dfc9;padding:48px 0 34px;margin-top:0}
+footer.site .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px}
+footer.site h3{color:var(--mimosa);font-size:1.25rem}
+footer.site a{color:#f5ecd9}
+footer.site ul{list-style:none;padding:0;margin:0}
+footer.site li{margin:7px 0}
+footer .legal{border-top:1px solid rgba(250,243,230,.25);margin-top:34px;padding-top:18px;font-size:.88rem;opacity:.85}
+.appel-flottant{display:none}
+
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding:42px 22px 50px}
+  .grille2,.grille3,.etapes,.plans{grid-template-columns:1fr}
+  footer.site .wrap{grid-template-columns:1fr}
+  .nav{flex-wrap:wrap}
+  .nav nav{margin-left:0;justify-content:flex-start}
+  .nav nav a{padding:6px 9px;font-size:.9rem}
+  .appel-flottant{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:60;gap:10px}
+  .appel-flottant a{flex:1;text-align:center;text-decoration:none;font-weight:800;padding:14px;border-radius:999px;
+    box-shadow:0 10px 26px rgba(20,35,27,.35)}
+  .appel-flottant .a1{background:var(--terra);color:#fff}
+  .appel-flottant .a2{background:var(--vert);color:var(--creme)}
+  body{padding-bottom:76px}
+}
