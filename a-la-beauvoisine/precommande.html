@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Précommande — À la Beauvoisine (démonstration Seinely)</title>
+<meta name="description" content="Démonstration Seinely pour À la Beauvoisine, 108 rue Beauvoisine, 76000 Rouen.">
+<link rel="stylesheet" href="style.css"></head>
+<body class="boul">
+<div class="demo-bar">Démonstration Seinely — site préparé pour À la Beauvoisine, pas encore le site officiel du commerce.</div>
+<header class="top"><div class="top-in"><a class="brand" href="index.html">À la Beauvoisine</a><nav><a href="index.html">Accueil</a><a href="precommande.html">Précommande</a><a href="wallet.html">Carte Wallet</a><a href="patron.html">Côté patron</a><a href="offre.html">Offre Seinely</a><a href="contact.html">Contact & histoire</a></nav></div></header>
+
+<section class="wrap"><p class="kicker">Précommande — démonstration</p>
+<h2>Réservez votre pain, vos viennoiseries, votre formule.</h2>
+<p class="lead">Démonstration : ce formulaire ne transmet encore rien à la boutique. En production, la demande arrive sur le téléphone de la patronne (Côté patron), elle confirme, et le client passe chercher sa commande sans faire la queue. <strong>Aucun prix n'est affiché ici</strong> : les prix réels seront ceux de la boutique, confirmés par elle.</p>
+<form id="preco">
+<fieldset><legend>Qu'est-ce qu'on vous prépare ?</legend>
+<label class="check"><input type="checkbox" name="prod" value="Pains de tradition"> Pains de tradition</label>
+<label class="check"><input type="checkbox" name="prod" value="Viennoiseries pur beurre"> Viennoiseries pur beurre</label>
+<label class="check"><input type="checkbox" name="prod" value="Pâtisseries"> Pâtisseries</label>
+<label class="check"><input type="checkbox" name="prod" value="Sandwichs / formules"> Sandwichs / formules</label>
+<label class="check"><input type="checkbox" name="prod" value="Commande spéciale (à confirmer)"> Commande spéciale — galette, gâteau… (disponibilité à confirmer)</label>
+</fieldset>
+<label>Précisions (quantités, parfums…) <textarea name="details" rows="3" placeholder="Ex. : 2 traditions bien cuites, 4 croissants…"></textarea></label>
+<label>Jour de retrait souhaité <input type="date" name="jour"></label>
+<label>Heure de retrait souhaitée <input type="time" name="heure"></label>
+<label>Votre nom <input name="nom" autocomplete="name"></label>
+<label>Votre téléphone <input name="tel" type="tel" autocomplete="tel"></label>
+<button class="btn" type="submit">Préparer ma demande</button>
+</form>
+<div id="resume" aria-live="polite"></div>
+<p class="note">En attendant la mise en service, la précommande se fait par téléphone au <a href="tel:+33962546759">09 62 54 67 59</a>. Prix et disponibilité confirmés par la boutique avant tout retrait.</p>
+<script>
+document.getElementById('preco').addEventListener('submit',function(e){e.preventDefault();
+var f=new FormData(e.target),prods=f.getAll('prod').join(', ')||'(à préciser)';
+var txt='Démonstration — demande préparée, non transmise.\n\nProduits : '+prods+'\nPrécisions : '+(f.get('details')||'—')+'\nRetrait : '+(f.get('jour')||'à confirmer')+' à '+(f.get('heure')||'à confirmer')+'\nNom : '+(f.get('nom')||'—')+' · Tél. : '+(f.get('tel')||'—')+'\n\nEn production, cette demande partirait sur le téléphone de la patronne, qui confirme prix et disponibilité.';
+var r=document.getElementById('resume');r.textContent=txt;r.style.display='block';r.scrollIntoView({behavior:'smooth'});});
+</script></section>
+<footer><div class="wrap">
+<p><strong>À la Beauvoisine</strong> — Boulangerie · Pâtisserie · Sandwicherie<br>108 rue Beauvoisine, 76000 Rouen · <a href="tel:+33962546759">09 62 54 67 59</a></p>
+<p>Démonstration préparée par Seinely, Rouen — <a href="mailto:contact@seinely.com">contact@seinely.com</a>. Données publiques vérifiées le 24 décembre 2026 ; tout élément « à confirmer » attend la validation du patron avant mise en ligne.</p>
+<p><a href="offre.html">Offre</a> · <a href="precommande.html">Précommande</a> · <a href="wallet.html">Wallet</a> · <a href="patron.html">Patron</a> · <a href="audit-google.html">Audit Google</a> · <a href="qr-avis.html">QR avis</a> · <a href="contact.html">Contact</a></p>
+</div></footer></body></html>

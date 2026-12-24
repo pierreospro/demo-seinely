@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nouveautés &amp; recherche de disque — Un Son Impur (démonstration Seinely)</title>
+<meta name="description" content="Démonstration Seinely pour Un Son Impur, 37 rue Beauvoisine, 76000 Rouen.">
+<link rel="stylesheet" href="style.css"></head>
+<body class="son">
+<div class="demo-bar">Démonstration Seinely — site préparé pour Un Son Impur, pas encore le site officiel du commerce.</div>
+<header class="top"><div class="top-in"><a class="brand" href="index.html">Un Son Impur</a><nav><a href="index.html">Accueil</a><a href="nouveautes.html">Nouveautés & recherche</a><a href="wallet.html">Carte Wallet</a><a href="patron.html">Côté patron</a><a href="offre.html">Offre Seinely</a><a href="contact.html">Contact & histoire</a></nav></div></header>
+
+<section class="wrap"><p class="kicker">Nouveautés & recherche — démonstration</p>
+<h2>Les arrivages, et le disque que vous cherchez.</h2>
+<p class="lead">Aujourd'hui, les nouveautés ne se voient qu'en poussant la porte ou sur Facebook. Ici, Emmanuel publierait ses arrivages en un message — et vous pourriez demander un disque précis sans vous déplacer. <strong>Aucun disque inventé sur cette page</strong> : les emplacements ci-dessous attendent ses vrais arrivages.</p>
+<h3>Arrivages de la semaine — à alimenter par la boutique</h3>
+<div class="grid3">
+<article class="card"><h3>Emplacement nouveauté</h3><p>Artiste, album, format, prix : remplis par Emmanuel à l'arrivée du carton. À confirmer.</p></article>
+<article class="card"><h3>Emplacement occasion rare</h3><p>Le pressage qui vient de rentrer en bac, photographié en boutique. À confirmer.</p></article>
+<article class="card"><h3>Emplacement artiste local</h3><p>Les disques d'artistes locaux que la boutique défend déjà. À confirmer.</p></article>
+</div>
+<h3>Demander un disque — démonstration</h3>
+<p>Ce formulaire ne transmet encore rien. En production, la demande arrive sur le téléphone d'Emmanuel (Côté patron) ; il répond s'il l'a en bac, s'il peut le commander, ou s'il le cherche en occasion.</p>
+<form id="recherche">
+<label>Artiste <input name="artiste" placeholder="Ex. : le groupe que vous cherchez"></label>
+<label>Album / titre <input name="album"></label>
+<label>Format souhaité <select name="format"><option>Vinyle</option><option>CD</option><option>Peu importe</option></select></label>
+<label>Neuf, occasion, ou les deux ? <select name="etat"><option>Les deux</option><option>Neuf / réédition</option><option>Occasion / pressage d'origine</option></select></label>
+<label>Votre nom <input name="nom" autocomplete="name"></label>
+<label>Téléphone ou e-mail <input name="contact"></label>
+<button class="btn" type="submit">Préparer ma demande</button>
+</form>
+<div id="resume" aria-live="polite"></div>
+<p class="note">En attendant : <a href="tel:+33227087953">02 27 08 79 53</a> ou <a href="mailto:unsonimpur@gmail.com">unsonimpur@gmail.com</a>. Rachat de vinyles et CD : même numéro. La boutique participe au Disquaire Day (fiche officielle disquaireday.fr).</p>
+<script>
+document.getElementById('recherche').addEventListener('submit',function(e){e.preventDefault();
+var f=new FormData(e.target);
+var txt='Démonstration — demande préparée, non transmise.\n\nDisque cherché : '+(f.get('artiste')||'—')+' — '+(f.get('album')||'—')+'\nFormat : '+f.get('format')+' · État : '+f.get('etat')+'\nNom : '+(f.get('nom')||'—')+' · Contact : '+(f.get('contact')||'—')+'\n\nEn production, Emmanuel recevrait cette demande et répondrait depuis son téléphone.';
+var r=document.getElementById('resume');r.textContent=txt;r.style.display='block';r.scrollIntoView({behavior:'smooth'});});
+</script></section>
+<footer><div class="wrap">
+<p><strong>Un Son Impur</strong> — Disquaire · Vinyles &amp; CD, neufs et occasion<br>37 rue Beauvoisine, 76000 Rouen · <a href="tel:+33227087953">02 27 08 79 53</a></p>
+<p>Démonstration préparée par Seinely, Rouen — <a href="mailto:contact@seinely.com">contact@seinely.com</a>. Données publiques vérifiées le 24 décembre 2026 ; tout élément « à confirmer » attend la validation du patron avant mise en ligne.</p>
+<p><a href="offre.html">Offre</a> · <a href="nouveautes.html">Nouveautés & recherche</a> · <a href="wallet.html">Wallet</a> · <a href="patron.html">Patron</a> · <a href="audit-google.html">Audit Google</a> · <a href="qr-avis.html">QR avis</a> · <a href="contact.html">Contact</a></p>
+</div></footer></body></html>
