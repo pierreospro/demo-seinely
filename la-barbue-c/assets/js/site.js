@@ -1,0 +1,4 @@
+(function(){var D=window.Demo,$=D.$,$$=D.$$,r=$("#heure"),h=$(".hero"),C=["#b04a3c","#9c4753","#7d4a67","#4b3f60","#28384f","#12303c"];
+function maj(){var n=+r.value-18;h.style.setProperty("--ciel",C[n]);$$(".amp").forEach(function(a){a.classList.toggle("on",+a.dataset.i<n*2.4)});$("#hh").textContent=(18+n)+"\u00a0h";$("#go").href="reserver.html?h="+(18+n);$("#go").textContent="Demander une table à "+(18+n)+"\u00a0h"}
+if(r){r.addEventListener("input",maj);maj();$("#fish").addEventListener("click",function(){this.classList.add("ouvre");$("#trouve").textContent="Trouvée ! La terrasse est mieux cachée."})}
+var s=$("#h"),q=new URLSearchParams(location.search).get("h");if(s&&q&&/^(1[89]|2[0-3])$/.test(q))s.selectedIndex=+q-17})();
