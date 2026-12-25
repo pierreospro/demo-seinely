@@ -1,0 +1,6 @@
+(function(){var D=Demo,$=D.$,B=D.$$(".arr"),L=$("#led"),i=1;
+function va(n){i=n;var b=B[n];B.forEach(function(o,k){o.setAttribute("aria-pressed",k===n)});$("#bus").style.setProperty("--p",n);L.classList.remove("on");$("#stop").classList.remove("on");L.textContent="Prochain arr\u00eat : "+b.dataset.t+", "+$("span",b).textContent.toLowerCase();$("#go").textContent="Commander pour "+b.dataset.t;$("#go").href="commander.html?h="+b.dataset.h}
+B.forEach(function(b,k){b.addEventListener("click",function(){va(k)})});if($("#stop"))$("#stop").addEventListener("click",function(){$("#stop").classList.add("on");L.classList.add("on");L.textContent="Arr\u00eat demand\u00e9 \u00e0 "+B[i].dataset.t});
+var t=$("#t"),c=$("#c");if(t){var calc=function(){var n=Math.max(0,+t.value||0)*130+Math.max(0,+c.value||0)*125,x=(n/100).toFixed(2).replace(".",",")+"\u00a0\u20ac";$("#tot").textContent="Total : "+x;$("#th").value=x};[t,c].forEach(function(e){e.addEventListener("input",calc)});calc();$("form[data-demande]").addEventListener("demo:envoi",calc);var h=new URLSearchParams(location.search).get("h");if(/^\d\d:\d\d$/.test(h||""))$("#h").value=h;
+var v=function(){t.setCustomValidity(+t.value+ +c.value||$("#a").value.trim()?"":"Il n\u2019y a rien dans la commande.")};[t,c,$("#a")].forEach(function(e){e.addEventListener("input",v)});v()}
+})();
