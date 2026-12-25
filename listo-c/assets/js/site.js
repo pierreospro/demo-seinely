@@ -1,0 +1,3 @@
+(function(){var D=window.Demo,$=D.$,$$=D.$$,n=4,o=$("#nb");function maj(){$$(".pli").forEach(function(p){p.classList.toggle("on",+p.dataset.p<=n)});o.textContent=n+(n>1?" convives":" convive");var c=$("#go");c.href="reserver.html?n="+n;c.textContent="Demander une table pour "+n}
+if(o){$("#plus").addEventListener("click",function(){n=Math.min(12,n+1);maj()});$("#moins").addEventListener("click",function(){n=Math.max(1,n-1);maj()});$$(".pli").forEach(function(p){p.addEventListener("click",function(){n=+p.dataset.p;maj()})});maj()}
+var c=$("#couv"),q=+new URLSearchParams(location.search).get("n");if(c&&q>0&&q<13)c.value=q})();
