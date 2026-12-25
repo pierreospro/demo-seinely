@@ -1,0 +1,7 @@
+(function(){var D=Demo,$=D.$,m=$("#meule"),r=$("#cou");
+if(m){var T=[[14,"Juste pour go\u00fbter"],[38,"Pour un casse-cro\u00fbte"],[70,"Pour quatre, au dessert"],[112,"Pour la tabl\u00e9e"],[160,"Vous recevez du monde"],[181,"La moiti\u00e9 de la meule\u00a0!"]];
+function maj(){var a=+r.value,t=a*Math.PI/180,R=520,x=-R*Math.cos(t),y=-R*Math.sin(t),w=T.filter(function(q){return a<q[0]})[0][1],d=a/2*Math.PI/180;$("#coupe").setAttribute("d","M0 6L-"+R+" 6A"+R+" "+R+" 0 0 1 "+x.toFixed(1)+" "+y.toFixed(1)+"z");$("#lame").setAttribute("transform","rotate("+a+")");$("#tr").setAttribute("transform","translate("+(-14*Math.cos(d)).toFixed(1)+" "+(-14*Math.sin(d)).toFixed(1)+")");$("#mot").textContent=w;r.setAttribute("aria-valuetext",w);$("#go").href="plateau.html?t="+encodeURIComponent(w)}
+r.addEventListener("input",maj);var on=false;function p(e){var b=m.getScreenCTM(),x=(e.clientX-b.e)/b.a,y=(e.clientY-b.f)/b.d,a=Math.atan2(-y,-x)*180/Math.PI;if(a<-90)a=180;r.value=Math.max(4,Math.min(180,a));maj()}
+m.addEventListener("pointerdown",function(e){on=true;m.setPointerCapture(e.pointerId);p(e)});m.addEventListener("pointermove",function(e){if(on)p(e)});["pointerup","pointercancel"].forEach(function(k){m.addEventListener(k,function(){on=false})});maj()}
+var t=$("#t"),q=new URLSearchParams(location.search).get("t");if(t&&q)t.value=q.slice(0,60);
+})();
