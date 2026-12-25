@@ -1,0 +1,3 @@
+(function(){var D=window.Demo,$=D.$,$$=D.$$,g=$("#go");function mets(s){$$("[data-s]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.s===s)});g.href="reserver.html?s="+s;g.textContent=s==="midi"?"Demander une table à midi":"Demander une table ce soir";g.classList.toggle("soir",s==="soir")}
+if(g){$$("[data-s]").forEach(function(b){b.addEventListener("click",function(){mets(b.dataset.s)})})}
+var h=$("#h"),q=new URLSearchParams(location.search).get("s");if(h&&q)h.selectedIndex=q==="soir"?5:1})();
