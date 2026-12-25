@@ -1,0 +1,5 @@
+(function(){var D=window.Demo,$=D.$,r=$("#parts"),t=$("#tour");
+function chou(x,y,R){return '<g><circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="#d08a3c"/><path d="M'+(x-R*.8)+' '+(y-R*.1)+'Q'+(x-R*.6)+' '+(y-R)+' '+x+' '+(y-R*.95)+' '+(x+R*.7)+' '+(y-R)+' '+(x+R*.8)+' '+(y-R*.05)+' '+(x+R*.2)+' '+(y+R*.3)+' '+(x-R*.8)+' '+(y-R*.1)+'z" fill="#8f4716"/><circle cx="'+(x-R*.35)+'" cy="'+(y-R*.5)+'" r="'+R*.14+'" fill="#ffe0a8"/></g>'}
+function dessine(){var n=+r.value,b=1,h="";while(b*(b+1)/2<n)b++;var R=Math.min(34,350/(2+(b-1)*1.94),400/(2+(b-1)*1.62)),reste=n,L=[];for(var i=b;i>0&&reste>0;i--){var k=Math.min(i,reste);L.push(k);reste-=k}
+L.forEach(function(k,i){var y=436-R-i*R*1.62;for(var j=0;j<k;j++)h+=chou((220+(j-(k-1)/2)*R*1.94).toFixed(1)*1,+y.toFixed(1),R)});t.innerHTML=h;$("#np").textContent=n;$("#go").href="commande.html?parts="+n;$("#go").textContent="Demander pour "+n}
+if(r){r.addEventListener("input",dessine);dessine()}var p=$("#p"),q=+new URLSearchParams(location.search).get("parts");if(p&&q>5&&q<61)p.value=q})();
