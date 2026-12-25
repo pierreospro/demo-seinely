@@ -1,0 +1,12 @@
+(function(){var $=Demo.$,c=$("#mousse");if(!c)return;var x=c.getContext("2d"),z=$("#rasoir"),v=$("#vis"),dit=$("#dit"),tot=0,n=0,fini=false,seed=7;function al(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function dedans(a,b){var d=Math.pow((a-210)/118,2)+Math.pow((b-236)/114,2);if(d>1||b<206)return false;if(Math.pow((a-211)/42,2)+Math.pow((b-290)/15,2)<1)return false;if(b<246&&Math.abs(a-210)<62)return false;return true}
+function plein(){var d=x.getImageData(0,0,420,460).data,k=0;for(var i=3;i<d.length;i+=64)if(d[i]>90)k++;return k}
+function mousse(){seed=7;fini=false;x.globalCompositeOperation="source-over";x.clearRect(0,0,420,460);var P=[],i;for(i=0;i<2600;i++){var a=80+al()*260,b=200+al()*170;if(dedans(a,b))P.push([a,b,9+al()*12])}P.forEach(function(p){x.fillStyle="#c5dcdf";x.beginPath();x.arc(p[0]+2,p[1]+4,p[2],0,7);x.fill()});P.forEach(function(p){x.fillStyle="#fff";x.beginPath();x.arc(p[0],p[1],p[2],0,7);x.fill()});P.slice(0,150).forEach(function(p){x.strokeStyle="#d5e6e8";x.lineWidth=2;x.beginPath();x.arc(p[0],p[1],p[2]*.6,.4,2.2);x.stroke()});tot=plein();n=0}
+function rase(a,b,A,B){x.globalCompositeOperation="destination-out";x.lineWidth=46;x.lineCap="butt";x.beginPath();x.moveTo(a,b);x.lineTo(A,B);x.stroke();x.lineCap="round";x.lineWidth=34;x.beginPath();x.moveTo(a,b);x.lineTo(A,B+.1);x.stroke()}
+function pose(a,b){z.style.left=a/4.2+"%";z.style.top=b/4.6+"%"}
+function bilan(){var r=plein()/tot;c.dataset.reste=Math.round(r*100);if(r<.07&&!fini){fini=true;x.clearRect(0,0,420,460);dit.textContent="Impeccable. Au suivant\u00a0!"}else if(!fini)dit.textContent=r<.35?"Encore un peu sous le menton.":r<.75?"Belle main. Continuez.":"Doucement sur la m\u00e2choire."}
+function pt(e){var r=c.getBoundingClientRect();return [(e.clientX-r.left)*420/r.width,(e.clientY-r.top)*460/r.height]}var l=null;
+c.addEventListener("pointerdown",function(e){c.setPointerCapture(e.pointerId);l=pt(e);rase(l[0],l[1],l[0],l[1]+1);pose(l[0],l[1])});
+c.addEventListener("pointermove",function(e){var p=pt(e);pose(p[0],p[1]);if(!l)return;rase(l[0],l[1],p[0],p[1]);l=p});["pointerup","pointercancel"].forEach(function(k){c.addEventListener(k,function(){if(l){l=null;bilan()}})});
+var B=[312,276,240,204,168,132,96];$("#coup").addEventListener("click",function(){if(fini)mousse();var a=B[n%7];n++;rase(a,190,a+(210-a)*.12,372);pose(a,330);bilan()});$("#remet").addEventListener("click",function(){mousse();dit.textContent="La mousse est tr\u00e8s fra\u00eeche."});
+mousse();rase(312,190,300,300);n=1;pose(300,300);c.dataset.reste=100})();
