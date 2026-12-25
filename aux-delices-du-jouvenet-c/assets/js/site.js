@@ -1,0 +1,1 @@
+(function(){var D=window.Demo,b=D.$("#panier");if(b)b.addEventListener("click",function(){var o=b.classList.toggle("leve");b.setAttribute("aria-pressed",o);D.$("#dit").textContent=o?"Des pains dessinés, en attendant les vrais.":"Touchez le torchon."})})();
