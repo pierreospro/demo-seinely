@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }));
 
-  // Précommande : récapitulatif vivant + lien SMS (rien n'est envoyé sans le geste du client)
+  // Précommande : récapitulatif vivant. Envoi SMS désactivé dans cette démonstration (aucun envoi vers la boutique).
   const form = document.getElementById('preco');
   if (form) {
     const out = document.getElementById('recap-list');
@@ -48,7 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
       out.innerHTML = lines.map(([k, v]) => `<li><b>${k} :</b> ${v}</li>`).join('');
       const body = encodeURIComponent('Bonjour Linda, je précommande via la démo : ' +
         lines.map(([k, v]) => `${k} : ${v}`).join(' · '));
-      sms.href = `sms:+33675838774?&body=${body}`;
     };
     form.addEventListener('input', render); render();
   }
