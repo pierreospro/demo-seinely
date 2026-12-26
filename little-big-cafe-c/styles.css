@@ -364,4 +364,76 @@ textarea { min-height: 8rem; resize: vertical; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* ---------- Version multi-pages (26/12/2026) ---------- */
+ul.liste, ol.liste { list-style: none; padding: 0; }
+.entete-droite { display: flex; align-items: center; gap: .5rem; }
+.langue { display: inline-grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; font-weight: 750; text-decoration: none; border: 3px solid var(--poutre); border-radius: .5rem; }
+.langue:hover { background: var(--rose); }
+@media (min-width: 60rem) { .entete-droite { order: 3; } .entete .nav { margin-left: auto; } }
+
+/* Zones tactiles : 44 px au moins */
+.marque, .nav a, .retour { min-height: 2.75rem; }
+a.marque { display: inline-flex; align-items: center; }
+a[href^="tel:"]:not(.bouton), .lien-44 { display: inline-flex; align-items: center; min-height: 2.75rem; padding-block: .4rem; font-weight: 700; }
+.barre-mobile a[href^="tel:"] { display: grid; min-height: 3.25rem; font-weight: 750; }
+.pied li a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.source a { display: inline-block; padding-block: .2rem; }
+@media (min-width: 60rem) { .pied-grille { grid-template-columns: 1.6fr 1fr 1fr; } }
+@media (max-width: 59.99rem) { .pied-grille { grid-template-columns: 1fr 1fr; } .pied-grille > .pile { grid-column: 1 / -1; } }
+
+/* Accueil court */
+@media (max-width: 59.99rem) {
+  .section { padding-block: 2.75rem; }
+  .index-outils > header { padding-block: 1.5rem; }
+  .index-outils li a { padding-block: .9rem; }
+  .index-outils .num { font-size: 2.6rem; }
+  .duo { gap: 1.75rem; }
+}
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.75rem; max-width: 46rem; font-weight: 700; line-height: 1.25; }
+.trio svg { width: min(100%, 7rem); margin-bottom: .5rem; }
+.apres { margin-top: 1.5rem; }
+.avant { margin-bottom: 1.75rem; }
+
+/* Pages outils */
+.titre-page .rang { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; font-weight: 700; margin-bottom: 1rem; }
+.h-moyen { font-size: clamp(1.4rem, 1.2rem + .8vw, 1.8rem); line-height: 1.15; }
+.suite { background: var(--lait); border-top: var(--b) solid var(--poutre); padding-block: 1.75rem; }
+.ticket h2 { font-size: 1.6rem; }
+.deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1rem; }
+input[type="date"] { width: 100%; min-width: 0; min-height: 3rem; padding: .6rem .8rem; background: #fff; color: var(--poutre); border: 3px solid var(--poutre); border-radius: .6rem; }
+.plus summary { display: list-item; list-style-position: inside; min-height: 2.75rem; padding-block: .6rem; font-weight: 700; cursor: pointer; }
+.erreur:empty { display: none; }
+.suivi { margin-top: 1.25rem; padding: 1rem; background: var(--miel); border: 3px solid var(--poutre); border-radius: .6rem; }
+.suivi.oui { background: var(--ciel); }
+.suivi.non { background: var(--rose); }
+.suivi strong { display: block; font: 400 1.3rem/1.2 var(--titre); margin-bottom: .35rem; }
+.rangee > .reponses { flex: 0 1 auto; }
+.rangee .etat { flex-basis: 100%; font-weight: 700; }
+.rangee .etat:empty { display: none; }
+.rangee.nouvelle { background: var(--miel); margin-inline: -.6rem; padding-inline: .6rem; border-radius: .6rem; }
+.volet .duo { gap: 1.75rem; }
+
+/* Offre */
+.offres { color: var(--poutre); }
+.offre h2 { font-size: 2.2rem; }
+.offre dt { margin-top: .35rem; }
+.offre .intro { font-weight: 700; }
+.offre s { font-weight: 700; }
+.offre .puces a { font-weight: 700; display: inline-block; padding-block: .6rem; }
+.mention { display: inline-block; padding: .1rem .5rem; font-size: .9375rem; font-weight: 700; line-height: 1.35; background: var(--lait); color: var(--poutre); border: 2px solid var(--poutre); border-radius: .4rem; }
+.courtes + .confirmer + .source { margin-top: .75rem; }
+@media (max-width: 47.99rem) {
+  .courtes { grid-template-columns: 1fr 1fr; }
+  .courtes .formule { padding: 1.1rem .9rem; align-content: space-between; }
+  .courtes .prix { display: grid; }
+}
+.offre .puces li::marker { color: var(--brique); }
+.offre .puces a { display: inline; padding-block: .8rem; }
+.insecable { white-space: nowrap; }
+#demande-tablee:not(:empty) { margin-top: .75rem; }
+@media (max-width: 59.99rem) {
+  .hero-scene svg { margin-bottom: -11%; }
+  .pied { padding-block: 2.25rem 1.5rem; }
+}
+
 @media print { .entete, .barre-mobile, .retour { display: none; } body { padding: 0; } }

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tablée, demander une table | Little Big Café, démo Seinely</title>
+<meta name="description" content="Demande de table à confirmer par le café, sans commission. Démo non officielle.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2c1838">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<section class="bandeau" aria-label="Avertissement"><p>DÉMO Seinely — ceci n’est pas le site officiel de Little Big Café</p></section>
+<header class="entete"><div class="large">
+  <a class="marque" href="index.html">Little Big Café</a>
+  <div class="entete-droite"><a class="langue" href="en/tablee.html" hreflang="en" lang="en" aria-label="English version">EN</a><button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+  <nav class="nav" id="nav" aria-label="Navigation principale"><ul><li><a href="index.html">Accueil</a></li><li><a href="carte.html">La carte</a></li><li><a href="lieu.html">Le lieu</a></li><li><a href="avis.html">Avis</a></li><li><a href="contact.html">Contact &amp; accès</a></li><li><a class="nav-outils" href="index.html#outils">Outils de la démo</a></li></ul></nav>
+</div></header>
+<main id="contenu">
+<section class="titre-page" style="--fond:var(--miel)"><div class="large"><div><div class="rang"><span class="etiquette">DÉMO</span> Outil 1 sur 5</div><h1>Combien de grands, combien de petits ?</h1><p>Tablée : une demande de table directe, sans commission. Le café la confirme ou la refuse.</p></div></div></section>
+<section class="section sombre" aria-label="Tablée"><div class="large">
+  <noscript><p class="confirmer">Tablée a besoin de JavaScript pour cette démo.</p></noscript>
+  <form class="simu" id="simulateur" novalidate>
+    <div class="boite pile-l">
+      <fieldset><legend>La tablée</legend><div class="ligne"><span>Grands</span><div class="pas" role="group" aria-label="Grands" data-pas="grand"><button type="button" data-delta="-1" aria-label="Retirer : Grands">−</button><output aria-live="polite">2</output><button type="button" data-delta="1" aria-label="Ajouter : Grands">+</button></div></div><div class="ligne"><span>Petits</span><div class="pas" role="group" aria-label="Petits" data-pas="petit"><button type="button" data-delta="-1" aria-label="Retirer : Petits">−</button><output aria-live="polite">1</output><button type="button" data-delta="1" aria-label="Ajouter : Petits">+</button></div></div></fieldset>
+      <fieldset><legend>La formule</legend><div class="choix">
+        <label><input type="radio" name="formule" value="brunch" checked>Brunch du samedi<small>29 € par grand, 15 € par petit</small></label>
+        <label><input type="radio" name="formule" value="dejeuner">Formule déjeuner<small>20 € par grand, 14 € par petit</small></label>
+        <label><input type="radio" name="formule" value="aucune">Sans formule<small>Choix sur place ou à l’unité</small></label></div></fieldset>
+      <fieldset class="pile"><legend>Le moment</legend><div class="deux"><div class="champ"><label for="date-t">Date</label><input type="date" id="date-t" required aria-describedby="date-t-erreur"></div><div class="champ"><label for="heure-t">Heure souhaitée</label><select id="heure-t"></select></div></div><p class="erreur" id="date-t-erreur" role="alert"></p><p class="petit">Créneaux d’exemple, dans les horaires publiés. L’heure du brunch n’est pas publiée : le café vous la confirme.</p></fieldset>
+      <div class="champ"><label for="prenom-t">Prénom (facultatif dans la démo)</label><input type="text" id="prenom-t" maxlength="40" autocomplete="off"></div>
+      <fieldset><legend>À signaler</legend><div class="cases"><label><input type="checkbox" name="envie" value="vegan">Vegan</label><label><input type="checkbox" name="envie" value="gluten">Sans gluten</label><label><input type="checkbox" name="envie" value="lactose">Sans lactose</label><label><input type="checkbox" name="envie" value="poussette">Avec poussette</label></div></fieldset>
+      <details class="plus"><summary>Ajouter des articles à l’unité</summary><p class="petit">Leurs prix ne sont pas publiés. Marine et Manon peuvent saisir un prix d’essai pour voir le total réagir.</p><div class="ligne" data-article="cafe"><div><span class="nom-article">Café de spécialité</span><span class="petit" data-statut="cafe">Vente à l’unité et prix à confirmer</span></div><div class="pas" role="group" aria-label="Café de spécialité" data-pas="cafe"><button type="button" data-delta="-1" aria-label="Retirer : Café de spécialité">−</button><output aria-live="polite">0</output><button type="button" data-delta="1" aria-label="Ajouter : Café de spécialité">+</button></div>
+<div class="essai"><label for="prix-cafe">Prix d’essai (€)</label><input id="prix-cafe" inputmode="decimal" autocomplete="off" maxlength="6" aria-describedby="erreur-cafe"><span class="erreur" id="erreur-cafe" hidden>Écrivez un prix comme 3,50.</span></div></div><div class="ligne" data-article="bagel"><div><span class="nom-article">Bagel au butternut rôti</span><span class="petit" data-statut="bagel">Vente à l’unité et prix à confirmer</span></div><div class="pas" role="group" aria-label="Bagel au butternut rôti" data-pas="bagel"><button type="button" data-delta="-1" aria-label="Retirer : Bagel au butternut rôti">−</button><output aria-live="polite">0</output><button type="button" data-delta="1" aria-label="Ajouter : Bagel au butternut rôti">+</button></div>
+<div class="essai"><label for="prix-bagel">Prix d’essai (€)</label><input id="prix-bagel" inputmode="decimal" autocomplete="off" maxlength="6" aria-describedby="erreur-bagel"><span class="erreur" id="erreur-bagel" hidden>Écrivez un prix comme 3,50.</span></div></div><div class="ligne" data-article="cookie"><div><span class="nom-article">Cookie</span><span class="petit" data-statut="cookie">Vente à l’unité et prix à confirmer</span></div><div class="pas" role="group" aria-label="Cookie" data-pas="cookie"><button type="button" data-delta="-1" aria-label="Retirer : Cookie">−</button><output aria-live="polite">0</output><button type="button" data-delta="1" aria-label="Ajouter : Cookie">+</button></div>
+<div class="essai"><label for="prix-cookie">Prix d’essai (€)</label><input id="prix-cookie" inputmode="decimal" autocomplete="off" maxlength="6" aria-describedby="erreur-cookie"><span class="erreur" id="erreur-cookie" hidden>Écrivez un prix comme 3,50.</span></div></div><div class="ligne" data-article="muffin"><div><span class="nom-article">Muffin</span><span class="petit" data-statut="muffin">Vente à l’unité et prix à confirmer</span></div><div class="pas" role="group" aria-label="Muffin" data-pas="muffin"><button type="button" data-delta="-1" aria-label="Retirer : Muffin">−</button><output aria-live="polite">0</output><button type="button" data-delta="1" aria-label="Ajouter : Muffin">+</button></div>
+<div class="essai"><label for="prix-muffin">Prix d’essai (€)</label><input id="prix-muffin" inputmode="decimal" autocomplete="off" maxlength="6" aria-describedby="erreur-muffin"><span class="erreur" id="erreur-muffin" hidden>Écrivez un prix comme 3,50.</span></div></div></details>
+    </div>
+    <div class="ticket"><h2>Votre demande</h2><p class="petit">DÉMO : rien n’est transmis au café</p>
+      <ul class="liste" id="ticket-lignes"><li><span>2 × Brunch du samedi, grand</span><span>58 €</span></li><li><span>1 × Brunch du samedi, petit</span><span>15 €</span></li></ul>
+      <p class="total"><span>Total indicatif</span><output id="ticket-total" aria-live="polite">73 €</output></p>
+      <p class="petit" id="ticket-reserve"></p><p class="petit">Prix à confirmer avec Marine et Manon. Le calcul du total est un prototype de démo.</p>
+      <button class="bouton plein" type="submit">Demander cette table</button>
+      <div id="suivi" class="suivi" role="status" hidden></div></div>
+  </form>
+</div></section>
+<section class="section" aria-labelledby="t-comment"><div class="large duo"><h2 id="t-comment">Une demande, pas une réservation automatique</h2><div class="pile"><ul class="puces"><li>Le client envoie sa demande depuis le site du café.</li><li>Marine ou Manon la confirme ou la refuse depuis Côté patron.</li><li>0 € de commission par couvert.</li></ul><p>Tablée est incluse dans les formules Croissance et Premium.</p></div></div></section><section class="suite"><div class="large actions"><a class="bouton plein" href="wallet.html">Outil suivant : Fidélité Google Wallet</a><a class="bouton" href="index.html#outils">Revenir aux 5 outils</a></div></section>
+</main>
+<footer class="pied"><div class="large pied-grille">
+  <div class="pile"><p class="marque">Little Big Café</p>
+    <p>Ce site est une démonstration Seinely. Il n’est ni édité, ni validé, ni affilié à Little Big Café, et n’est pas indexé.</p>
+    <p>Contact Seinely : <a class="lien-44" href="mailto:contact@seinely.com">contact@seinely.com</a></p></div>
+  <div><h2>Pages</h2><ul class="pages liste"><li><a href="index.html">Accueil</a></li><li><a href="carte.html">La carte</a></li><li><a href="lieu.html">Le lieu</a></li><li><a href="avis.html">Avis</a></li><li><a href="contact.html">Contact &amp; accès</a></li><li><a href="mentions-legales.html">Mentions légales et sources</a></li></ul></div>
+  <div><h2>Outils</h2><ul class="pages liste"><li><a href="tablee.html">Tablée</a></li><li><a href="wallet.html">Fidélité Google Wallet</a></li><li><a href="patron.html">Côté patron</a></li><li><a href="audit-google.html">Audit Google</a></li><li><a href="offre.html">Offre fondateur</a></li></ul></div>
+</div></footer>
+<nav class="barre-mobile" aria-label="Actions rapides"><a href="tel:+33232120499">Appeler</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Little+Big+Caf%C3%A9%2C+29+rue+aux+Ours%2C+76000+Rouen">Itinéraire</a><a href="index.html#outils">Outils</a></nav>
+</body>
+</html>

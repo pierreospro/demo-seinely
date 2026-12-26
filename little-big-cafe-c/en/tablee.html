@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tablée, request a table | Little Big Café, Seinely demo</title>
+<meta name="description" content="Table request for the café to accept, commission-free. Unofficial demo.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2c1838">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../script.js" defer></script>
+</head>
+<body>
+<a class="evitement" href="#contenu">Skip to content</a>
+<section class="bandeau" aria-label="Notice"><p>Seinely DEMO — this is not Little Big Café’s official website</p></section>
+<header class="entete"><div class="large">
+  <a class="marque" href="index.html">Little Big Café</a>
+  <div class="entete-droite"><a class="langue" href="../tablee.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a><button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+  <nav class="nav" id="nav" aria-label="Main navigation"><ul><li><a href="index.html">Home</a></li><li><a href="carte.html">Menu</a></li><li><a href="lieu.html">The place</a></li><li><a href="avis.html">Reviews</a></li><li><a href="contact.html">Contact &amp; access</a></li><li><a class="nav-outils" href="index.html#outils">Demo tools</a></li></ul></nav>
+</div></header>
+<main id="contenu">
+<section class="titre-page" style="--fond:var(--miel)"><div class="large"><div><div class="rang"><span class="etiquette">DEMO</span> Tool 1 of 5</div><h1>How many big ones, how many little ones?</h1><p>Tablée: a direct table request, commission-free. The café accepts or declines it.</p></div></div></section>
+<section class="section sombre" aria-label="Tablée"><div class="large">
+  <noscript><p class="confirmer">Tablée needs JavaScript for this demo.</p></noscript>
+  <form class="simu" id="simulateur" novalidate>
+    <div class="boite pile-l">
+      <fieldset><legend>Your party</legend><div class="ligne"><span>Big ones</span><div class="pas" role="group" aria-label="Big ones" data-pas="grand"><button type="button" data-delta="-1" aria-label="Remove: Big ones">−</button><output aria-live="polite">2</output><button type="button" data-delta="1" aria-label="Add: Big ones">+</button></div></div><div class="ligne"><span>Little ones</span><div class="pas" role="group" aria-label="Little ones" data-pas="petit"><button type="button" data-delta="-1" aria-label="Remove: Little ones">−</button><output aria-live="polite">1</output><button type="button" data-delta="1" aria-label="Add: Little ones">+</button></div></div></fieldset>
+      <fieldset><legend>The set menu</legend><div class="choix">
+        <label><input type="radio" name="formule" value="brunch" checked>Saturday brunch<small>€29 per big one, €15 per little one</small></label>
+        <label><input type="radio" name="formule" value="dejeuner">Set lunch<small>€20 per big one, €14 per little one</small></label>
+        <label><input type="radio" name="formule" value="aucune">No set menu<small>Choose there, or single items</small></label></div></fieldset>
+      <fieldset class="pile"><legend>When</legend><div class="deux"><div class="champ"><label for="date-t">Date</label><input type="date" id="date-t" required aria-describedby="date-t-erreur"></div><div class="champ"><label for="heure-t">Preferred time</label><select id="heure-t"></select></div></div><p class="erreur" id="date-t-erreur" role="alert"></p><p class="petit">Example times, within the published hours. The brunch time is not published: the café confirms it.</p></fieldset>
+      <div class="champ"><label for="prenom-t">First name (optional in this demo)</label><input type="text" id="prenom-t" maxlength="40" autocomplete="off"></div>
+      <fieldset><legend>Please note</legend><div class="cases"><label><input type="checkbox" name="envie" value="vegan">Vegan</label><label><input type="checkbox" name="envie" value="gluten">Gluten-free</label><label><input type="checkbox" name="envie" value="lactose">Lactose-free</label><label><input type="checkbox" name="envie" value="poussette">With a pushchair</label></div></fieldset>
+      <details class="plus"><summary>Add single items</summary><p class="petit">Their prices are not published. Marine and Manon can type a trial price to see the total change.</p><div class="ligne" data-article="cafe"><div><span class="nom-article">Speciality coffee</span><span class="petit" data-statut="cafe">Sold singly and price: to be confirmed</span></div><div class="pas" role="group" aria-label="Speciality coffee" data-pas="cafe"><button type="button" data-delta="-1" aria-label="Remove: Speciality coffee">−</button><output aria-live="polite">0</output><button type="button" data-delta="1" aria-label="Add: Speciality coffee">+</button></div>
+<div class="essai"><label for="prix-cafe">Trial price (€)</label><input id="prix-cafe" inputmode="decimal" autocomplete="off" maxlength="6" aria-describedby="erreur-cafe"><span class="erreur" id="erreur-cafe" hidden>Enter a price such as 3.50.</span></div></div><div class="ligne" data-article="bagel"><div><span class="nom-article">Roasted butternut bagel</span><span class="petit" data-statut="bagel">Sold singly and price: to be confirmed</span></div><div class="pas" role="group" aria-label="Roasted butternut bagel" data-pas="bagel"><button type="button" data-delta="-1" aria-label="Remove: Roasted butternut bagel">−</button><output aria-live="polite">0</output><button type="button" data-delta="1" aria-label="Add: Roasted butternut bagel">+</button></div>
+<div class="essai"><label for="prix-bagel">Trial price (€)</label><input id="prix-bagel" inputmode="decimal" autocomplete="off" maxlength="6" aria-describedby="erreur-bagel"><span class="erreur" id="erreur-bagel" hidden>Enter a price such as 3.50.</span></div></div><div class="ligne" data-article="cookie"><div><span class="nom-article">Cookie</span><span class="petit" data-statut="cookie">Sold singly and price: to be confirmed</span></div><div class="pas" role="group" aria-label="Cookie" data-pas="cookie"><button type="button" data-delta="-1" aria-label="Remove: Cookie">−</button><output aria-live="polite">0</output><button type="button" data-delta="1" aria-label="Add: Cookie">+</button></div>
+<div class="essai"><label for="prix-cookie">Trial price (€)</label><input id="prix-cookie" inputmode="decimal" autocomplete="off" maxlength="6" aria-describedby="erreur-cookie"><span class="erreur" id="erreur-cookie" hidden>Enter a price such as 3.50.</span></div></div><div class="ligne" data-article="muffin"><div><span class="nom-article">Muffin</span><span class="petit" data-statut="muffin">Sold singly and price: to be confirmed</span></div><div class="pas" role="group" aria-label="Muffin" data-pas="muffin"><button type="button" data-delta="-1" aria-label="Remove: Muffin">−</button><output aria-live="polite">0</output><button type="button" data-delta="1" aria-label="Add: Muffin">+</button></div>
+<div class="essai"><label for="prix-muffin">Trial price (€)</label><input id="prix-muffin" inputmode="decimal" autocomplete="off" maxlength="6" aria-describedby="erreur-muffin"><span class="erreur" id="erreur-muffin" hidden>Enter a price such as 3.50.</span></div></div></details>
+    </div>
+    <div class="ticket"><h2>Your request</h2><p class="petit">DEMO: nothing is sent to the café</p>
+      <ul class="liste" id="ticket-lignes"><li><span>2 × Saturday brunch, big one</span><span>€58</span></li><li><span>1 × Saturday brunch, little one</span><span>€15</span></li></ul>
+      <p class="total"><span>Estimated total</span><output id="ticket-total" aria-live="polite">€73</output></p>
+      <p class="petit" id="ticket-reserve"></p><p class="petit">Prices to be confirmed with Marine and Manon. The total calculator is a demo prototype.</p>
+      <button class="bouton plein" type="submit">Request this table</button>
+      <div id="suivi" class="suivi" role="status" hidden></div></div>
+  </form>
+</div></section>
+<section class="section" aria-labelledby="t-comment"><div class="large duo"><h2 id="t-comment">A request, not an automatic booking</h2><div class="pile"><ul class="puces"><li>The guest sends a request from the café’s website.</li><li>Marine or Manon accepts or declines it on the owner’s side.</li><li>€0 commission per guest.</li></ul><p>Tablée is included in the Croissance and Premium plans.</p></div></div></section><section class="suite"><div class="large actions"><a class="bouton plein" href="wallet.html">Next tool: Google Wallet loyalty</a><a class="bouton" href="index.html#outils">Back to the 5 tools</a></div></section>
+</main>
+<footer class="pied"><div class="large pied-grille">
+  <div class="pile"><p class="marque">Little Big Café</p>
+    <p>This website is a Seinely demo. It is not published, approved by or affiliated with Little Big Café, and it is not indexed.</p>
+    <p>Contact Seinely: <a class="lien-44" href="mailto:contact@seinely.com">contact@seinely.com</a></p></div>
+  <div><h2>Pages</h2><ul class="pages liste"><li><a href="index.html">Home</a></li><li><a href="carte.html">Menu</a></li><li><a href="lieu.html">The place</a></li><li><a href="avis.html">Reviews</a></li><li><a href="contact.html">Contact &amp; access</a></li><li><a href="mentions-legales.html">Legal notice and sources</a></li></ul></div>
+  <div><h2>Tools</h2><ul class="pages liste"><li><a href="tablee.html">Tablée</a></li><li><a href="wallet.html">Google Wallet loyalty</a></li><li><a href="patron.html">Owner’s side</a></li><li><a href="audit-google.html">Google audit</a></li><li><a href="offre.html">Founder offer</a></li></ul></div>
+</div></footer>
+<nav class="barre-mobile" aria-label="Quick actions"><a href="tel:+33232120499">Call</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Little+Big+Caf%C3%A9%2C+29+rue+aux+Ours%2C+76000+Rouen">Directions</a><a href="index.html#outils">Tools</a></nav>
+</body>
+</html>
