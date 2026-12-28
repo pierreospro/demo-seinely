@@ -76,7 +76,7 @@
     var render=function(){
       var o=planSel.options[planSel.selectedIndex];
       var setup=+o.getAttribute("data-setup"),month=+o.getAttribute("data-month");
-      out.innerHTML="<strong>"+o.text+"</strong><br>Mise en place fondateur : "+setup+" € + "+month+" €/mois."+
+      out.innerHTML="<strong>"+o.text+"</strong><br>Frais d'installation fondateur : "+setup+" € + "+month+" €/mois."+
         "<br>Total première année : <strong>"+(setup+month*12)+" €</strong> (hors options). Acompte 50 % à la commande : "+(setup/2)+" €.";
     };
     planSel.addEventListener("change",render);render();
